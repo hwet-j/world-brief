@@ -39,6 +39,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   if (outFile) fs.writeFileSync(outFile, JSON.stringify({ id: raw.id, regions: c }));
   for (const [code, list] of Object.entries(c)) {
     console.log(`##### ${code}`);
-    list.forEach((i, n) => console.log(`${code}${n}|${i.topic.slice(0, 4)}|${i.source}|${i.title.slice(0, 90)}|${i.description.slice(0, 130)}`));
+    list.forEach((i, n) => console.log(`${code}${n}|${i.topic.slice(0, 4)}|${i.source}|${i.publishedAt ?? ''}|${i.title.slice(0, 90)}|${(i.excerpt ?? i.description).slice(0, 380)}`));
   }
 }

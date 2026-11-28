@@ -67,6 +67,7 @@ export function validateEdition(e, fileId) {
       if (!CONFIDENCE.includes(it.confidence)) err(`${ip}.confidence`);
       if (it.publishedAt != null && !validDate(it.publishedAt)) err(`${ip}.publishedAt 날짜 형식`);
       if (it.easy != null && !isStr(it.easy, 400)) err(`${ip}.easy 는 1~400자`);
+      if (it.background != null && !isStr(it.background, 600)) err(`${ip}.background 는 1~600자`);
       if (it.terms != null) {
         if (!Array.isArray(it.terms) || it.terms.length > 5) err(`${ip}.terms 는 최대 5개`);
         else it.terms.forEach((x, xi) => { if (!x || !isStr(x.term, 40) || !isStr(x.meaning, 300)) err(`${ip}.terms[${xi}] 형식(term 1~40자, meaning 1~300자)`); });
@@ -85,7 +86,7 @@ export function validateEdition(e, fileId) {
         });
       }
       if (it.confidence === 'high' && Array.isArray(it.sources) && it.sources.length < 2) err(`${ip}: confidence high 는 출처 2개 이상이 필요해요 (아니면 medium)`);
-      for (const k of ['title', 'summary', 'whyItMatters', 'easy']) if (typeof it[k] === 'string' && HTML_RE.test(it[k])) err(`${ip}.${k} 에 HTML 이 들어 있어요`);
+      for (const k of ['title', 'summary', 'whyItMatters', 'easy', 'background']) if (typeof it[k] === 'string' && HTML_RE.test(it[k])) err(`${ip}.${k} 에 HTML 이 들어 있어요`);
     });
   });
   if (e.watchlist != null) {
@@ -93,6 +94,17 @@ export function validateEdition(e, fileId) {
     else e.watchlist.forEach((w, i) => {
       if (!w || !validDate(w.date) || !isStr(w.title, 120)) err(`watchlist[${i}] 형식(date, title)`);
       if (w && w.region != null && !REGIONS.includes(w.region)) err(`watchlist[${i}].region`);
+    });
+  }
+  if (e.themes != null) {
+    if (!Array.isArray(e.themes) || e.themes.length > 6) err('themes 는 최대 6개');
+    else e.themes.forEach((th, ti) => {
+      const tp = `themes[${ti}]`;
+      if (!th || !isStr(th.title, 40)) err(`${tp}.title 은 1~40자`);
+      if (!th || !isStr(th.summary, 400)) err(`${tp}.summary 는 1~400자`);
+      if (!th || !Array.isArray(th.items) || th.items.length < 1 || th.items.length > 8) err(`${tp}.items 는 1~8개`);
+      else th.items.forEach((x) => { if (!itemIds.has(x)) err(`${tp}.items 의 ${x} 가 항목 id 에 없어요`); });
+      for (const k of ['title', 'summary']) if (th && typeof th[k] === 'string' && HTML_RE.test(th[k])) err(`${tp}.${k} 에 HTML 이 들어 있어요`);
     });
   }
   if (e.notes != null && !isStr(e.notes, 400)) err('notes 는 1~400자');
@@ -118,7 +130,7 @@ export function buildIndex(editions, now = new Date()) {
     updatedAt: now.toISOString(),
     latest: sorted[0]?.id ?? null,
     editions: sorted.map((e) => ({
-      id: e.id, date: e.date, slot: e.slot, title: e.title, headline: e.headline.slice(0, 3),
+      id: e.id, date: e.date, slot: e.slot, generatedAt: e.generatedAt, title: e.title, headline: e.headline.slice(0, 3),
       regions: e.regions.map((r) => r.code),
       itemCount: e.regions.reduce((n, r) => n + r.items.length, 0),
       path: `data/editions/${e.id}.json`,

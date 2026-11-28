@@ -99,3 +99,24 @@ export function buildEdition(feedsByRegion, now = new Date()) {
     notes: '자동 수집한 RSS 헤드라인이에요. 번역과 요약은 없고 원문 언어 그대로예요. 사실 확인은 출처 링크에서 해 주세요.',
   };
 }
+
+const BOILER = /cookie|subscribe|sign up|newsletter|advertisement|all rights reserved|©|구독|무단 ?전재|저작권|기자 ?=\s*$|앱 설치|로그인/i;
+
+/** 기사 HTML 에서 앞부분 본문을 뽑는다(요약 재료용, 최대 max자). 문단이 없으면 메타 설명. 실패하면 '' */
+export function extractLead(html, max = 900) {
+  if (typeof html !== 'string' || !html) return '';
+  const body = html.replace(/<(script|style|noscript|nav|header|footer|aside|form)[\s\S]*?<\/\1>/gi, ' ');
+  const art = /<article[\s\S]*?<\/article>/i.exec(body)?.[0] ?? body;
+  const paras = [];
+  for (const m of art.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const t = strip(m[1]);
+    if (t.length >= 50 && !BOILER.test(t)) paras.push(t);
+    if (paras.join(' ').length >= max) break;
+  }
+  const lead = paras.join(' ').trim();
+  if (lead.length >= 120) return cut(lead, max);
+  const meta = /<meta[^>]+(?:property=["']og:description["']|name=["']description["'])[^>]*content=["']([^"']+)["']/i.exec(html)?.[1]
+    ?? /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property=["']og:description["']|name=["']description["'])/i.exec(html)?.[1] ?? '';
+  const m2 = strip(meta);
+  return m2.length >= 40 ? cut(m2, max) : cut(lead, max);
+}

@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { EDITIONS_DIR, RAW_DIR } from './lib.mjs';
-import { buildEdition, parseFeed } from './rss.mjs';
+import { pickCandidates } from './candidates.mjs';
+import { buildEdition, extractLead, parseFeed } from './rss.mjs';
 
 // topic: politics|economy|tech|society|world|culture. 접속·형식 오류가 나는 피드는 건너뛴다 (로그에 남음)
 const f = (source, lang, topic, url) => ({ source, lang, topic, url });
@@ -120,6 +121,24 @@ async function collect() {
   return regions;
 }
 
+/** 요약에 쓸 후보(한국·미국 상위 기사)의 본문 앞부분을 모은다. 접속·형식 오류는 건너뜀. 동시에 8건 */
+async function enrich(regions, id) {
+  const cands = Object.values(pickCandidates({ id, regions })).flat();
+  let ok = 0;
+  const queue = [...cands];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    while (queue.length) {
+      const it = queue.shift();
+      try {
+        const lead = extractLead(await fetchText(it.link), 900);
+        if (lead.length >= 80) { it.excerpt = lead; ok++; }
+      } catch { /* 본문을 못 받으면 RSS 소개문만 쓴다 */ }
+    }
+  }));
+  for (const list of Object.values(regions)) for (const it of list.items) delete it.score;
+  console.log(`본문 앞부분: ${ok}/${cands.length}건`);
+}
+
 const id = slotId();
 const rawFile = path.join(RAW_DIR, `${id}.json`);
 const editionFile = path.join(EDITIONS_DIR, `${id}.json`);
@@ -137,6 +156,7 @@ if (fallback && fs.existsSync(rawFile)) {
   regions = await collect();
   const total = Object.values(regions).reduce((n, r) => n + r.items.length, 0);
   if (total < 20) { console.error(`수집된 기사가 ${total}건뿐이에요. 저장하지 않아요.`); process.exit(1); }
+  await enrich(regions, id);
   fs.mkdirSync(RAW_DIR, { recursive: true });
   fs.writeFileSync(rawFile, `${JSON.stringify({ id, collectedAt: new Date().toISOString(), regions }, null, 1)}\n`);
   console.log(`원본 저장: data/raw/${id}.json (${total}건)`);
