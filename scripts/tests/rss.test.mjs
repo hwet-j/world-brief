@@ -54,3 +54,19 @@ test('한국·미국은 분야별로 많이(12개), 나머지는 5개, 분야 �
   assert.match(kr.summary, /정치 4/);
   assert.match(ed.headline[0], /^🏳 KR/);
 });
+
+import { extractLead } from '../rss.mjs';
+
+test('기사 앞부분 추출: 본문 문단 우선, 광고성 문장 제외, 메타 설명 대체', () => {
+  const html = `<html><head><meta property="og:description" content="메타 설명이에요 이 기사는 아주 중요한 내용을 다루고 있습니다 정말로"></head><body><nav><p>메뉴 메뉴 메뉴 메뉴 메뉴 메뉴 메뉴 메뉴 메뉴 메뉴 메뉴</p></nav>
+  <article><p>Subscribe to our newsletter to get the latest news delivered to your inbox every day.</p>
+  <p>The Federal Reserve held interest rates steady on Wednesday, citing persistent inflation and a resilient labor market across the country.</p>
+  <p>Officials said they would watch incoming data closely before deciding on any further move at their next meeting in December.</p></article></body></html>`;
+  const lead = extractLead(html);
+  assert.match(lead, /^The Federal Reserve held/);
+  assert.doesNotMatch(lead, /newsletter|메뉴/);
+  assert.match(extractLead('<html><head><meta name="description" content="본문이 없을 때는 메타 설명을 대신 써요 이건 충분히 긴 설명 문장입니다 하하"></head><body><p>짧음</p></body></html>'), /^본문이 없을 때는/);
+  assert.equal(extractLead(''), '');
+  assert.equal(extractLead(null), '');
+  assert.ok(extractLead(`<article>${'<p>' + '가나다라마바사 '.repeat(30) + '</p>'.repeat(1)}</article>`.repeat(1), 300).length <= 300);
+});

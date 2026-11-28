@@ -117,3 +117,23 @@ test('오래된 회차 캐시 정리: 최근 N개만', async () => {
   expect([...db.editions.keys()].sort()).toEqual(['2026-11-27-am', '2026-11-27-pm']);
   expect(await pruneCache(db, 10)).toEqual([]);
 });
+
+test('같은 id 의 회차가 새 내용으로 바뀌면(generatedAt 불일치) 캐시를 쓰지 않고 다시 받는다', async () => {
+  const db = memDb();
+  const base = raw('edition-a.json') as { id: string; date: string; title: string };
+  const oldEd = { ...base, generatedAt: '2026-11-27T07:00:00+09:00' };
+  const newEd = { ...base, generatedAt: '2026-11-27T22:00:00+09:00', title: '교체된 회차' };
+  const entry = { id: oldEd.id, date: oldEd.date, path: `data/editions/${oldEd.id}.json` };
+  const f1 = fakeFetch({ [entry.path]: { status: 200, body: oldEd, etag: 'W/"1"' } });
+  expect((await loadEdition(db, f1, SRC, entry, NOW)).edition?.title).toBe(oldEd.title);
+  // 목록의 generatedAt 이 같으면 캐시 그대로 (네트워크 안 씀)
+  const f2 = fakeFetch({});
+  const same = await loadEdition(db, f2, SRC, { ...entry, generatedAt: oldEd.generatedAt }, NOW);
+  expect(same.fromCache).toBe(true);
+  expect(f2.calls).toHaveLength(0);
+  // 다르면 다시 받음
+  const f3 = fakeFetch({ [entry.path]: { status: 200, body: newEd, etag: 'W/"2"' } });
+  const fresh = await loadEdition(db, f3, SRC, { ...entry, generatedAt: newEd.generatedAt }, NOW);
+  expect(fresh.fromCache).toBe(false);
+  expect(fresh.edition?.title).toBe('교체된 회차');
+});

@@ -6,8 +6,10 @@ export interface Source { name: string; url: string; lang?: string }
 export interface Term { term: string; meaning: string }
 export interface Item {
   id: string; topic: Topic; title: string; summary: string; whyItMatters?: string;
-  /** 쉽게 말하면 (어려운 말 없이 한두 문장) */
+  /** (예전 회차) 한두 문장 풀이 — 이제는 요약에 포함. 있으면 요약 위에 그대로 보여 준다 */
   easy?: string;
+  /** 이 일이 나온 배경·맥락 */
+  background?: string;
   /** 어려운 용어 풀이 */
   terms: Term[];
   importance: 1 | 2 | 3; confidence: Confidence; publishedAt?: string; isUpdate: boolean; tags: string[]; sources: Source[];
@@ -19,8 +21,11 @@ export interface Edition {
   headline: string[]; regions: Region[]; watchlist: Watch[]; notes?: string;
   /** 어제와 이어서 본 오늘의 흐름 ("어제는 …, 오늘은 …") */
   recap?: string;
+  /** 오늘 소식들을 관통하는 큰 흐름 */
+  themes: Theme[];
 }
-export interface IndexEntry { id: string; date: string; slot: 'am' | 'pm'; title: string; headline: string[]; regions: string[]; itemCount: number; path: string }
+export interface Theme { title: string; summary: string; items: string[] }
+export interface IndexEntry { id: string; date: string; generatedAt?: string; slot: 'am' | 'pm'; title: string; headline: string[]; regions: string[]; itemCount: number; path: string }
 export interface BriefIndex { schemaVersion: number; updatedAt: string; latest: string | null; editions: IndexEntry[] }
 
 export interface Parsed<T> { value: T | null; warnings: string[]; futureSchema: boolean }

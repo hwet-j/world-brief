@@ -59,12 +59,13 @@ const safeJson = (s: string): unknown => { try { return JSON.parse(s); } catch {
 
 export interface EditionResult { edition: Edition | null; warnings: string[]; futureSchema: boolean; fromCache: boolean; error?: string }
 
-/** 회차 한 개: 캐시 우선(회차 파일은 한 번 올라가면 바뀌지 않으므로), 없으면 받아서 저장 */
-export async function loadEdition(db: CacheDb, fetchFn: FetchFn, src: Src, entry: Pick<IndexEntry, 'id' | 'date' | 'path'>, now: Date, forceRefresh = false): Promise<EditionResult> {
+/** 회차 한 개: 캐시 우선. 단, 목록의 generatedAt 이 캐시와 다르면(같은 id 의 회차를 새 내용으로 교체한 경우) 다시 받는다 */
+export async function loadEdition(db: CacheDb, fetchFn: FetchFn, src: Src, entry: Pick<IndexEntry, 'id' | 'date' | 'path' | 'generatedAt'>, now: Date, forceRefresh = false): Promise<EditionResult> {
   const cached = await db.getEdition(entry.id);
   if (cached && !forceRefresh) {
     const p = parseEdition(safeJson(cached.json));
-    if (p.value) return { edition: p.value, warnings: p.warnings, futureSchema: p.futureSchema, fromCache: true };
+    const stale = !!entry.generatedAt && !!p.value && p.value.generatedAt !== entry.generatedAt;
+    if (p.value && !stale) return { edition: p.value, warnings: p.warnings, futureSchema: p.futureSchema, fromCache: true };
   }
   const res = await fetchJson(fetchFn, src, entry.path, cached?.etag);
   if (res.status === 'ok') {

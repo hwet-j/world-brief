@@ -2,8 +2,8 @@
 // 요약 결과(picks.json)와 후보 파일(candidates.mjs --out)을 합쳐 data/editions/<id>.json 을 만든다.
 //   node scripts/compose.mjs /tmp/cands.json /tmp/picks.json
 // picks.json: { "headline": ["…", …3~5개], "regions": { "KR": { "summary": "…", "items": [
-//   { "refs": ["KR14","KR22"], "title": "한국어 제목", "summary": "2~4문장", "easy": "쉽게 말하면 한두 문장", "terms": [{"term":"용어","meaning":"쉬운 뜻"}], "importance": 1|2|3, "whyItMatters": "선택", "topic": "선택(기본: 첫 refs 의 분야)", "tags": ["선택", …] } ] } },
-//   "recap": "어제는 …, 오늘은 …", "watchlist": [...], "notes": "선택" }
+//   { "refs": ["KR14","KR22"], "title": "한국어 제목", "summary": "2~4문장", "background": "배경 1~3문장", "key": "themes 에서 가리킬 이름", "terms": [{"term":"용어","meaning":"쉬운 뜻"}], "importance": 1|2|3, "whyItMatters": "선택", "topic": "선택(기본: 첫 refs 의 분야)", "tags": ["선택", …] } ] } },
+//   "recap": "어제는 …, 오늘은 …", "themes": [{"title":"큰 흐름 이름","summary":"2~3문장","keys":["항목 key",…]}], "watchlist": [...], "notes": "선택" }
 // refs 의 첫 번째가 대표 기사(발행일), 모든 refs 의 출처가 sources 에 들어간다 (서로 다른 출처 2곳 이상이면 confidence high).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +18,7 @@ export function compose(cands, picks, now = new Date()) {
   const date = id.slice(0, 10);
   const slot = id.slice(-2);
   const regions = [];
+  const keyToId = new Map();
   for (const code of REGIONS) {
     const p = picks.regions?.[code];
     if (!p) continue;
@@ -41,6 +42,8 @@ export function compose(cands, picks, now = new Date()) {
       };
       if (it.whyItMatters) out.whyItMatters = it.whyItMatters;
       if (it.easy) out.easy = it.easy;
+      if (it.background) out.background = it.background;
+      if (it.key) keyToId.set(it.key, out.id);
       if (it.terms?.length) out.terms = it.terms;
       if (/^\d{4}-\d{2}-\d{2}$/.test(arts[0].publishedAt ?? '')) out.publishedAt = arts[0].publishedAt;
       if (it.isUpdate) out.isUpdate = true;
@@ -53,6 +56,12 @@ export function compose(cands, picks, now = new Date()) {
     title: `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일 ${slot === 'am' ? '아침' : '저녁'} 브리핑`,
     headline: picks.headline, regions,
   };
+  if (picks.themes?.length) {
+    edition.themes = picks.themes.map((t) => ({
+      title: t.title, summary: t.summary,
+      items: t.keys.map((k) => { const id2 = keyToId.get(k); if (!id2) throw new Error(`themes 의 key ${k} 가 항목에 없어요`); return id2; }),
+    }));
+  }
   if (picks.watchlist?.length) edition.watchlist = picks.watchlist;
   if (picks.notes) edition.notes = picks.notes;
   if (picks.recap) edition.recap = picks.recap;

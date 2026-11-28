@@ -38,3 +38,17 @@ test('후보 추리기: 분야 쿼터와 여러 출처가 다룬 기사 우선',
   assert.equal(c.KR.length, 3);
   assert.deepEqual(c.US, []);
 });
+
+test('배경·큰 흐름(themes): key 로 항목을 묶고, 없는 key 는 오류', () => {
+  const p2 = JSON.parse(JSON.stringify(picks));
+  p2.regions.KR.items[0].key = 'dc';
+  p2.regions.KR.items[0].background = '배경 설명이에요 두 문장입니다.';
+  p2.regions.KR.items[1].key = 'chip';
+  p2.themes = [{ title: 'AI 투자', summary: '두 소식이 같은 흐름이에요 AI 이야기입니다.', keys: ['dc', 'chip'] }];
+  const e = compose(cands, p2, new Date('2026-11-28T10:00:00Z'));
+  assert.deepEqual(validateEdition(e, e.id), []);
+  assert.deepEqual(e.themes[0].items, ['kr-1', 'kr-2']);
+  assert.equal(e.regions[0].items[0].background, '배경 설명이에요 두 문장입니다.');
+  p2.themes[0].keys.push('없음');
+  assert.throws(() => compose(cands, p2, new Date('2026-11-28T10:00:00Z')), /없음/);
+});

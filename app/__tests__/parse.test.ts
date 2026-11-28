@@ -97,3 +97,14 @@ describe('쉬운 설명 필드', () => {
     expect(e.regions[0].items[0].terms).toEqual([]);
   });
 });
+
+describe('큰 흐름(themes)·배경', () => {
+  const base = { schemaVersion: 1, id: '2026-11-29-am', date: '2026-11-29', slot: 'am', generatedAt: '2026-11-29T01:00:00+09:00', title: 't', headline: ['a', 'b', 'c'] };
+  const reg = { code: 'KR', name: '한국', flag: '🇰🇷', summary: 's', items: [{ id: 'kr-1', topic: 'tech', title: '제목', summary: '요약 문장이에요 길게 적어요.', background: '배경이에요', importance: 3, confidence: 'high', sources: [{ name: 'A', url: 'https://e.com/a' }] }] };
+  test('themes 는 존재하는 항목 id 만 남기고, 항목이 없으면 버린다', () => {
+    const e = parseEdition({ ...base, regions: [reg], themes: [{ title: 'AI', summary: '흐름 요약', items: ['kr-1', 'zz-9'] }, { title: '빈것', summary: 'x', items: ['zz-1'] }, { title: '', summary: 'x', items: ['kr-1'] }] }).value!;
+    expect(e.themes).toEqual([{ title: 'AI', summary: '흐름 요약', items: ['kr-1'] }]);
+    expect(e.regions[0].items[0].background).toBe('배경이에요');
+    expect(parseEdition({ ...base, regions: [reg] }).value!.themes).toEqual([]);
+  });
+});

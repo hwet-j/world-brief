@@ -106,7 +106,7 @@ test('공유 텍스트: 제목·요약·출처, 미확인 안내', () => {
   expect(t).toContain('미확인 내용이 포함');
   expect(t).toContain('예시통신: https://example.com/us-2-a');
   expect(t.endsWith('World Brief · 2026-11-26')).toBe(true);
-  expect(shareText(b.regions[0].items[0], b.regions[0], b.date)).toContain('왜 중요한가:');
+  expect(shareText(b.regions[0].items[0], b.regions[0], b.date)).toContain('왜 중요할까요:');
 });
 
 test('북마크: 항목을 스냅샷으로 복사해 원문 변경과 무관, 메모 길이 제한', () => {
