@@ -8,7 +8,7 @@
 
 ## 절차
 1. **저장소 준비**: `add_repo`(hwet-j/world-brief, access=push) → 안내된 대로 `git clone https://github.com/hwet-j/world-brief /home/user/world-brief` → `register_repo_root`. git: `user.name "정회창"`, `user.email "81364742+hwet-j@users.noreply.github.com"`. **커밋 메시지에 Claude/Co-Authored-By/세션 문구를 넣지 않는다.** `git pull origin main` 으로 최신 원본을 받는다.
-2. **회차 결정**: 한국 시간(KST, UTC+9) 기준 12시 이전이면 `am`, 이후면 `pm`. id = `YYYY-MM-DD-am|pm`. `data/raw/<id>.json` 이 없으면 아직 수집 전이다 → 5분 간격으로 최대 3번 `git pull` 후에도 없으면 파일을 만들지 말고 보고하고 종료한다. 이미 `data/editions/<id>.json` 이 있으면 **덮어쓰지 말고** 종료한다(단, 제목만 있는 대체 회차(`notes` 에 "제목만"/"자동 수집한 RSS 헤드라인")는 요약본으로 교체해도 된다).
+2. **회차 결정**: 한국 시간(KST, UTC+9) 기준 12시 이전이면 `am`, 이후면 `pm`. id = `YYYY-MM-DD-am|pm`. `data/raw/<id>.json` 이 없으면 아직 수집 전이다 → 5분 간격으로 최대 3번 `git pull` 후에도 없으면 파일을 만들지 말고 보고하고 종료한다. 이미 `data/editions/<id>.json` 이 있으면 **덮어쓰지 말고** 종료한다(단, `generatedAt` 이 슬롯 시작(am 05:00, pm 17:00 KST)보다 이른 **임시 회차**는 새 원본으로 교체한다)(단, 제목만 있는 대체 회차(`notes` 에 "제목만"/"자동 수집한 RSS 헤드라인")는 요약본으로 교체해도 된다).
 3. **후보 추리기**: `node scripts/candidates.mjs <id> --out /tmp/cands.json` — 여러 출처가 함께 다룬 기사, 최신, 소개문이 있는 기사를 우선해 분야별(정치·경제·IT·사회·국제)로 한국·미국 후보를 번호(KR0…, US0…)와 함께 출력한다.
 4. **요약**(한국어): 후보 소개문에 **있는 사실만** 쓴다. 지어내거나 소개문에 없는 숫자·인물·인과를 덧붙이지 않는다. 소개문이 비었거나 부족하면 제목에서 확실한 것만 쓰고 항목을 줄인다.
    - 한국·미국 각 12~16개. 같은 사건을 다룬 후보는 `refs` 로 묶어 한 항목으로(출처가 서로 다른 2곳 이상이면 자동으로 confidence high). 다른 나라 후보는 쓰지 않는다. 정치·경제·IT·사회·국제를 골고루, 중요도 순.

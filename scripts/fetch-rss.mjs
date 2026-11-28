@@ -144,8 +144,14 @@ const rawFile = path.join(RAW_DIR, `${id}.json`);
 const editionFile = path.join(EDITIONS_DIR, `${id}.json`);
 const fallback = process.argv.includes('--fallback');
 
-if (fs.existsSync(editionFile) && process.env.REPLACE !== '1') {
-  console.log(`${id} 회차(요약본)가 이미 있어요 — 아무 것도 하지 않아요`);
+// 회차 슬롯이 시작되기 전에 만든 임시 회차(예: 새벽에 미리 만든 아침 회차)는 정식 수집·요약이 교체한다.
+// 슬롯 시작 이후에 만든 회차는 건드리지 않는다. 대체(fallback) 모드는 어떤 회차든 있으면 건드리지 않는다.
+const slotStart = Date.parse(`${id.slice(0, 10)}T${id.endsWith('am') ? '05' : '17'}:00:00+09:00`);
+let existing = null;
+if (fs.existsSync(editionFile)) { try { existing = JSON.parse(fs.readFileSync(editionFile, 'utf8')); } catch { existing = {}; } }
+const interim = !!existing && Date.parse(existing.generatedAt) < slotStart;
+if (existing && process.env.REPLACE !== '1' && (fallback || !interim)) {
+  console.log(`${id} 회차가 이미 있어요${interim ? '(임시)' : ''} — 아무 것도 하지 않아요`);
   process.exit(0);
 }
 

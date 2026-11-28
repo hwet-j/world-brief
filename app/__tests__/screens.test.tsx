@@ -128,7 +128,7 @@ test('저장·설정·회차·지역·태그 화면', async () => {
   const t = text(await render(<Reg />));
   expect(t).toContain('경제');
   expect(t).toContain('후속');
-  expect(t).toContain('왜 중요한가');
+  expect(t).toContain('왜 중요할까요');
   mockParams = { editionId: '2026-11-27-am', code: 'ZZ' };
   expect(text(await render(<Reg />))).toContain('이번 회차에 없어요');
 

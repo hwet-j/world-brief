@@ -25,13 +25,14 @@ export function previousDays(index: { editions: IndexEntry[] } | null | undefine
 
 interface Row { item: Item; region: Pick<Region, 'code' | 'name' | 'flag'> }
 
-/** 한 회차의 화면: 오늘의 핵심 → 어제와 이어서 → 분야별로 보기(쉬운 설명·용어 풀이) → 이번 주 주목 */
+/** 한 회차의 화면: 오늘의 핵심 → 큰 흐름 → 어제와 이어서 → 소식 목록(분야·나라로 거르기) → 이번 주 주목 */
 export function EditionView({ edition, showNew }: { edition: Edition; showNew?: boolean }) {
   const { t, prefs } = useUi();
   const { index } = useBrief();
   const [region, setRegion] = useState<string | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [all, setAll] = useState(false);
+  const [themeIdx, setThemeIdx] = useState<number | null>(null);
   const regions = orderRegions(edition.regions, prefs);
   const rows: Row[] = useMemo(() => {
     const picked = regions.filter((r) => !region || r.code === region);
@@ -45,7 +46,8 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
     for (const r of rows) m.set(r.item.topic, (m.get(r.item.topic) ?? 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [rows]);
-  const filtered = topic ? rows.filter((r) => r.item.topic === topic) : rows;
+  const themeIds = themeIdx !== null ? new Set(edition.themes[themeIdx]?.items ?? []) : null;
+  const filtered = rows.filter((r) => (!topic || r.item.topic === topic) && (!themeIds || themeIds.has(r.item.id)));
   const shown = all ? filtered : filtered.slice(0, FIRST_PAGE);
   const upcoming = edition.watchlist.filter((w) => w.date >= dateOnly(edition.generatedAt, edition.date)).sort((a, b) => a.date.localeCompare(b.date));
   const before = previousDays(index, edition);
@@ -71,9 +73,24 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
         </Card>
       ) : null}
 
+      {edition.themes.length ? (
+        <View style={{ gap: 8 }}>
+          <SectionTitle>오늘의 큰 흐름</SectionTitle>
+          {edition.themes.map((th, i) => (
+            <Card key={th.title} style={{ gap: 6 }} onPress={() => { setThemeIdx(themeIdx === i ? null : i); setTopic(null); setRegion(null); setAll(true); }} label={`${th.title} 관련 소식 보기`}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Txt size={16} bold style={{ flex: 1 } as never}>{th.title}</Txt>
+                <Badge label={themeIdx === i ? '보는 중' : `소식 ${th.items.length}건`} tone={themeIdx === i ? 'primary' : 'plain'} />
+              </View>
+              <Txt size={14} color={t.sub}>{th.summary}</Txt>
+            </Card>
+          ))}
+        </View>
+      ) : null}
+
       {edition.recap || before.length ? (
         <Card style={{ gap: 10 }}>
-          <Txt size={13} bold color={t.primary}>어제와 이어서 보면</Txt>
+          <Txt size={13} bold color={t.primary}>어제부터 이어지는 이야기</Txt>
           {edition.recap ? <Txt>{edition.recap}</Txt> : null}
           {before.map((e) => (
             <View key={e.id} style={{ gap: 4 }}>
@@ -85,7 +102,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
       ) : null}
 
       <View style={{ gap: 8 }}>
-        <SectionTitle>분야별로 보기</SectionTitle>
+        <SectionTitle right={themeIdx !== null ? <Txt size={13} bold color={t.primary} onPress={() => setThemeIdx(null)}>흐름 보기 해제</Txt> : undefined}>{themeIdx !== null ? edition.themes[themeIdx]?.title : '오늘의 소식'}</SectionTitle>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           <Chip label={`전체 ${rows.length}`} on={topic === null} onPress={() => { setTopic(null); setAll(false); }} />
           {topics.map(([tp, n]) => <Chip key={tp} icon={TOPIC_ICON[tp]} label={`${TOPIC_LABEL[tp]} ${n}`} on={topic === tp} onPress={() => { setTopic(topic === tp ? null : tp); setAll(false); }} />)}
@@ -96,7 +113,6 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
             {regions.map((r) => <Chip key={r.code} icon={r.flag} label={r.name} on={region === r.code} onPress={() => { setRegion(region === r.code ? null : r.code); setAll(false); }} />)}
           </ScrollView>
         ) : null}
-        <Txt size={12} color={t.faint}>카드를 눌러 펼치고 접어요. 핵심 소식은 펼쳐져 있어요.</Txt>
       </View>
 
       {regions.length === 0 ? <Banner text="표시할 지역이 없어요. 설정 → 관심 지역에서 지역을 켜 주세요." tone="info" onPress={() => router.push('/settings')} /> : null}

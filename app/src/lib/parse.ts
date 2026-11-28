@@ -1,4 +1,4 @@
-import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Topic, Watch } from './types';
+import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch } from './types';
 
 export const TOPICS: Topic[] = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'other'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
@@ -38,7 +38,7 @@ function parseItem(raw: unknown, where: string, warnings: string[]): Item | null
   const sources = arr(raw.sources).map(parseSource).filter((s): s is Source => !!s).slice(0, 6);
   const tags = arr(raw.tags).map((t) => str(t, 40)).filter((t): t is string => !!t).slice(0, 8);
   const pub = typeof raw.publishedAt === 'string' && DATE_RE.test(raw.publishedAt) ? raw.publishedAt : undefined;
-  return { id, topic, title, summary, whyItMatters: str(raw.whyItMatters, 400), easy: str(raw.easy, 400), terms: arr(raw.terms).map(parseTerm).filter((x): x is Term => !!x).slice(0, 5), importance, confidence, publishedAt: pub, isUpdate: raw.isUpdate === true, tags, sources };
+  return { id, topic, title, summary, whyItMatters: str(raw.whyItMatters, 400), easy: str(raw.easy, 400), background: str(raw.background, 800), terms: arr(raw.terms).map(parseTerm).filter((x): x is Term => !!x).slice(0, 5), importance, confidence, publishedAt: pub, isUpdate: raw.isUpdate === true, tags, sources };
 }
 
 function parseRegion(raw: unknown, ri: number, warnings: string[]): Region | null {
@@ -52,6 +52,17 @@ function parseRegion(raw: unknown, ri: number, warnings: string[]): Region | nul
     if (p && !seen.has(p.id)) { seen.add(p.id); items.push(p); } else if (p) warnings.push(`${code}: 중복 id(${p.id}) 건너뜀`);
   });
   return { code, name: str(raw.name, 40) ?? code, flag: str(raw.flag, 10) ?? '🌐', summary: str(raw.summary, 400) ?? '', items };
+}
+
+function parseThemes(raw: unknown, regions: Region[]): Theme[] {
+  const ids = new Set(regions.flatMap((r) => r.items.map((i) => i.id)));
+  return arr(raw).map((t): Theme | null => {
+    if (!isObj(t)) return null;
+    const title = str(t.title, 60);
+    const summary = str(t.summary, 600);
+    const items = arr(t.items).filter((x): x is string => typeof x === 'string' && ids.has(x)).slice(0, 10);
+    return title && summary && items.length ? { title, summary, items } : null;
+  }).filter((t): t is Theme => !!t).slice(0, 6);
 }
 
 export function parseEdition(raw: unknown): Parsed<Edition> {
@@ -73,7 +84,7 @@ export function parseEdition(raw: unknown): Parsed<Edition> {
       slot: raw.slot === 'pm' ? 'pm' : 'am', generatedAt: str(raw.generatedAt, 40) ?? `${date}T00:00:00+09:00`,
       title: str(raw.title, 120) ?? `${date} 브리핑`,
       headline: arr(raw.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 6),
-      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600),
+      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions),
     },
     warnings, futureSchema,
   };
@@ -90,7 +101,7 @@ export function parseIndex(raw: unknown): Parsed<BriefIndex> {
     const date = typeof e.date === 'string' && DATE_RE.test(e.date) ? e.date : undefined;
     if (!id || !date) return void warnings.push(`목록 ${i + 1}: id/date 오류로 건너뜀`);
     editions.push({
-      id, date, slot: e.slot === 'pm' ? 'pm' : 'am', title: str(e.title, 120) ?? id,
+      id, date, slot: e.slot === 'pm' ? 'pm' : 'am', generatedAt: str(e.generatedAt, 40), title: str(e.title, 120) ?? id,
       headline: arr(e.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 3),
       regions: arr(e.regions).map((c) => str(c, 12)).filter((c): c is string => !!c),
       itemCount: typeof e.itemCount === 'number' ? e.itemCount : 0, path: str(e.path, 200) ?? `data/editions/${id}.json`,
