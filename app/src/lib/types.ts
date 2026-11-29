@@ -23,7 +23,12 @@ export interface Edition {
   recap?: string;
   /** 오늘 소식들을 관통하는 큰 흐름 */
   themes: Theme[];
+  /** 세계 흐름: 이어지는 큰 이야기들 */
+  worldFlow: WorldFlow[];
 }
+export type FlowStage = 'new' | 'ongoing' | 'cooling';
+/** 며칠에 걸쳐 이어지는 큰 이야기. 같은 id 를 회차마다 이어 쓰면 앱이 날짜별 타임라인으로 쌓는다 */
+export interface WorldFlow { id: string; title: string; stage: FlowStage; summary: string; today: string; items: string[] }
 export interface Theme { title: string; summary: string; items: string[] }
 export interface IndexEntry { id: string; date: string; generatedAt?: string; slot: 'am' | 'pm'; title: string; headline: string[]; regions: string[]; itemCount: number; path: string }
 export interface BriefIndex { schemaVersion: number; updatedAt: string; latest: string | null; editions: IndexEntry[] }

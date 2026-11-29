@@ -5,11 +5,12 @@ import { ScrollView, View } from 'react-native';
 import { ItemCard } from '../../components/ItemCard';
 import { Screen } from '../../components/Screen';
 import { Card, Chip, Empty, Txt, useUi } from '../../components/ui';
+import { glossary } from '../../lib/flow';
 import { compareRegions, byTopic, tagCounts, topicCounts } from '../../lib/explore';
 import { TOPIC_ICON, TOPIC_LABEL, orderRegions } from '../../lib/group';
 import { useBrief } from '../../store';
 
-type Mode = 'topic' | 'tag' | 'compare';
+type Mode = 'topic' | 'tag' | 'compare' | 'glossary';
 
 export default function Explore() {
   const { t, prefs } = useUi();
@@ -18,6 +19,7 @@ export default function Explore() {
   const counts = useMemo(() => topicCounts(latest), [latest]);
   const [topic, setTopic] = useState<string | null>(null);
   const activeTopic = (topic && counts.some((c) => c.topic === topic) ? topic : counts[0]?.topic) as keyof typeof TOPIC_LABEL | undefined;
+  const words = useMemo(() => glossary(editions), [editions]);
   const tags = useMemo(() => tagCounts(editions).slice(0, 60), [editions]);
   const regions = useMemo(() => (latest ? orderRegions(latest.regions, prefs, true) : []), [latest, prefs]);
   const [a, setA] = useState<string | null>(null);
@@ -32,6 +34,7 @@ export default function Explore() {
         <Chip label="주제별" on={mode === 'topic'} onPress={() => setMode('topic')} />
         <Chip label="이슈 추적" on={mode === 'tag'} onPress={() => setMode('tag')} />
         <Chip label="지역 비교" on={mode === 'compare'} onPress={() => setMode('compare')} />
+        <Chip label="용어사전" on={mode === 'glossary'} onPress={() => setMode('glossary')} />
       </ScrollView>
 
       {!latest ? <Empty title="아직 볼 브리핑이 없어요" hint="브리핑이 올라오면 주제·이슈별로 모아 볼 수 있어요." /> : null}
@@ -59,6 +62,21 @@ export default function Explore() {
             </View>
           </>
         ) : <Empty title="태그가 아직 없어요" />
+      ) : null}
+
+      {mode === 'glossary' ? (
+        words.length ? (
+          <>
+            <Txt size={13} color={t.sub}>브리핑에 나온 어려운 말을 한곳에 모았어요. 가나다순이에요.</Txt>
+            {words.map((w) => (
+              <Card key={w.term} style={{ gap: 4 }}>
+                <Txt bold>{w.term}</Txt>
+                <Txt color={t.sub}>{w.meaning}</Txt>
+                {w.count > 1 ? <Txt size={12} color={t.faint}>{`${w.count}번 나왔어요`}</Txt> : null}
+              </Card>
+            ))}
+          </>
+        ) : <Empty title="아직 용어 풀이가 없어요" hint="브리핑에 용어 풀이가 담기면 여기에 쌓여요." />
       ) : null}
 
       {latest && mode === 'compare' ? (
