@@ -41,7 +41,13 @@
             }
           ],
           "whyItMatters": "수출 흐름을 가늠하는 지표예요.",
-          "publishedAt": "2026-11-25"
+          "publishedAt": "2026-11-25",
+          "terms": [
+            {
+              "term": "관세",
+              "meaning": "수입품에 매기는 세금."
+            }
+          ]
         },
         {
           "id": "kr-2",
@@ -142,6 +148,26 @@
           ]
         }
       ]
+    }
+  ],
+  "worldFlow": [
+    {
+      "id": "tariffs",
+      "title": "관세 갈등",
+      "stage": "new",
+      "summary": "새 관세 이야기가 시작됐어요.",
+      "today": "관세안이 처음 나왔어요.",
+      "items": [
+        "kr-1"
+      ]
+    },
+    {
+      "id": "old-story",
+      "title": "지난 이야기",
+      "stage": "cooling",
+      "summary": "끝나 가는 이야기",
+      "today": "잠잠해졌어요.",
+      "items": []
     }
   ]
 }

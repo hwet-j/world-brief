@@ -3,6 +3,7 @@
 //   node scripts/compose.mjs /tmp/cands.json /tmp/picks.json
 // picks.json: { "headline": ["…", …3~5개], "regions": { "KR": { "summary": "…", "items": [
 //   { "refs": ["KR14","KR22"], "title": "한국어 제목", "summary": "2~4문장", "background": "배경 1~3문장", "key": "themes 에서 가리킬 이름", "terms": [{"term":"용어","meaning":"쉬운 뜻"}], "importance": 1|2|3, "whyItMatters": "선택", "topic": "선택(기본: 첫 refs 의 분야)", "tags": ["선택", …] } ] } },
+//   "worldFlow": [{"id":"us-tariffs","title":"미국 관세·통상","stage":"new|ongoing|cooling","summary":"지금까지 상황 2~4문장","today":"오늘 달라진 점 1~2문장","keys":["항목 key",…]}],
 //   "recap": "어제는 …, 오늘은 …", "themes": [{"title":"큰 흐름 이름","summary":"2~3문장","keys":["항목 key",…]}], "watchlist": [...], "notes": "선택" }
 // refs 의 첫 번째가 대표 기사(발행일), 모든 refs 의 출처가 sources 에 들어간다 (서로 다른 출처 2곳 이상이면 confidence high).
 import fs from 'node:fs';
@@ -61,6 +62,13 @@ export function compose(cands, picks, now = new Date()) {
       title: t.title, summary: t.summary,
       items: t.keys.map((k) => { const id2 = keyToId.get(k); if (!id2) throw new Error(`themes 의 key ${k} 가 항목에 없어요`); return id2; }),
     }));
+  }
+  if (picks.worldFlow?.length) {
+    edition.worldFlow = picks.worldFlow.map((w) => {
+      const out = { id: w.id, title: w.title, stage: w.stage, summary: w.summary, today: w.today };
+      if (w.keys?.length) out.items = w.keys.map((k) => { const id2 = keyToId.get(k); if (!id2) throw new Error(`worldFlow 의 key ${k} 가 항목에 없어요`); return id2; });
+      return out;
+    });
   }
   if (picks.watchlist?.length) edition.watchlist = picks.watchlist;
   if (picks.notes) edition.notes = picks.notes;

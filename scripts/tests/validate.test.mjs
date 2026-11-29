@@ -63,3 +63,15 @@ test('index: 최신순, 요약 필드', () => {
   assert.equal(idx.editions[0].path, 'data/editions/2026-11-27-pm.json');
   assert.equal(buildIndex([]).latest, null);
 });
+
+const flow = (over = {}) => ({ id: 'us-tariffs', title: '미국 관세', stage: 'ongoing', summary: '지금까지의 상황', today: '오늘 달라진 점', items: ['kr-1'], ...over });
+
+test('worldFlow: 정상·잘못된 값', () => {
+  assert.deepEqual(validateEdition(edition({ worldFlow: [flow()] }), '2026-11-27-am'), []);
+  assert.match(validateEdition(edition({ worldFlow: [flow({ id: 'Bad Id' })] })).join('\n'), /worldFlow\[0\]\.id/);
+  assert.match(validateEdition(edition({ worldFlow: [flow({ stage: 'x' })] })).join('\n'), /stage/);
+  assert.match(validateEdition(edition({ worldFlow: [flow(), flow()] })).join('\n'), /중복/);
+  assert.match(validateEdition(edition({ worldFlow: [flow({ items: ['nope'] })] })).join('\n'), /항목 id 에 없어요/);
+  assert.match(validateEdition(edition({ worldFlow: [flow({ today: '<b>x</b>' })] })).join('\n'), /HTML/);
+  assert.match(validateEdition(edition({ worldFlow: Array.from({ length: 9 }, (_, i) => flow({ id: `s-${i}` })) })).join('\n'), /최대 8개/);
+});

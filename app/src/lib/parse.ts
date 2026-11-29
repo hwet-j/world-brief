@@ -1,4 +1,4 @@
-import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch } from './types';
+import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch, WorldFlow } from './types';
 
 export const TOPICS: Topic[] = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'other'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
@@ -65,6 +65,22 @@ function parseThemes(raw: unknown, regions: Region[]): Theme[] {
   }).filter((t): t is Theme => !!t).slice(0, 6);
 }
 
+function parseFlow(raw: unknown, regions: Region[]): WorldFlow[] {
+  const ids = new Set(regions.flatMap((r) => r.items.map((i) => i.id)));
+  const seen = new Set<string>();
+  return arr(raw).map((w): WorldFlow | null => {
+    if (!isObj(w)) return null;
+    const id = str(w.id, 40);
+    const title = str(w.title, 60);
+    const summary = str(w.summary, 700);
+    const today = str(w.today, 400);
+    const stage = w.stage === 'new' || w.stage === 'cooling' ? w.stage : 'ongoing';
+    if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id) || seen.has(id) || !title || !summary || !today) return null;
+    seen.add(id);
+    return { id, title, stage, summary, today, items: arr(w.items).filter((x): x is string => typeof x === 'string' && ids.has(x)).slice(0, 8) };
+  }).filter((w): w is WorldFlow => !!w).slice(0, 8);
+}
+
 export function parseEdition(raw: unknown): Parsed<Edition> {
   const warnings: string[] = [];
   if (!isObj(raw)) return { value: null, warnings: ['회차 데이터가 객체가 아니에요'], futureSchema: false };
@@ -84,7 +100,7 @@ export function parseEdition(raw: unknown): Parsed<Edition> {
       slot: raw.slot === 'pm' ? 'pm' : 'am', generatedAt: str(raw.generatedAt, 40) ?? `${date}T00:00:00+09:00`,
       title: str(raw.title, 120) ?? `${date} 브리핑`,
       headline: arr(raw.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 6),
-      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions),
+      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions), worldFlow: parseFlow(raw.worldFlow, regions),
     },
     warnings, futureSchema,
   };

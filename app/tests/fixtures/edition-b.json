@@ -41,7 +41,17 @@
             }
           ],
           "whyItMatters": "전일 지표의 의미를 풀이해요.",
-          "isUpdate": true
+          "isUpdate": true,
+          "terms": [
+            {
+              "term": "관세",
+              "meaning": "수입품에 붙는 세금(최신 설명)."
+            },
+            {
+              "term": "GDP",
+              "meaning": "나라 전체의 경제 규모."
+            }
+          ]
         },
         {
           "id": "kr-2",
@@ -199,5 +209,18 @@
       "title": "[예시] 이미 지난 일정"
     }
   ],
-  "notes": "예시 데이터입니다."
+  "notes": "예시 데이터입니다.",
+  "worldFlow": [
+    {
+      "id": "tariffs",
+      "title": "관세 갈등",
+      "stage": "ongoing",
+      "summary": "관세 이야기가 이어져요.",
+      "today": "협상이 시작됐어요.",
+      "items": [
+        "kr-1",
+        "us-1"
+      ]
+    }
+  ]
 }

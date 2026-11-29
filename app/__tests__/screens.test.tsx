@@ -138,3 +138,17 @@ test('저장·설정·회차·지역·태그 화면', async () => {
   mockParams = { tag: '없는태그' };
   expect(text(await render(<Tag />))).toContain('없어요');
 });
+
+test('세계 흐름: 이어지는 이야기와 타임라인', async () => {
+  const Flow = require('../src/app/(tabs)/flow').default;
+  const r = await render(<Flow />);
+  const t = text(r);
+  expect(t).toContain('세계 흐름');
+  expect(t).toContain('반도체 경쟁');
+  expect(t).toContain('관세 갈등');
+  expect(t).toContain('오늘 달라진 점');
+  await press(r, '관세 갈등');
+  expect(text(r)).toContain('이렇게 이어졌어요');
+  await press(r, '지난 이야기');
+  expect(text(r)).toContain('잠잠해졌어요');
+});

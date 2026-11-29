@@ -107,6 +107,27 @@ export function validateEdition(e, fileId) {
       for (const k of ['title', 'summary']) if (th && typeof th[k] === 'string' && HTML_RE.test(th[k])) err(`${tp}.${k} 에 HTML 이 들어 있어요`);
     });
   }
+  if (e.worldFlow != null) {
+    if (!Array.isArray(e.worldFlow) || e.worldFlow.length > 8) err('worldFlow 는 최대 8개');
+    else {
+      const seen = new Set();
+      e.worldFlow.forEach((w, wi) => {
+        const wp = `worldFlow[${wi}]`;
+        if (!w || typeof w.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,39}$/.test(w.id)) err(`${wp}.id 는 영문 소문자·숫자·하이픈 2~40자`);
+        else if (seen.has(w.id)) err(`${wp}.id ${w.id} 가 중복이에요`);
+        else seen.add(w.id);
+        if (!w || !isStr(w.title, 40)) err(`${wp}.title 은 1~40자`);
+        if (!w || !['new', 'ongoing', 'cooling'].includes(w.stage)) err(`${wp}.stage 는 new|ongoing|cooling`);
+        if (!w || !isStr(w.summary, 500)) err(`${wp}.summary 는 1~500자`);
+        if (!w || !isStr(w.today, 300)) err(`${wp}.today 는 1~300자`);
+        if (w && w.items != null) {
+          if (!Array.isArray(w.items) || w.items.length > 8) err(`${wp}.items 는 최대 8개`);
+          else w.items.forEach((x) => { if (!itemIds.has(x)) err(`${wp}.items 의 ${x} 가 항목 id 에 없어요`); });
+        }
+        for (const k of ['title', 'summary', 'today']) if (w && typeof w[k] === 'string' && HTML_RE.test(w[k])) err(`${wp}.${k} 에 HTML 이 들어 있어요`);
+      });
+    }
+  }
   if (e.notes != null && !isStr(e.notes, 400)) err('notes 는 1~400자');
   if (e.recap != null && !isStr(e.recap, 600)) err('recap 는 1~600자');
   for (const k of ['title', 'notes', 'recap']) if (typeof e[k] === 'string' && HTML_RE.test(e[k])) err(`${k} 에 HTML 이 들어 있어요`);
