@@ -1,0 +1,1280 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-01-pm",
+  "date": "2026-12-01",
+  "slot": "pm",
+  "generatedAt": "2026-12-01T17:55:51+09:00",
+  "title": "12월 1일 저녁 브리핑",
+  "headline": [
+    "🇰🇷 김정은 위원장이 열차로 베이징에 도착해 환영식을 치렀고, 공식 북중 정상회담은 2일로 예상돼요.",
+    "🇺🇸 젠슨 황 엔비디아 CEO가 이번 주 의회에 서는 가운데 하원 정보위 배제 논란과 칩 중국 유출 의혹이 이어져요.",
+    "🇺🇸 미국이 중국 내 사업 위험을 경고했고, 중국은 12월 29일부터 대형 휴머노이드 로봇 수출을 제한한다고 밝혔어요.",
+    "🇰🇷 정부가 석유 최고가격제 2분기 손실보전액을 1조674억원으로 확정하자 정유업계가 반발했어요.",
+    "🇰🇷 '모두의 AI'가 15일 출시되고, 크래프톤은 AI 데이터센터 등에 5270억원을 투자해요."
+  ],
+  "regions": [
+    {
+      "code": "KR",
+      "name": "대한민국",
+      "flag": "🇰🇷",
+      "summary": "김정은 위원장의 첫 중국 국빈 방문이 단연 화제였고, 석유 최고가격제 보전금과 AI 투자 소식이 경제 면을 채웠어요.",
+      "items": [
+        {
+          "id": "kr-1",
+          "topic": "world",
+          "title": "김정은, 열차로 베이징 도착…시진핑 국빈 환영식",
+          "summary": "김정은 북한 국무위원장이 1일 오후 전용 열차를 타고 중국 베이징에 도착했어요. 집권 후 첫 중국 국빈 방문이고, 북한 최고지도자의 국빈 방중은 44년 만이에요. 시진핑 국가주석은 이날 오후 인민대회당 북대청에서 공식 환영식을 열고 정상외교 일정을 시작했어요. 일본 언론은 열차가 1일 0시께(현지 시각) 신의주와 단둥을 잇는 다리를 건넌 것으로 보인다고 전했어요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "북중",
+            "김정은",
+            "시진핑"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261201/135122724/1",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261201/135124476/1",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/politics/12222785",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872461&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "북한이 중국과 경제협력과 대미 전략을 논의하는 자리여서 한반도 정세와 앞으로의 북미 대화에 영향을 줄 수 있어요.",
+          "background": "북중 정상은 지난해 9월 전승절 80주년 열병식과 지난 6월 시 주석의 평양 방문을 계기로 만났어요. 이번이 1년 3개월 사이 세 번째 만남이에요.",
+          "terms": [
+            {
+              "term": "국빈 방문",
+              "meaning": "초청한 나라가 최고 예우로 맞이하는 공식 방문"
+            },
+            {
+              "term": "인민대회당",
+              "meaning": "베이징에 있는 중국의 대표 국가 행사장. 외국 정상 환영식도 여기서 열려요"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-2",
+          "topic": "world",
+          "title": "공식 북중 정상회담 2일 열릴 듯…중국 '한반도 평화·안정' 강조",
+          "summary": "일본 니혼테레비가 중국 정부 관계자의 말을 인용해 시진핑 주석과 김정은 위원장의 공식 회담이 2일에 열릴 것이라고 전했어요. 중국 외교부 마오닝 대변인은 1일 정례브리핑에서 북미 정상 만남을 중재할 뜻이 있느냐는 질문을 받았어요. 대변인은 한반도의 평화와 안정을 지키고 문제를 정치적으로 풀어 가는 것이 각 측에 이익이 된다고 답했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "북중",
+            "정상회담",
+            "북미대화"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872634&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872574&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "중국이 북미 대화에 어떤 역할을 할지 가늠해 볼 단서가 돼요.",
+          "background": "SBS는 이번 회담에서 경제협력과 대미 전략이 논의될 것으로 보인다고 전했어요.",
+          "terms": [
+            {
+              "term": "정례브리핑",
+              "meaning": "외교부 대변인이 정해진 시간에 기자들의 질문에 답하는 공식 설명회"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-3",
+          "topic": "world",
+          "title": "북중 밀착 속 비핵화·남북관계는 의제에서 빠질 듯",
+          "summary": "경향신문은 이번 방중으로 북중이 2018~2019년처럼 정상외교 집중기에 들어섰다고 평가했어요. 그때는 1년 3개월 동안 두 정상이 다섯 번 만났는데, 당시 핵심 의제였던 한반도 비핵화와 남북관계 개선은 그 뒤 북중 대화에서 사라졌어요. 이번에도 테이블에 오를 가능성은 작아 보인다는 분석이에요. 매일경제는 북한이 핵보유국 지위를 굳히고 경제협력을 키우는 데 무게를 둘 것이며, 한국이 논의에서 소외되는 '안보 패싱' 우려가 커진다고 전했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "비핵화",
+            "북중",
+            "남북관계"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612011659001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/politics/12223074",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "한반도 문제의 핵심 당사자인 한국이 논의에서 밀릴 수 있다는 우려가 나와요.",
+          "background": "북한이 핵보유국 지위를 인정받으려면 중국의 지원이 필요하고, 이는 앞으로 북미 협상에서 유리한 조건을 만들려는 전략으로 해석된다고 해요.",
+          "terms": [
+            {
+              "term": "비핵화",
+              "meaning": "북한이 핵무기와 관련 시설을 없애도록 하는 것"
+            },
+            {
+              "term": "안보 패싱",
+              "meaning": "안보 문제를 다루는 중요한 논의에서 한국이 제외되는 상황"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-4",
+          "topic": "world",
+          "title": "'북미회담 거절은 추가 양보 노린 것일 수도'…일본 전문가 분석",
+          "summary": "일본 전문가들은 김정은 위원장의 이번 방중이 앞으로 북미 정상회담을 염두에 둔 행보일 수 있다고 분석했어요. 게이오대 이소자키 아쓰히토 교수는 TV아사히 인터뷰에서, 김 위원장이 지난달 트럼프 대통령과의 회담 제안에 응하지 않은 것도 미국이 더 양보할 것을 내다본 선택일 수 있다고 말했어요. 어디까지나 전문가 한 사람의 해석이라 확정된 사실은 아니에요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "북미회담",
+            "트럼프"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612011632001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            }
+          ],
+          "background": "지난달 아시아태평양경제협력체(APEC) 정상회의를 계기로 한 북미 정상회담은 성사되지 않았어요.",
+          "terms": [
+            {
+              "term": "APEC",
+              "meaning": "아시아·태평양 국가들이 경제협력을 논의하는 정상회의"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-5",
+          "topic": "tech",
+          "title": "'모두의 AI' 15일 출시…이 대통령 '데이터 배당' 제안",
+          "summary": "정부가 국민 누구나 쓸 수 있는 'AI 서비스' 모두의 AI를 15일에 정식으로 내놓는다고 밝혔어요. 배경훈 부총리 겸 과기정통부 장관은 국무회의에서 해외 사업자의 챗봇에 공공·민간 서비스를 연결한 에이전틱 AI 서비스도 함께 제공한다고 했어요. 이재명 대통령은 AI를 쓰며 학습 데이터를 만들어 낸 국민에게 경제적 보상을 돌려주는 '데이터 배당' 도입을 제안했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "AI",
+            "공약",
+            "데이터배당"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612011713001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "공공·복지·쇼핑·교육·의료·부동산 등 일상 분야에서 AI를 쓰는 방식이 바뀔 수 있어요.",
+          "background": "모두의 AI는 이 대통령의 대선 공약이에요.",
+          "terms": [
+            {
+              "term": "에이전틱 AI",
+              "meaning": "질문에 답하는 데서 나아가 사용자 대신 일을 처리하는 AI"
+            },
+            {
+              "term": "데이터 배당",
+              "meaning": "AI 학습에 쓰인 데이터를 만든 사람에게 경제적 보상을 나누는 구상"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-6",
+          "topic": "economy",
+          "title": "석유 최고가격제 손실보전 1조674억원 확정…정유업계 반발",
+          "summary": "정부가 올해 2분기(3월 13일~6월 30일) 정유사 손실보전액을 1조674억원으로 확정했어요. 정유업계가 추산한 손실액 약 3조6000억원의 30% 수준이라 양측 차이가 2조5000억원이 넘어요. 정부는 성과급과 세금 등 업계가 원가에 넣어 달라던 요청을 대부분 받아들이지 않았고, 회계원칙보다 제도 취지를 고려한 정책적 결정이라고 설명했어요. 업계는 재산권 침해라며 반발해 소송 가능성도 거론되고, 통지 후 30일 안에 이의신청을 할 수 있어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "석유",
+            "정유사",
+            "최고가격제"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612011626001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/economy/12223079",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261201/135123075/1",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "정부 가격 통제로 생긴 손실을 어디까지 보전할지 기준이 처음 정해진 사례예요.",
+          "background": "최고가격제는 휘발유·경유·등유에 적용되는 제도로, 시행 9개월 만에 첫 정산이 나왔어요. 정부는 손실보전을 의무가 아닌 지원이라고 보고, 업계는 횡재세를 걷은 격이라는 입장이에요.",
+          "terms": [
+            {
+              "term": "최고가격제",
+              "meaning": "정부가 석유제품 판매가격의 상한을 정하는 제도"
+            },
+            {
+              "term": "손실보전",
+              "meaning": "가격 상한 때문에 생긴 손실을 정부가 일부 메워 주는 것"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-7",
+          "topic": "economy",
+          "title": "모건스탠리, 2027년 말 코스피 목표 9000→7000으로 낮춰",
+          "summary": "모건스탠리가 2027년 말 코스피 기본 시나리오 목표를 9000에서 7000으로 낮췄어요. 강세 시나리오는 1만500에서 9000으로, 약세 시나리오는 6500에서 4000으로 모두 내려갔어요. 지난 6월 11일(현지 시각) 9000을 제시한 지 약 5개월 만이에요. 골드만삭스도 지난달 17일 목표를 9000에서 7500으로 낮췄어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "코스피",
+            "모건스탠리"
+          ],
+          "sources": [
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261201000436",
+              "lang": "ko"
+            }
+          ],
+          "background": "글로벌 투자은행들의 한국 증시 전망이 잇따라 후퇴하고 있다고 보도됐어요.",
+          "terms": [
+            {
+              "term": "시나리오별 목표치",
+              "meaning": "상황이 좋을 때(강세)·보통일 때(기본)·나쁠 때(약세)로 나눠 제시하는 예상 지수"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-8",
+          "topic": "tech",
+          "title": "3분기 D램 매출 24.5% 증가…성장세는 둔화",
+          "summary": "올해 3분기 글로벌 D램 시장 매출은 AI 수요로 24.5% 늘었지만 증가세는 누그러졌어요. 삼성전자가 점유율 1위를 지켰고, SK하이닉스는 평균판매가격이 오르면서 격차를 좁혔어요. 마이크론은 점유율이 내려갔고 대만 업체들은 성숙 공정 시장을 공략해 높은 성장률을 기록했어요. 4분기에는 가격 상승 폭이 제한될 것으로 예상돼요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "반도체",
+            "D램",
+            "삼성전자"
+          ],
+          "sources": [
+            {
+              "name": "조선일보",
+              "url": "https://www.chosun.com/economy/tech_it/2026/12/01/MQ4WEMRTMU2DMNBXMM2WCNBTMI/",
+              "lang": "ko"
+            }
+          ],
+          "background": "AI 서버에 많이 쓰이는 메모리 수요가 D램 시장을 키워 왔어요.",
+          "terms": [
+            {
+              "term": "D램",
+              "meaning": "컴퓨터와 서버가 작업 중인 데이터를 잠시 담아 두는 메모리 반도체"
+            },
+            {
+              "term": "점유율",
+              "meaning": "전체 시장 매출 가운데 한 기업이 차지하는 비중"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-9",
+          "topic": "tech",
+          "title": "크래프톤, AI 신사업에 5270억원…데이터센터 자회사 설립",
+          "summary": "크래프톤이 AI 신사업 확장을 위해 총 5270억원을 투자하기로 했어요. AI 데이터센터를 짓고 운영할 100% 자회사 크래프톤 그리드를 세우며 2500억원을 출자하고, GPU와 부대설비 취득에는 2770억원을 써요. 자체 AI 모델 개발과 연구 인프라도 키울 계획이에요. 별도 법인으로 권한과 책임을 한곳에 모으겠다고 설명했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "크래프톤",
+            "AI",
+            "데이터센터"
+          ],
+          "sources": [
+            {
+              "name": "조선일보",
+              "url": "https://www.chosun.com/economy/tech_it/2026/12/01/GAYDKODBGJQTOZRUMVSWKNZTGU/",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/it/12222896",
+              "lang": "ko"
+            }
+          ],
+          "background": "데이터센터는 시설·운영·안전관리에 전문 역량이 필요해 전담 법인을 만들었다고 해요.",
+          "terms": [
+            {
+              "term": "GPU",
+              "meaning": "AI 계산에 많이 쓰이는 그래픽처리장치"
+            },
+            {
+              "term": "데이터센터",
+              "meaning": "서버와 저장장치를 모아 두고 운영하는 대형 시설"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-10",
+          "topic": "economy",
+          "title": "한국의 대중 무역 위안화 결제 비중 10년 새 3배 이상",
+          "summary": "한국이 중국과 무역할 때 위안화로 결제하는 비중이 최근 10년 새 3배 이상 커졌어요. 위안화 결제 규모는 10년간 3.2배 늘었고, 엔화 대비 위안화 무역 결제 비중은 70%를 넘겼어요. 중국이 저금리를 이어가 위안화로 결제 대금을 조달하는 비용이 낮아진 영향이에요. 국내 금융시장에 미칠 파급에 대비해야 한다는 제언도 나왔어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "위안화",
+            "무역",
+            "환율"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612011724001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "background": "국제금융센터와 중국 교통은행 서울지점이 연 '원·위안 직거래시장 콘퍼런스'에서 나온 분석이에요.",
+          "terms": [
+            {
+              "term": "원·위안 직거래시장",
+              "meaning": "달러를 거치지 않고 원화와 위안화를 바로 맞바꾸는 외환시장"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-11",
+          "topic": "tech",
+          "title": "한·중 8세대 OLED 양산·신기술 경쟁 가속",
+          "summary": "중국 비전옥스는 안후이성 허페이에 짓는 8.6세대 OLED 생산시설을 올해 12월 점등하고 내년에 양산·출하를 시작하겠다고 했어요. 유리원장 기준 월 3만2000장을 만들 수 있는 규모이고, 포토리소그래피 기반 기술 'ViP'를 써요. 업계는 실제 양산 시점을 내년 말쯤으로 보고 있어요. 한국 업체와 중국 업체가 파인메탈마스크(FMM)를 쓰지 않는 신기술 도입에서도 경쟁하고 있어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "OLED",
+            "디스플레이",
+            "중국"
+          ],
+          "sources": [
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261201000314",
+              "lang": "ko"
+            }
+          ],
+          "background": "8세대 OLED를 둘러싼 한국과 중국 디스플레이 업계의 경쟁이 빨라지고 있어요.",
+          "terms": [
+            {
+              "term": "8세대 OLED",
+              "meaning": "더 큰 유리 기판에서 OLED 패널을 한꺼번에 많이 만드는 최신 생산 라인"
+            },
+            {
+              "term": "FMM",
+              "meaning": "OLED 발광 물질을 정해진 자리에 입힐 때 쓰는 미세한 금속 마스크"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-12",
+          "topic": "security",
+          "title": "군사시설 커넥티드카 출입 기준 마련…내년 1월 시행 목표",
+          "summary": "국방부가 커넥티드카의 군사시설 출입 통제 기준을 마련하고 내년 1월 1일 시행을 목표로 한다고 밝혔어요. 차량이 군사 정보를 유출할 위험을 반영한 기준이에요. 국가정보원이 10월에 중앙부처·군·지자체·공공기관에 차량과 카메라 탑재 IoT 기기의 보안조치를 강화하라고 전달한 데 따른 후속 대응이에요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "안보",
+            "커넥티드카",
+            "국방",
+            "보안"
+          ],
+          "sources": [
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261201000431",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "차량에 달린 카메라와 통신 기능이 보안 구멍이 될 수 있다는 인식이 정책으로 이어졌어요.",
+          "background": "국정원은 국가보안시설의 차량·사물인터넷 기기 보안관리를 강화하라고 주문했어요.",
+          "terms": [
+            {
+              "term": "커넥티드카",
+              "meaning": "인터넷에 연결돼 데이터를 주고받는 자동차"
+            },
+            {
+              "term": "IoT",
+              "meaning": "사물인터넷. 인터넷에 연결된 각종 기기"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-13",
+          "topic": "economy",
+          "title": "초광역특구 노동특례 사회적대화, 2개월 넘게 합의 못 해",
+          "summary": "주 52시간제 예외 등 초광역특구 안의 노동특례를 논의하는 사회적대화가 2개월 넘게 이어지지만 주요 쟁점의 합의점은 찾지 못했어요. 지난 9월 22일 시작해 12번의 실무협의체 회의를 열었고, 12차 정례회의에서는 노사관계·참여 의제에 합의했어요. 산업통상부 장관과 고용노동부 장관의 입장이 서로 다르고 대통령은 시행령 개정을 언급해 혼선이 커졌다는 지적이 나와요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "노동",
+            "주52시간",
+            "특구"
+          ],
+          "sources": [
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/economy/12223095",
+              "lang": "ko"
+            }
+          ],
+          "background": "초광역특구법과 관련한 원포인트 사회적대화예요.",
+          "terms": [
+            {
+              "term": "사회적대화",
+              "meaning": "정부·노동계·경영계가 모여 정책을 협의하는 자리"
+            },
+            {
+              "term": "노동특례",
+              "meaning": "특정 지역·산업에서 일반 노동 규정의 예외를 허용하는 것"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-14",
+          "topic": "politics",
+          "title": "신용한 충북지사 불구속 기소…선거법 위반 혐의",
+          "summary": "청주지방공소청이 1일 신용한 충북지사와 선거캠프 핵심 관계자 2명을 공직선거법 위반 혐의로 불구속 기소했어요. 혐의는 매수 및 이해유도·기부행위·선거운동방법 위반이에요. 공소청에 따르면 신 지사는 민주당 충북지사 경선을 앞둔 2월 21일부터 일주일간 캠프 관계자 10여 명 명의로 휴대전화를 개통해 당원들에게 지지를 호소하는 문자 2만여 건을 보냈다는 혐의를 받아요. 사업가 자금 수천만원을 동원했다는 의혹도 받아요. 기소는 재판에 넘긴다는 뜻이고 유죄가 확정된 것은 아니에요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "정치",
+            "지방선거",
+            "공직선거법",
+            "충북"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261201173400064",
+              "lang": "ko"
+            }
+          ],
+          "background": "6·3 지방선거를 앞두고 불거진 불법 선거운동 의혹 사건이에요.",
+          "terms": [
+            {
+              "term": "불구속 기소",
+              "meaning": "구속하지 않은 채 재판에 넘기는 것"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "kr-15",
+          "topic": "society",
+          "title": "경주 강동면 산불 4시간여 만에 큰불 잡아",
+          "summary": "1일 낮 12시 55분쯤 경북 경주시 강동면 다산리 일대 야산에서 난 산불이 4시간여 만에 큰불이 잡혔어요. 산림청 중앙사고수습본부는 진화헬기 27대와 차량 81대, 인력 326명을 투입했다고 밝혔어요. 당국은 일몰과 함께 헬기를 철수하고 지상 인력 중심으로 야간 잔불 정리에 들어갔어요.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "사회",
+            "산불",
+            "경주"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872610&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/2026120125797",
+              "lang": "ko"
+            }
+          ],
+          "terms": [
+            {
+              "term": "주불·잔불",
+              "meaning": "주불은 불길이 센 큰불, 잔불은 큰불을 잡은 뒤 남은 작은 불씨"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "name": "미국",
+      "flag": "🇺🇸",
+      "summary": "엔비디아 젠슨 황 CEO의 의회 출석이 정치권과 AI 칩 정책의 중심에 섰고, 미중 갈등과 스페인 총선 결과도 눈에 띄었어요.",
+      "items": [
+        {
+          "id": "us-1",
+          "topic": "politics",
+          "title": "젠슨 황, 이번 주 의회 출석…하원 정보위 배제 논란",
+          "summary": "엔비디아의 젠슨 황 CEO가 이번 주 여러 의회 위원회에 나올 예정이에요. 액시오스에 따르면 하원 공화당은 화요일 비공개 브리핑에 외교위와 중국특별위만 포함하고 정보위원회는 뺐어요. CNBC는 정보위 민주당 간사 짐 하임스가, 정보위 양당 최고위 인사가 화요일 면담에 참여하지 않는다고 밝혔고 공화당 소속 릭 크로퍼드 위원장의 결정이라고 했다고 전했어요. 이 일로 여야 간 긴장이 커졌어요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "엔비디아",
+            "의회",
+            "젠슨황"
+          ],
+          "sources": [
+            {
+              "name": "Axios",
+              "url": "https://www.axios.com/2026/11/30/jensen-huang-briefing-intelligence-committee-gop",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/11/30/business/dealbook/jensen-huang-washington-hearings.html",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/nvidia-ceo-testimony-and-shutdown-fight-highlight-busy-week-for-congress",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "AI 칩의 중국 유출을 의회가 어떻게 따질지, 여야가 정보를 어떻게 나눌지 보여 주는 자리예요.",
+          "background": "황 CEO는 중국 스파이 혐의를 받는 여성과 관계를 맺었다는 사실이 알려진 지 몇 주 만에 의회에 서요. 의원들은 첨단 엔비디아 칩이 어떻게 중국으로 갔는지 알고 싶어 해요.",
+          "terms": [
+            {
+              "term": "하원 정보위원회",
+              "meaning": "정보기관 활동을 감독하는 하원 위원회"
+            },
+            {
+              "term": "비공개 브리핑",
+              "meaning": "언론과 일반에 공개하지 않고 의원들에게만 설명하는 자리"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-2",
+          "topic": "tech",
+          "title": "엔비디아, 칩 추적·준법 체계 강화…중국 유출 의혹 속",
+          "summary": "블룸버그는 엔비디아의 최신 블랙웰 칩이 중국 데이터센터에서 발견됐다고 보도했어요. 이 데이터센터는 스파이 혐의를 받는 전 메가스피드 창업자와 연결돼 있다고 해요. 엔비디아는 월요일 수출통제 프로그램을 넓혀 비미국 네오클라우드 업체가 칩 추적 도구 '플릿 인텔리전스'를 써서 칩의 신원을 확인하게 하겠다고 밝혔어요. 수출통제를 감독할 새 최고준법책임자는 황 CEO와 이사회 양쪽에 보고하는 구조이고, 외부 후보를 보고 있어요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "엔비디아",
+            "수출통제",
+            "AI칩"
+          ],
+          "sources": [
+            {
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "미국이 첨단 칩의 중국 유입을 얼마나 막고 있는지가 AI 경쟁의 핵심 쟁점이 되고 있어요.",
+          "background": "엔비디아는 의회가 황 CEO에게 칩이 불법으로 돌려졌는지 묻기 전에 대책을 내놓았어요.",
+          "terms": [
+            {
+              "term": "수출통제",
+              "meaning": "안보를 이유로 특정 기술·제품을 특정 국가에 팔지 못하게 하는 규제"
+            },
+            {
+              "term": "네오클라우드",
+              "meaning": "AI 연산용 GPU를 빌려주는 신생 클라우드 업체"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-3",
+          "topic": "tech",
+          "title": "트럼프 압박에 황 복귀…이사회 대폭 개편 검토 보도",
+          "summary": "엔비디아 이사회는 황 CEO가 혼외 관계를 시인한 뒤 그를 물러나게 했어요. 그런데 백악관 압박 속에 지난주 황 CEO가 복귀했고, 거버넌스 전문가들은 트럼프 대통령이 사실상 이사회 결정을 뒤집었다고 평가했어요. 테크크런치는 엔비디아가 이사회의 대대적 개편을 검토 중이라고 전했어요. 복귀 다음 날 황 CEO는 직원들에게 행동강령을 어겼고 큰 잘못을 했다며 사과하고 상담 치료를 받고 있다고 밝혔어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "엔비디아",
+            "이사회",
+            "트럼프"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/11/23/technology/jensen-huang-nvidia-board-trump.html",
+              "lang": "en"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/11/24/technology/jensen-huang-apology-nvidia-ceo.html",
+              "lang": "en"
+            }
+          ],
+          "background": "회사 이사회가 정한 인사를 대통령이 사실상 바꾼 이례적인 사례로 평가돼요.",
+          "terms": [
+            {
+              "term": "거버넌스",
+              "meaning": "기업이 의사결정과 견제를 하는 지배구조"
+            }
+          ],
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "id": "us-4",
+          "topic": "tech",
+          "title": "황 복귀에 중국은 엇갈린 반응…칩 접근 논란 확산",
+          "summary": "NPR에 따르면 중국에서는 황 CEO의 복귀를 두고 반응이 엇갈려요. 중국 정부는 엔비디아 칩을 아예 원하는지부터 따져 보고 있어요. AP는 이번 일이 미국이 경쟁국 중국으로 첨단 칩이 가는 것을 충분히 막고 있는지에 대한 논쟁에 불을 붙였다고 전했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "엔비디아",
+            "중국",
+            "AI칩"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/25/nx-s1-6053915/how-jensen-huangs-return-as-nvidias-ceo-is-going-over-in-china",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/how-the-nvidia-scandal-heightens-scrutiny-of-chinese-access-to-american-chip-technology",
+              "lang": "en"
+            }
+          ],
+          "background": "엔비디아 칩은 AI 계산 능력이 뛰어나 AI 패권 경쟁의 핵심 자원이에요.",
+          "publishedAt": "2026-11-26"
+        },
+        {
+          "id": "us-5",
+          "topic": "economy",
+          "title": "미국, 자국 기업에 '중국 사업 위험 커졌다' 경고",
+          "summary": "트럼프 행정부가 월요일 중국에서 사업하는 미국 기업들에 법적·규제·운영상 위험이 높아졌다고 경고했어요. 최근 중국이 도입한 일련의 규칙이 중국 사업 환경을 크게 악화시켰다는 판단이에요. 이 때문에 기업들이 미국 법을 지키기가 점점 위험해지고 중국과의 관계를 다시 생각할 수 있다고 했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "미중갈등",
+            "기업",
+            "규제"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/trump-administration-issues-new-warning-to-u-s-companies-about-risks-in-china",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "미국 기업의 중국 투자·공급망 결정에 영향을 줄 수 있어요.",
+          "background": "미국은 중국의 새 규제를 두고 사업 환경이 나빠졌다고 평가했어요.",
+          "terms": [
+            {
+              "term": "공급망",
+              "meaning": "원료 조달부터 생산·유통까지 이어지는 일련의 과정"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-6",
+          "topic": "economy",
+          "title": "중국, 12월 29일부터 대형 휴머노이드 로봇·기술 수출 제한",
+          "summary": "중국 상무부와 세관 당국이 월요일 늦게 공동 발표에서 12월 29일부터 크고 성능이 높은 휴머노이드 로봇과 관련 전문 기술의 수출을 제한한다고 밝혔어요. 민간과 군사 양쪽에 쓰일 수 있는 품목이라 국가안보를 이유로 들었어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "중국",
+            "로봇",
+            "수출통제"
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
+              "lang": "en"
+            }
+          ],
+          "background": "민군 겸용 품목의 수출을 통제하는 조치예요.",
+          "terms": [
+            {
+              "term": "휴머노이드 로봇",
+              "meaning": "사람과 비슷한 모습과 움직임을 가진 로봇"
+            },
+            {
+              "term": "민군 겸용",
+              "meaning": "민간과 군사 양쪽에 쓸 수 있는 기술·제품"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-7",
+          "topic": "world",
+          "title": "미국 언론이 본 김정은 방중…시진핑의 '중개자' 지렛대",
+          "summary": "AP와 NPR은 김정은 위원장이 화요일 베이징에 도착해 첫 중국 국빈 방문에 들어갔다고 전했어요. 열차는 월요일 밤 압록강의 중조우의교를 건넜어요. NYT는 김 위원장이 여전히 중국에 크게 의존하고 있으며 시진핑 주석은 김 위원장과 트럼프 대통령 사이의 통로가 되어 협상력을 키울 수 있다고 분석했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "북중",
+            "김정은",
+            "미국"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/30/g-s1-156285/north-koreas-kim-jong-un-heads-to-china-for-first-state-visit",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/11/30/world/asia/north-korea-kim-jong-un-china-summit.html",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/30/g-s1-156162/china-north-korea-state-visit",
+              "lang": "en"
+            }
+          ],
+          "background": "북한 관영 매체는 지난달 25일 김 위원장이 핵무기용 물질 생산시설이라고 밝힌 곳을 점검했다고 전했어요.",
+          "terms": [
+            {
+              "term": "중개자(conduit)",
+              "meaning": "두 당사자 사이에서 메시지와 협상을 이어 주는 통로 역할"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-8",
+          "topic": "world",
+          "title": "스페인 총선서 극우 약진…유럽 극우 '내년 선거' 기대",
+          "summary": "스페인 총선에서 극우 정당 복스가 크게 약진했고, 유럽에서 가장 눈에 띄는 좌파 지도자 중 한 명인 페드로 산체스 총리가 패배했어요. 극우 민족주의 세력이 군부독재 종식 이후 처음으로 정부에 들어갈 가능성이 열렸어요. 유럽 각국 극우 지도자들은 이를 환영하며 내년 유럽 선거들을 내다보고 있어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "스페인",
+            "극우",
+            "유럽"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/far-right-leaders-across-europe-cheer-results-of-spains-election-and-look-ahead-to-2027-elections",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/spains-election-results-reflect-europes-growing-shift-to-the-right",
+              "lang": "en"
+            }
+          ],
+          "background": "유럽 여러 나라가 우경화하는 흐름이 이어지고 있다고 PBS가 짚었어요.",
+          "terms": [
+            {
+              "term": "복스(Vox)",
+              "meaning": "스페인의 극우 정당"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-9",
+          "topic": "security",
+          "title": "캐나다 정부, AI 활용 의심 공격에 일부 온라인 서비스 중단 경고",
+          "summary": "캐나다 정부가 'AI 지원 도구'를 쓰는 것으로 보이는 해커들이 몇 주째 정부 온라인 서비스와 사이트를 침해하고 있다고 밝혔어요. 상황에 따라 일부 온라인 서비스를 중단할 수 있다고 경고했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "안보",
+            "캐나다",
+            "해킹",
+            "AI"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/01/world/canada/canada-government-ai-cyberattack.html",
+              "lang": "en"
+            }
+          ],
+          "terms": [
+            {
+              "term": "사이버 공격",
+              "meaning": "해커가 컴퓨터 시스템에 침입해 정보를 빼내거나 서비스를 마비시키는 행위"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-10",
+          "topic": "economy",
+          "title": "트럼프 '성장률 수치는 가짜'…상무부 조사 요구",
+          "summary": "트럼프 대통령은 지난 목요일 상무부가 중간선거를 앞두고 일부러 틀린 경제성장률을 발표했다고 주장하며 조사를 하겠다고 했어요. AP는 트럼프 대통령이 자신의 주장과 맞지 않는 경제 통계의 신뢰를 흔들려는 시도를 되풀이해 왔다고 짚었어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "GDP",
+            "트럼프",
+            "상무부"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/trump-calls-gdp-figures-fake-and-demands-an-investigation-of-commerce-department",
+              "lang": "en"
+            }
+          ],
+          "background": "GDP는 한 나라가 일정 기간 만든 재화와 서비스의 총액으로 경제 성적표로 쓰여요.",
+          "terms": [
+            {
+              "term": "GDP",
+              "meaning": "한 나라 안에서 일정 기간 새로 만든 재화와 서비스의 총가치"
+            }
+          ],
+          "publishedAt": "2026-11-27"
+        },
+        {
+          "id": "us-11",
+          "topic": "economy",
+          "title": "트럼프 새 관세 계획, 중국·EU 등 14곳 겨냥",
+          "summary": "트럼프 행정부가 중국과 유럽연합 등 12개 주요 교역국을 포함해 새 관세를 매기는 계획을 밝혔어요. 중국이 가장 높은 세율을 맞아 대부분 제품에 새 20% 관세가 붙어요. PBS는 월스트리트저널의 게빈 베이드 기자와 이 관세가 미국인과 경제에 미칠 영향을 다뤘어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "관세",
+            "중국",
+            "EU"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/how-trumps-newest-tariffs-could-impact-americans-and-the-economy",
+              "lang": "en"
+            }
+          ],
+          "background": "관세는 수입품에 붙는 세금으로 수입 가격과 소비자 물가에 영향을 줄 수 있어요.",
+          "terms": [
+            {
+              "term": "관세",
+              "meaning": "수입품에 붙이는 세금"
+            }
+          ],
+          "publishedAt": "2026-11-26"
+        },
+        {
+          "id": "us-12",
+          "topic": "politics",
+          "title": "중간선거 참패 뒤 백악관 낙관론 vs 민주당 '부패' 프레임",
+          "summary": "더 힐에 따르면 스티븐 밀러 백악관 참모는 월요일 트럼프 대통령 임기 남은 2년이 미국 역사상 가장 훌륭할 것이라고 낙관했어요. 공화당은 중간선거 패배와 당내 분열로 흔들리는 상황이에요. 한편 2028년 대선 후보군인 민주당 인사들은 엔비디아 CEO 복귀를 정부 부패의 사례로 공격하고 있어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "중간선거",
+            "공화당",
+            "민주당"
+          ],
+          "sources": [
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/homenews/administration/6250162-miller-predicts-greatest-trump-years/",
+              "lang": "en"
+            },
+            {
+              "name": "Politico",
+              "url": "https://www.politico.com/news/2026/11/23/democrats-2028-nvidia-trump-corruption-message-01181056",
+              "lang": "en"
+            }
+          ],
+          "background": "민주당은 부패 프레임을 중간선거 내내 써 온 주제로 이어 가고 있어요.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-13",
+          "topic": "politics",
+          "title": "의회 바쁜 한 주: 셧다운 시한, 상원 민주당 지도부 선거",
+          "summary": "의회는 이번 주 정부 셧다운을 피하려는 시한을 앞두고 있어요. 화요일에는 상원 민주당이 새 지도부를 뽑고, 크리스 밴 홀런 상원의원이 지도부 도전 의사를 밝혔어요. 폭스뉴스는 숀 더피 교통부 장관의 500억 달러 규모 연방항공청(FAA) 계획이 상원에서 순탄치 않을 것이라고 전했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "의회",
+            "셧다운",
+            "상원"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/nvidia-ceo-testimony-and-shutdown-fight-highlight-busy-week-for-congress",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/van-hollen-on-huang-economic-risks-from-ai-his-case-to-lead-democrats",
+              "lang": "en"
+            },
+            {
+              "name": "Fox News",
+              "url": "https://www.foxnews.com/politics/reporters-notebook-duffys-50b-faa-plan-faces-senate-turbulence-democrats-take-control",
+              "lang": "en"
+            }
+          ],
+          "background": "여기에 엔비디아 CEO의 의회 증언까지 겹쳐 일정이 빡빡해요.",
+          "terms": [
+            {
+              "term": "셧다운",
+              "meaning": "예산 합의가 늦어져 정부 기관 일부가 일시 멈추는 상황"
+            },
+            {
+              "term": "FAA",
+              "meaning": "미국 연방항공청. 항공 안전과 관제를 맡아요"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-14",
+          "topic": "economy",
+          "title": "블랙프라이데이 온라인 지출 사상 최고…AI 쇼핑 확산",
+          "summary": "AP에 따르면 블랙프라이데이에 미국 소비자의 온라인 지출이 사상 최고였고 매장을 찾은 사람은 줄었어요. 가솔린과 자동차를 뺀 소매 판매는 5.8% 늘었어요. 높은 물가 속에서도 사이버먼데이가 하루 온라인 지출 기록을 세울 수 있다는 전망이 나왔어요. 전미소매협회(NRF) 조사에서는 쇼핑객의 59%가 이번 연휴 쇼핑에 AI를 쓸 계획이었어요.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "소비",
+            "블랙프라이데이",
+            "AI쇼핑"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/economy/u-s-shoppers-spent-billions-on-black-friday-while-seeking-wide-ranging-deals",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/economy/cyber-monday-could-set-a-daily-online-spending-record-amid-high-inflation",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/25/nx-s1-6048524/what-to-know-before-using-ai-agents-for-black-friday-shopping",
+              "lang": "en"
+            }
+          ],
+          "background": "추수감사절 당일과 블랙프라이데이에도 전자상거래 기록이 나왔어요.",
+          "terms": [
+            {
+              "term": "사이버먼데이",
+              "meaning": "추수감사절 뒤 월요일로, 온라인 쇼핑 할인이 몰리는 날"
+            }
+          ],
+          "publishedAt": "2026-11-30"
+        },
+        {
+          "id": "us-15",
+          "topic": "health",
+          "title": "'MAHA 맘' 사라 브레너, FDA 청장 대행으로",
+          "summary": "로버트 케네디 주니어 보건복지부 장관이 월요일 사라 브레너 박사가 식품의약국(FDA) 청장 직무를 대행한다고 발표했어요. 트럼프 대통령이 영구 청장 후보 지명을 철회한 지 2주 만이에요. 브레너 박사는 케네디 장관의 MAHA 운동과 가까운 인물로 소개됐어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "보건",
+            "FDA",
+            "케네디",
+            "보건"
+          ],
+          "sources": [
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/homenews/administration/6250076-brenner-to-lead-fda/",
+              "lang": "en"
+            }
+          ],
+          "background": "후보 철회 뒤 영구 청장 인선은 아직 정해지지 않았어요.",
+          "terms": [
+            {
+              "term": "MAHA",
+              "meaning": "'미국을 다시 건강하게'라는 뜻의 케네디 장관의 건강 운동 구호"
+            },
+            {
+              "term": "청장 대행",
+              "meaning": "정식 청장이 임명될 때까지 임시로 업무를 맡는 사람"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "us-16",
+          "topic": "society",
+          "title": "교통부, 철도 건널목 학교버스·위험물 트럭 정차 의무 폐지 검토",
+          "summary": "미국 교통부가 학교버스와 위험물을 실은 트럭이 전국 7만 곳이 넘는 철도 건널목에서 반드시 멈추게 한 규정을 없애는 방안을 검토하고 있어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회",
+            "교통",
+            "철도",
+            "안전"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/30/nx-s1-6051020-e1/school-buses-hazmats-wouldnt-have-to-stop-at-many-rail-crossings-under-dot-plan",
+              "lang": "en"
+            }
+          ],
+          "terms": [
+            {
+              "term": "위험물 트럭",
+              "meaning": "유독 물질이나 가연성 물질 같은 위험한 화물을 싣는 트럭"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "title": "북중 정상외교와 한반도",
+      "summary": "김정은 위원장이 44년 만에 중국을 국빈 방문했어요. 의제는 경제협력과 대미 전략이 될 것으로 보이고, 비핵화와 남북관계는 빠질 것이라는 분석이 나와요. 미국도 이 흐름을 지켜보고 있어요.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3",
+        "kr-4",
+        "us-7"
+      ]
+    },
+    {
+      "title": "엔비디아 사태와 AI 칩 단속",
+      "summary": "젠슨 황 CEO의 복귀 논란이 의회 증언으로 이어지고 있어요. 첨단 칩이 중국으로 흘러갔는지가 핵심 쟁점이라 엔비디아는 추적과 준법 체계를 서둘러 강화하고 있어요.",
+      "items": [
+        "us-1",
+        "us-2",
+        "us-3",
+        "us-4"
+      ]
+    },
+    {
+      "title": "미중 갈등의 새 국면",
+      "summary": "미국은 자국 기업에 중국 내 사업 위험을 경고했고, 중국은 대형 휴머노이드 로봇 수출을 막겠다고 했어요. 새 관세 계획까지 겹쳐 양국 모두 규제와 단속의 칼날을 세우고 있어요.",
+      "items": [
+        "us-5",
+        "us-6",
+        "us-11"
+      ]
+    },
+    {
+      "title": "AI 투자 확대와 한국 산업",
+      "summary": "정부는 국민 누구나 쓰는 'AI 서비스'를 내놓고, 기업은 데이터센터와 GPU에 큰돈을 쓰고 있어요. D램 시장은 AI 수요로 크게 컸지만 성장세는 한풀 꺾였어요.",
+      "items": [
+        "kr-5",
+        "kr-9",
+        "kr-8"
+      ]
+    },
+    {
+      "title": "정유·증시를 둘러싼 정책 논란",
+      "summary": "석유 최고가격제 손실보전액을 두고 정부와 정유업계 시각이 크게 갈렸어요. 외국계 투자은행들은 코스피 전망치를 잇따라 낮추고 있어요.",
+      "items": [
+        "kr-6",
+        "kr-7"
+      ]
+    }
+  ],
+  "worldFlow": [
+    {
+      "id": "korean-peninsula",
+      "title": "한반도·북중 관계",
+      "stage": "ongoing",
+      "summary": "김정은 방중설이 이어졌고 지난 6월에는 시진핑 주석이 평양을 국빈 방문했어요. 지난달 APEC을 계기로 한 북미 정상회담은 성사되지 않았고, 최근 북중이 김 위원장의 중국 국빈 방문을 발표했어요.",
+      "today": "김 위원장이 열차로 베이징에 도착해 인민대회당 환영식을 치렀고, 공식 정상회담은 2일에 열릴 것으로 알려졌어요.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3",
+        "kr-4",
+        "us-7"
+      ]
+    },
+    {
+      "id": "ai-chips",
+      "title": "AI 반도체 패권과 엔비디아",
+      "stage": "ongoing",
+      "summary": "젠슨 황 CEO는 혼외 관계 시인으로 이사회에서 물러났다가 백악관의 압박 속에 복귀했어요. 중국 스파이 혐의를 받는 인물과의 관계가 칩 유출로 이어졌는지가 쟁점이에요.",
+      "today": "황 CEO의 의회 출석을 앞두고 하원 정보위 배제 논란이 일었고, 엔비디아는 칩 추적 도구와 준법 책임자 체계를 강화한다고 밝혔어요.",
+      "items": [
+        "us-1",
+        "us-2",
+        "us-3",
+        "us-4"
+      ]
+    },
+    {
+      "id": "us-tariffs",
+      "title": "미국 관세·통상과 미중 갈등",
+      "stage": "ongoing",
+      "summary": "트럼프 행정부는 중국과 EU 등 주요 교역국에 새 관세를 제안했고, 중국에는 대부분 제품에 20%가 붙는 안이 나왔어요. 중간선거에서 물가 문제로 크게 진 뒤 공화당 안에서도 재검토 목소리가 나왔어요.",
+      "today": "미국이 중국 내 사업 위험을 자국 기업에 경고했고, 중국은 12월 29일부터 대형 휴머노이드 로봇 수출을 제한한다고 발표했어요.",
+      "items": [
+        "us-11",
+        "us-5",
+        "us-6"
+      ]
+    },
+    {
+      "id": "us-midterm",
+      "title": "선거 이후 미국 정치 재편",
+      "stage": "ongoing",
+      "summary": "중간선거에서 공화당이 의회 다수를 잃은 뒤 책임 공방과 정책 기조 논란이 이어져 왔어요.",
+      "today": "의회가 셧다운 시한과 상원 민주당 지도부 선거를 앞두고 바쁜 한 주를 맞았고, 트럼프 대통령은 GDP 수치가 가짜라며 상무부 조사를 요구했어요.",
+      "items": [
+        "us-12",
+        "us-13",
+        "us-10"
+      ]
+    },
+    {
+      "id": "global-elections",
+      "title": "세계 선거·정치 일정",
+      "stage": "ongoing",
+      "summary": "세계 곳곳에서 선거 결과와 정부 구성 협상이 이어지고 있고, 유럽에서는 극우 정당의 약진이 두드러져요.",
+      "today": "스페인 총선에서 산체스 총리가 물러나게 됐고, 극우 정당 복스가 독재 종식 이후 처음 정부에 참여할 길이 열렸어요.",
+      "items": [
+        "us-8"
+      ]
+    },
+    {
+      "id": "kr-markets",
+      "title": "한국 증시·경기와 정책",
+      "stage": "ongoing",
+      "summary": "최근 증시 변동성이 커져 금융당국이 증안펀드 등으로 대응해 왔어요. 코스피는 5,000선을 되찾았지만 전망은 엇갈려요.",
+      "today": "모건스탠리가 2027년 말 코스피 목표를 9000에서 7000으로 낮췄고, 정부는 석유 최고가격제 손실보전액을 확정했어요.",
+      "items": [
+        "kr-7",
+        "kr-8",
+        "kr-10",
+        "kr-6"
+      ]
+    },
+    {
+      "id": "kr-politics",
+      "title": "한국 여야 대치와 정치권 수사",
+      "stage": "ongoing",
+      "summary": "민주당의 대법원장 탄핵 추진을 둘러싼 논란이 이어지고 당내 갈등도 커졌어요.",
+      "today": "탄핵 관련 새 소식은 이번 원본에 없었고, 6·3 지방선거 불법 선거운동 의혹으로 신용한 충북지사가 기소됐어요.",
+      "items": [
+        "kr-14",
+        "kr-13"
+      ]
+    },
+    {
+      "id": "kr-ai-push",
+      "title": "한국 AI 서비스·인프라 경쟁",
+      "stage": "new",
+      "summary": "AI 수요가 반도체 시장을 키우는 가운데, 정부는 국민용 AI 서비스를 준비하고 기업들은 데이터센터와 GPU 확보에 나서고 있어요.",
+      "today": "정부가 '모두의 AI'를 15일 출시한다고 밝혔고, 크래프톤은 AI 데이터센터 자회사를 세우며 5270억원을 투자하기로 했어요.",
+      "items": [
+        "kr-5",
+        "kr-9"
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "date": "2026-12-02",
+      "title": "시진핑·김정은 공식 북중 정상회담(일본 언론 보도 기준)",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "'모두의 AI' 정식 서비스 시작",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "중국의 대형 휴머노이드 로봇·기술 수출 제한 시작",
+      "region": "US"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "국방부 커넥티드카 군사시설 출입 기준 시행 목표",
+      "region": "KR"
+    }
+  ],
+  "notes": "원본 RSS 소개문에 있는 내용만 요약했어요. 일부 기사는 소개문이 잘려 있어 세부 내용이 빠졌을 수 있어요. 시각은 한국 시간 기준이며 외국 시각은 현지 시각을 밝혔어요.",
+  "recap": "아침에는 김정은 위원장이 열차로 중국을 향해 출발했고 젠슨 황의 의회 출석이 임박했다고 전했어요. 저녁인 지금은 김 위원장이 베이징에 도착해 시진핑 주석의 환영식을 받았고, 황 CEO를 둘러싸고는 하원 정보위 배제 논란과 엔비디아의 칩 추적 강화 소식이 더해졌어요."
+}
