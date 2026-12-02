@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import * as Linking from 'expo-linking';
 import { Alert, Pressable, Switch, TextInput, View } from 'react-native';
 
 import { Screen } from '../../components/Screen';
@@ -7,6 +8,7 @@ import { knownRegions, orderRegions } from '../../lib/group';
 import { formatBytes } from '../../lib/misc';
 import { applyDailyReminder } from '../../lib/notify';
 import { validSrc } from '../../lib/source';
+import { RELEASES_PAGE, hasNewer, ownBuildNumber, type LatestApk } from '../../lib/update';
 import type { FontScale, ThemeMode } from '../../lib/types';
 import { useBrief } from '../../store';
 import { R } from '../../theme';
@@ -29,7 +31,9 @@ function Field({ label, value, onChange, secure, placeholder }: { label: string;
 
 export default function Settings() {
   const { t } = useUi();
-  const { prefs, setPrefs, hasToken, setToken, removeToken, editions, index, status, cache, clearCache, refresh, latest } = useBrief();
+  const { prefs, setPrefs, hasToken, setToken, removeToken, editions, index, status, cache, clearCache, refresh, latest, newerApk, checkUpdate } = useBrief();
+  const [checked, setChecked] = useState<LatestApk | null>(null);
+  const [checkFailed, setCheckFailed] = useState(false);
   const [owner, setOwner] = useState(prefs.owner);
   const [repo, setRepo] = useState(prefs.repo);
   const [branch, setBranch] = useState(prefs.branch);
@@ -126,6 +130,21 @@ export default function Settings() {
         <Txt size={13} bold color={t.sub}>보관할 최근 회차 수</Txt>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{KEEPS.map((k) => <Chip key={k} label={`${k}회`} on={prefs.keepEditions === k} onPress={() => setPrefs({ keepEditions: k })} />)}</View>
         <Button title="캐시 지우고 다시 받기" kind="danger" onPress={() => Alert.alert('캐시를 지울까요?', '저장한(북마크) 소식은 지워지지 않아요.', [{ text: '취소', style: 'cancel' }, { text: '지우기', style: 'destructive', onPress: async () => { await clearCache(); reload(); } }])} />
+      </Card>
+
+      <SectionTitle>📲 앱 업데이트</SectionTitle>
+      <Card style={{ gap: 10 }}>
+        <Txt size={13} color={t.sub}>{ownBuildNumber() > 0 ? `설치된 빌드 #${ownBuildNumber()}` : '설치된 빌드 번호를 알 수 없어요(개발 빌드)'}</Txt>
+        {checked ? (
+          <Txt bold color={hasNewer(ownBuildNumber(), checked) ? t.primary : t.sub}>
+            {hasNewer(ownBuildNumber(), checked) ? `새 버전이 있어요 · 빌드 #${checked.n}` : `최신 빌드 #${checked.n}${ownBuildNumber() >= checked.n ? ' — 최신 버전이에요' : ''}`}
+          </Txt>
+        ) : null}
+        {checked === null ? <Txt size={12} color={t.faint}>아직 확인하지 않았어요.</Txt> : null}
+        {checkFailed ? <Txt size={12} color={t.faint}>확인하지 못했어요. 네트워크를 확인해 주세요.</Txt> : null}
+        <Button title="새 버전 확인" kind="soft" onPress={async () => { setCheckFailed(false); const l = await checkUpdate(); if (l) setChecked(l); else setCheckFailed(true); }} />
+        <Button title="⬇️ 최신 APK 받기" onPress={() => Linking.openURL(checked?.apkUrl ?? newerApk?.apkUrl ?? checked?.page ?? RELEASES_PAGE).catch(() => Alert.alert('열 수 없어요', '브라우저에서 GitHub 릴리스 페이지를 열어 주세요.'))} />
+        <Txt size={12} color={t.faint}>받은 APK 를 열어 설치하면 데이터는 그대로 유지돼요. (처음엔 설정에서 이 앱이 쓰는 브라우저의 &apos;출처를 알 수 없는 앱 설치&apos;를 허용해야 해요)</Txt>
       </Card>
 
       <SectionTitle>앱 정보</SectionTitle>

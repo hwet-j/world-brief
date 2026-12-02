@@ -11,7 +11,7 @@ import { useBrief } from '../../store';
 
 export default function Today() {
   const { t } = useUi();
-  const { ready, latest, index, status, hasNew, refresh, markSeen } = useBrief();
+  const { ready, latest, index, status, hasNew, refresh, markSeen, newerApk } = useBrief();
   // 오늘 화면을 보면 "새 브리핑" 표시를 지운다 (잠깐 보여 준 뒤)
   useFocusEffect(useCallback(() => {
     if (!hasNew || !latest) return;
@@ -24,6 +24,7 @@ export default function Today() {
       title="World Brief" subtitle={status.fetchedAt ? `마지막 확인 ${relative(status.fetchedAt)}` : '세계 뉴스 브리핑'}
       onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}
       right={<Pressable accessibilityRole="button" accessibilityLabel="새로고침" onPress={() => refresh({ force: true })} hitSlop={10}><Ionicons name="refresh" size={24} color={t.primary} /></Pressable>}>
+      {newerApk ? <Banner text={`새 앱 버전(빌드 #${newerApk.n})이 있어요. 설정 → 앱 업데이트에서 받으세요.`} tone="info" onPress={() => router.push('/settings')} /> : null}
       {status.futureSchema ? <Banner text="데이터 형식이 새로워졌어요. 앱 업데이트가 필요할 수 있어요." /> : null}
       {status.offline ? <Banner text={`${status.error ?? '오프라인이에요'} — 저장된 브리핑을 보여 드려요.`} tone="info" onPress={() => refresh({ force: true })} /> : null}
       {status.warnings.length ? <Banner text={`일부 항목은 형식 오류로 건너뛰었어요 (${status.warnings.length}건)`} tone="info" /> : null}
