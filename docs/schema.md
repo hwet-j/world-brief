@@ -19,7 +19,7 @@
       "items": [
         {
           "id": "kr-1",                    // 회차 안에서 유일, 소문자-숫자
-          "topic": "politics",             // politics|economy|society|world|tech|security|energy|climate|health|culture|other
+          "topic": "politics",             // politics|economy|society|world|tech|security|energy|climate|health|culture|entertainment|game|sports|science|trivia|viral|other
           "title": "한국어 제목",           // 100자 이하
           "summary": "2~4문장 요약. 원문을 복사하지 말고 자신의 말로.",  // 600자 이하
           "whyItMatters": "왜 중요한지 1문장",                          // 200자 이하, 선택
@@ -45,7 +45,7 @@
 ```
 
 규칙
-- 지역당 항목 1~16개 (비중이 큰 지역(KR·US)은 분야별로 많이), 회차당 지역 1~12개 (지금은 KR·US 만 수집), 항목 id 는 회차 안에서 유일.
+- 지역당 항목 1~16개 (비중이 큰 지역(KR·US)은 분야별로 많이), 회차당 지역 1~12개 (지금은 KR·US·BUZZ 수집), 항목 id 는 회차 안에서 유일.
 - 출처 URL 은 `https://` 만, 같은 항목에 같은 URL 중복 금지.
 - 텍스트에 HTML 을 넣지 않는다 (앱이 그대로 표시).
 - 사실 확인이 안 된 내용은 `confidence: "low"` 로 두고 요약에 "미확인"을 밝힌다. 지어내지 않는다.

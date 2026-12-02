@@ -39,7 +39,7 @@ test('출처: https 만, 중복 금지, high 는 2개 이상', () => {
 
 test('필드 형식: topic/importance/HTML/길이', () => {
   const bad = (over) => validateEdition(edition({ regions: [region('KR', [item('a', over)]), region('US', [item('u')]), region('JP', [item('j')])] })).join('\n');
-  assert.match(bad({ topic: 'sports' }), /topic/);
+  assert.match(bad({ topic: 'cooking' }), /topic/);
   assert.match(bad({ importance: 5 }), /importance/);
   assert.match(bad({ summary: '짧음' }), /summary/);
   assert.match(bad({ title: '<b>굵게</b>' }), /HTML/);

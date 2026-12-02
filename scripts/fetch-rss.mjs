@@ -86,6 +86,84 @@ const REGION_FEEDS = {
     f('Ars Technica', 'en', 'tech', 'https://feeds.arstechnica.com/arstechnica/index'),
     f('MIT Technology Review', 'en', 'tech', 'https://www.technologyreview.com/feed/'),
   ] },
+  PICK: { name: '나를 위한 정보', flag: '🎯', feeds: [
+    // 30대 한국인 · 데이터 엔지니어 · 직장인 · 해외 진출을 꿈꾸는 사람에게 필요한 것: 데이터/AI 기술, 커리어, 재테크·세금·연금, 제도·정책
+    f('Databricks', 'en', 'data', 'https://www.databricks.com/feed'),
+    f('AWS Big Data', 'en', 'data', 'https://aws.amazon.com/blogs/big-data/feed/'),
+    f('Netflix Tech', 'en', 'data', 'https://netflixtechblog.com/feed'),
+    f('Uber Eng', 'en', 'data', 'https://www.uber.com/blog/engineering/rss/'),
+    f('Confluent', 'en', 'data', 'https://www.confluent.io/blog/feed/'),
+    f('카카오 테크', 'ko', 'data', 'https://tech.kakao.com/feed/'),
+    f('우아한형제들', 'ko', 'data', 'https://techblog.woowahan.com/feed/'),
+    f('네이버 D2', 'ko', 'data', 'https://d2.naver.com/d2.atom'),
+    f('요즘IT', 'ko', 'career', 'https://yozm.wishket.com/magazine/feed/'),
+    f('HBR', 'en', 'career', 'https://hbr.org/resources/images/rss/hbr.xml'),
+    f('한국경제', 'ko', 'money', 'https://www.hankyung.com/feed/finance'),
+    f('한국경제', 'ko', 'money', 'https://www.hankyung.com/feed/realestate'),
+    f('매일경제', 'ko', 'money', 'https://www.mk.co.kr/rss/50200011/'),
+    f('정책브리핑', 'ko', 'policy', 'https://www.korea.kr/rss/policy.xml'),
+    f('연합뉴스', 'ko', 'policy', 'https://www.yna.co.kr/rss/economy.xml'),
+    f('CNA', 'en', 'career', 'https://www.channelnewsasia.com/rssfeeds/8395986'),
+  ] },
+  JP: { name: '일본', flag: '🇯🇵', feeds: [
+    f('Japan Times', 'en', 'world', 'https://www.japantimes.co.jp/feed/'),
+    f('Japan Times', 'en', 'economy', 'https://www.japantimes.co.jp/business/feed/'),
+    f('NHK World', 'en', 'world', 'https://www3.nhk.or.jp/nhkworld/en/news/feeds/'),
+    f('Nikkei Asia', 'en', 'economy', 'https://asia.nikkei.com/rss/feed/nar'),
+    f('Kyodo', 'en', 'world', 'https://english.kyodonews.net/rss/news.xml'),
+  ] },
+  GB: { name: '영국', flag: '🇬🇧', feeds: [
+    f('BBC', 'en', 'world', 'https://feeds.bbci.co.uk/news/uk/rss.xml'),
+    f('BBC', 'en', 'economy', 'https://feeds.bbci.co.uk/news/business/rss.xml'),
+    f('BBC', 'en', 'tech', 'https://feeds.bbci.co.uk/news/technology/rss.xml'),
+    f('Guardian UK', 'en', 'world', 'https://www.theguardian.com/uk-news/rss'),
+    f('Guardian UK', 'en', 'economy', 'https://www.theguardian.com/uk/business/rss'),
+  ] },
+  CN: { name: '중국·대만·홍콩', flag: '🇨🇳', feeds: [
+    f('SCMP', 'en', 'world', 'https://www.scmp.com/rss/4/feed'),
+    f('SCMP', 'en', 'economy', 'https://www.scmp.com/rss/92/feed'),
+    f('SCMP', 'en', 'tech', 'https://www.scmp.com/rss/36/feed'),
+    f('Focus Taiwan', 'en', 'world', 'https://focustaiwan.tw/rss/aall.xml'),
+  ] },
+  BUZZ: { name: '세상 이야기', flag: '🎲', feeds: [
+    // 화제·가십·연예·게임·스포츠·과학·잡학. 접속이 안 되는 피드는 건너뛴다.
+    f('연합뉴스', 'ko', 'entertainment', 'https://www.yna.co.kr/rss/entertainment.xml'),
+    f('연합뉴스', 'ko', 'culture', 'https://www.yna.co.kr/rss/culture.xml'),
+    f('연합뉴스', 'ko', 'sports', 'https://www.yna.co.kr/rss/sports.xml'),
+    f('SBS', 'ko', 'entertainment', 'https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=14&plink=RSSREADER'),
+    f('SBS', 'ko', 'sports', 'https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=09&plink=RSSREADER'),
+    f('한국경제', 'ko', 'entertainment', 'https://www.hankyung.com/feed/entertainment'),
+    f('한국경제', 'ko', 'sports', 'https://www.hankyung.com/feed/sports'),
+    f('경향신문', 'ko', 'entertainment', 'https://www.khan.co.kr/rss/rssdata/culture_news.xml'),
+    f('동아일보', 'ko', 'sports', 'https://rss.donga.com/sports.xml'),
+    f('동아일보', 'ko', 'science', 'https://rss.donga.com/science.xml'),
+    f('인벤', 'ko', 'game', 'https://www.inven.co.kr/webzine/news/rss.php'),
+    f('디스이즈게임', 'ko', 'game', 'https://www.thisisgame.com/rss/'),
+    f('BBC', 'en', 'entertainment', 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'),
+    f('BBC', 'en', 'science', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'),
+    f('NPR', 'en', 'culture', 'https://feeds.npr.org/1008/rss.xml'),
+    f('NPR', 'en', 'science', 'https://feeds.npr.org/1007/rss.xml'),
+    f('Guardian', 'en', 'culture', 'https://www.theguardian.com/culture/rss'),
+    f('Guardian', 'en', 'game', 'https://www.theguardian.com/games/rss'),
+    f('Guardian', 'en', 'sports', 'https://www.theguardian.com/sport/rss'),
+    f('Variety', 'en', 'entertainment', 'https://variety.com/feed/'),
+    f('Page Six', 'en', 'entertainment', 'https://pagesix.com/feed/'),
+    f('Polygon', 'en', 'game', 'https://www.polygon.com/rss/index.xml'),
+    f('IGN', 'en', 'game', 'https://feeds.ign.com/ign/all'),
+    f('Kotaku', 'en', 'game', 'https://kotaku.com/rss'),
+    f('PC Gamer', 'en', 'game', 'https://www.pcgamer.com/rss/'),
+    f('ESPN', 'en', 'sports', 'https://www.espn.com/espn/rss/news'),
+    f('ScienceDaily', 'en', 'science', 'https://www.sciencedaily.com/rss/top.xml'),
+    f('Space.com', 'en', 'science', 'https://www.space.com/feeds/all'),
+    f('Ars Technica', 'en', 'science', 'https://feeds.arstechnica.com/arstechnica/science'),
+    f('Atlas Obscura', 'en', 'trivia', 'https://www.atlasobscura.com/feeds/latest'),
+    f('Smithsonian', 'en', 'trivia', 'https://www.smithsonianmag.com/rss/latest_articles/'),
+    f('Mental Floss', 'en', 'trivia', 'https://www.mentalfloss.com/feed'),
+    f('Reddit r/todayilearned', 'en', 'trivia', 'https://www.reddit.com/r/todayilearned/top/.rss?t=day'),
+    f('Reddit r/popculturechat', 'en', 'viral', 'https://www.reddit.com/r/popculturechat/top/.rss?t=day'),
+    f('Reddit r/worldnews', 'en', 'viral', 'https://www.reddit.com/r/worldnews/top/.rss?t=day'),
+    f('Hacker News', 'en', 'viral', 'https://hnrss.org/frontpage?count=15'),
+  ] },
 };
 const PER_FEED = 8;
 
@@ -99,6 +177,36 @@ const slotId = (now = new Date()) => {
   const kst = new Date(now.getTime() + 9 * 3_600_000);
   return `${kst.toISOString().slice(0, 10)}-${kst.getUTCHours() < 12 ? 'am' : 'pm'}`;
 };
+
+/** 위키백과 '어제 가장 많이 읽힌 문서'(+ 오늘의 역사) — 사람들이 무엇에 관심을 보였는지 보여 준다. 실패하면 빈 목록 */
+async function wikiTrending() {
+  const kst = new Date(Date.now() + 9 * 3_600_000 - 24 * 3_600_000);
+  const [y, m, d] = kst.toISOString().slice(0, 10).split('-');
+  const out = [];
+  const SKIP = /^(Main Page|Special:|Wikipedia:|Portal:|Help:|File:|위키백과:|특수:|분류:|파일:|대문|포털:)/;
+  for (const [lang, host, label] of [['ko', 'ko.wikipedia.org', '위키백과(한국어) 조회 급증'], ['en', 'en.wikipedia.org', 'Wikipedia 조회 급증']]) {
+    try {
+      const res = await fetch(`https://${host}/api/rest_v1/feed/featured/${y}/${m}/${d}`, { headers: { 'User-Agent': 'world-brief-rss/1.0 (https://github.com/hwet-j/world-brief)', Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const j = await res.json();
+      const articles = (j.mostread?.articles ?? []).filter((a) => !SKIP.test(a.title ?? '')).slice(0, 10);
+      for (const a of articles) {
+        const link = a.content_urls?.desktop?.page;
+        if (!link) continue;
+        const desc = [a.description, a.extract].filter(Boolean).join(' — ');
+        out.push({ title: `${a.normalizedtitle ?? a.title} (어제 조회 ${a.views?.toLocaleString?.('en-US') ?? '?'}회)`, link, description: desc.slice(0, 400), publishedAt: `${y}-${m}-${d}`, source: label, lang, topic: 'viral' });
+      }
+      for (const ev of (j.onthisday ?? []).slice(0, 4)) {
+        const pg = ev.pages?.[0];
+        const link = pg?.content_urls?.desktop?.page;
+        if (!link || !ev.text) continue;
+        out.push({ title: `${ev.year}년 오늘: ${ev.text.slice(0, 80)}`, link, description: ev.text.slice(0, 300), publishedAt: `${y}-${m}-${d}`, source: lang === 'ko' ? '위키백과(오늘의 역사)' : 'Wikipedia (On this day)', lang, topic: 'trivia' });
+      }
+      console.log(`BUZZ ${label}: ${out.length}건 누적`);
+    } catch (e) { console.warn(`BUZZ ${label}: 건너뜀 (${e.message})`); }
+  }
+  return out;
+}
 
 async function collect() {
   const regions = {};
@@ -115,6 +223,7 @@ async function collect() {
         return [];
       }
     })).then((lists) => lists.flat().forEach((it) => { if (!seen.has(it.link)) { seen.add(it.link); items.push(it); } }));
+    if (code === 'BUZZ') for (const it of await wikiTrending()) if (!seen.has(it.link)) { seen.add(it.link); items.push(it); }
     regions[code] = { name: r.name, flag: r.flag, items };
     console.log(`== ${code}: 총 ${items.length}건`);
   }

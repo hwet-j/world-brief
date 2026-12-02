@@ -8,6 +8,11 @@ import { RAW_DIR } from './lib.mjs';
 const QUOTA = {
   KR: { politics: 10, economy: 10, tech: 6, society: 5, world: 6 },
   US: { politics: 10, economy: 10, tech: 10, world: 6, society: 2 },
+  PICK: { data: 10, career: 5, money: 8, policy: 6, tech: 4 },
+  JP: { world: 4, economy: 4, tech: 3 },
+  GB: { world: 4, economy: 4, tech: 3 },
+  CN: { world: 4, economy: 4, tech: 3 },
+  BUZZ: { viral: 10, trivia: 8, entertainment: 8, game: 6, sports: 6, science: 6, culture: 4 },
 };
 const STOP = new Set('the a an of to in on for and with at by from as is are was be after over new says say amid into than more his her its that this will have has not but about out how what who why when can could may year years first one two 대한 위한 있는 하는 따른 통해 이후 관련 오늘 지난 밝혔다'.split(' '));
 const toks = (s) => new Set((s.toLowerCase().match(/[가-힣]{2,}|[a-z][a-z\-']{2,}/g) ?? []).filter((w) => !STOP.has(w)));
