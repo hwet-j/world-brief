@@ -40,6 +40,15 @@ export function parseRelease(tool, j, prev, now = new Date()) {
   };
 }
 
+/** 태그 목록에서 정식(rc·alpha·beta·preview·snapshot 제외) 최신 버전 하나를 릴리스처럼 만든다 */
+export function latestFromTags(tool, tags) {
+  const ok = (Array.isArray(tags) ? tags : []).map((t) => t?.name).filter((n) => typeof n === 'string' && /\d/.test(n) && !/rc|alpha|beta|preview|snapshot|-m\d|dev|candidate/i.test(n));
+  const key = (n) => (n.match(/\d+/g) ?? []).slice(0, 4).map(Number);
+  const cmp = (a, b) => { const x = key(a); const y = key(b); for (let i = 0; i < 4; i++) { const d = (y[i] ?? -1) - (x[i] ?? -1); if (d) return d; } return 0; };
+  ok.sort(cmp);
+  return ok[0] ? { tag_name: ok[0], html_url: `https://github.com/${tool.repo}/releases/tag/${ok[0]}`, body: '' } : null;
+}
+
 // ── 채용 분석 ────────────────────────────────────────────────
 export const SKILLS = [
   ['SQL', /\bsql\b/i], ['Python', /\bpython\b/i], ['Spark', /\bspark\b|pyspark/i], ['Databricks', /databricks/i], ['Airflow', /airflow/i], ['dbt', /\bdbt\b/i],
@@ -56,7 +65,9 @@ export function minYears(text) {
   const n = Number(m[1]);
   return n >= 0 && n <= 20 ? n : null;
 }
-const isDE = (t) => /data engineer|데이터 ?엔지니어|analytics engineer|data platform|etl developer|big ?data/i.test(t);
+const isDE = (t) => /data engineer|데이터 ?엔지니어|analytics engineer|data platform|etl developer|big ?data|data pipeline|\betl\b/i.test(t);
+/** 제목은 '엔지니어'류인데 본문에 데이터 파이프라인 기술이 있으면 데이터 엔지니어 공고로 본다 */
+const isDEPost = (title, text) => isDE(`${title} ${text.slice(0, 300)}`) || (/engineer|developer/i.test(title) && /spark|airflow|dbt\b|databricks|snowflake|data warehouse|redshift|bigquery/i.test(text.slice(0, 2500)));
 /** 3년차에 맞는 공고인지: 요구 경력이 2~5년이거나 명시가 없는 경우 */
 export const fitsMid = (y) => y === null || (y >= 2 && y <= 5);
 
@@ -83,18 +94,21 @@ const clean = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&[a
 async function collectPosts() {
   const posts = [];
   const add = (src, title, company, url, text, date) => {
-    if (!isDE(`${title} ${text.slice(0, 300)}`)) return;
+    if (!isDEPost(String(title), text)) return;
     posts.push({ source: src, title: clean(title).slice(0, 120), company: clean(company).slice(0, 60), url, date, years: minYears(text), skills: skillsOf(`${title} ${text}`) });
   };
   const tasks = [
-    ['Remotive', async () => { const j = await getJson('https://remotive.com/api/remote-jobs?category=data&limit=100'); for (const x of j.jobs ?? []) add('Remotive', x.title, x.company_name, x.url, clean(x.description), (x.publication_date ?? '').slice(0, 10)); }],
+    ['Remotive', async () => { const j = await getJson('https://remotive.com/api/remote-jobs?search=data%20engineer&limit=100'); for (const x of j.jobs ?? []) add('Remotive', x.title, x.company_name, x.url, clean(x.description), (x.publication_date ?? '').slice(0, 10)); }],
     ['RemoteOK', async () => { const j = await getJson('https://remoteok.com/api'); for (const x of j.slice?.(1) ?? []) add('RemoteOK', x.position ?? '', x.company ?? '', x.url, clean(`${x.description ?? ''} ${(x.tags ?? []).join(' ')}`), (x.date ?? '').slice(0, 10)); }],
+    ['Arbeitnow', async () => { const j = await getJson('https://www.arbeitnow.com/api/job-board-api'); for (const x of j.data ?? []) add('Arbeitnow', x.title ?? '', x.company_name ?? '', x.url, clean(x.description), x.created_at ? new Date(x.created_at * 1000).toISOString().slice(0, 10) : ''); }],
     ['HN Who is hiring', async () => {
-      const s = await getJson('https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&tags=story,author_whoishiring&hitsPerPage=3');
-      const hit = (s.hits ?? []).find((h) => /who is hiring/i.test(h.title ?? ''));
-      if (!hit) throw new Error('스레드 없음');
-      const t = await getJson(`https://hn.algolia.com/api/v1/items/${hit.objectID}`);
-      for (const c of t.children ?? []) { const text = clean(c.text); add('HN', text.split('|').slice(0, 2).join(' | ').slice(0, 100), '', `https://news.ycombinator.com/item?id=${c.id}`, text, (c.created_at ?? '').slice(0, 10)); }
+      const s = await getJson('https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&tags=story,author_whoishiring&hitsPerPage=6');
+      const hits = (s.hits ?? []).filter((h) => /who is hiring/i.test(h.title ?? '')).slice(0, 2); // 이번 달과 지난달 스레드
+      if (!hits.length) throw new Error('스레드 없음');
+      for (const hit of hits) {
+        const t = await getJson(`https://hn.algolia.com/api/v1/items/${hit.objectID}`);
+        for (const c of t.children ?? []) { const text = clean(c.text); add('HN', text.split('|').slice(0, 2).join(' | ').slice(0, 100), '', `https://news.ycombinator.com/item?id=${c.id}`, text, (c.created_at ?? '').slice(0, 10)); }
+      }
     }],
   ];
   const used = [];
@@ -112,14 +126,19 @@ async function main() {
   await Promise.all(TOOLS.map(async (tool) => {
     const old = prev.releases?.find((x) => x.id === tool.id);
     try {
-      const r = parseRelease(tool, await getJson(`https://api.github.com/repos/${tool.repo}/releases/latest`, gh), old);
+      let j;
+      try { j = await getJson(`https://api.github.com/repos/${tool.repo}/releases/latest`, gh); } catch (e) {
+        if (!String(e.message).includes('404')) throw e;
+        j = latestFromTags(tool, await getJson(`https://api.github.com/repos/${tool.repo}/tags?per_page=60`, gh)); // 릴리스 없이 태그만 쓰는 프로젝트(Spark·Kafka·Flink)
+      }
+      const r = parseRelease(tool, j, old);
       if (r) { releases.push(r); console.log(`${tool.id}: ${r.version}${r.isNew ? ' (NEW)' : ''}`); }
     } catch (e) { console.warn(`${tool.id}: 건너뜀 (${e.message})`); if (old) releases.push({ ...old, stale: true }); }
   }));
   releases.sort((a, b) => TOOLS.findIndex((t) => t.id === a.id) - TOOLS.findIndex((t) => t.id === b.id));
   let jobs = prev.jobs ?? null;
   const { posts, used } = await collectPosts();
-  if (posts.length >= 15) {
+  if (posts.length >= 8) {
     const a = analyzeJobs(posts);
     const mids = posts.filter((p) => fitsMid(p.years)).sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).slice(0, 15);
     jobs = { ...a, sources: used, postings: mids.map((p) => ({ title: p.title, company: p.company, url: p.url, date: p.date, years: p.years, skills: p.skills.slice(0, 8), source: p.source })) };
