@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { analyzeJobs, fitsMid, minYears, parseRelease, skillsOf } from '../fetch-tech.mjs';
+import { analyzeJobs, fitsMid, latestFromTags, minYears, parseRelease, skillsOf } from '../fetch-tech.mjs';
 
 const tool = { id: 'spark', name: 'Apache Spark', repo: 'apache/spark' };
 const rel = (tag) => ({ tag_name: tag, published_at: '2026-12-01T10:00:00Z', html_url: 'https://github.com/apache/spark/releases/tag/' + tag, body: '## 새 기능\n* **A** (https://x.y) 개선' });
@@ -30,4 +30,10 @@ test('기술 키워드와 집계', () => {
   assert.equal(a.sample, 3); assert.equal(a.midSample, 2);
   assert.equal(a.skills[0].name, 'SQL'); assert.equal(a.skills[0].pct, 100);
   assert.equal(a.midSkills.find((s) => s.name === 'Spark').pct, 50);
+});
+
+test('태그에서 정식 최신 버전 고르기', () => {
+  const tags = ['v4.2.0-preview1', 'v4.1.1', 'v4.1.10', 'v4.1.2', 'v4.2.0-rc1'].map((name) => ({ name }));
+  assert.equal(latestFromTags({ repo: 'apache/spark' }, tags).tag_name, 'v4.1.10');
+  assert.equal(latestFromTags({ repo: 'a/b' }, []), null);
 });
