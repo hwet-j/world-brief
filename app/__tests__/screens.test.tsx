@@ -58,7 +58,7 @@ beforeAll(() => { jest.useFakeTimers().setSystemTime(new Date('2026-11-27T12:00:
 afterAll(() => { jest.useRealTimers(); });
 beforeEach(() => { mockParams = {}; mockStore.status = { ...mockStore.status, refreshing: false, offline: false, futureSchema: false, warnings: [] }; mockStore.latest = eds[0]; });
 
-test('오늘: 헤드라인·지역 카드·이번 주 주목', async () => {
+test('오늘: 헤드라인·지역 카드·앞으로 예정된 일', async () => {
   const Today = require('../src/app/(tabs)/index').default;
   const r = await render(<Today />);
   const t = text(r);
@@ -68,7 +68,7 @@ test('오늘: 헤드라인·지역 카드·이번 주 주목', async () => {
   r.unmount();
   mockStore.latest = b;
   const r2 = await render(<Today />);
-  expect(text(r2)).toContain('이번 주 주목');
+  expect(text(r2)).toContain('앞으로 예정된 일');
   expect(text(r2)).toContain('가상의 정상회담');
   expect(text(r2)).not.toContain('이미 지난 일정');
   await press(r2, '미국');

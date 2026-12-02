@@ -3,16 +3,406 @@
   "id": "2026-12-02-am",
   "date": "2026-12-02",
   "slot": "am",
-  "generatedAt": "2026-12-02T05:54:22+09:00",
+  "generatedAt": "2026-12-02T09:44:19+09:00",
   "title": "12월 2일 아침 브리핑",
   "headline": [
     "🇰🇷🇺🇸 김정은·시진핑 베이징 정상회담, 북중 경제협력 확대 다짐…북핵·북미 대화 언급은 없어요",
     "🇺🇸 젠슨 황 하원 비공개 증언 “앨리스 황 스파이로 생각 안 했다”, 제한 칩이 연계 기업서 발견됐다는 보도도",
     "🇺🇸 이스라엘 아이젠코트 연립 합의…네타냐후 이란 공격 만류당했다는 AP 보도",
-    "🇺🇸 슈머, 상원 민주당 지도부 재선출 · 🇰🇷 석유 최고가격제 첫 정산 정유사 주장의 4분의 1만 인정",
-    "🇰🇷🇺🇸 AWS 리인벤트: 자체 칩 10배·엔비디아 GPU 200만 개 추가, 아마존 오픈웨이트 모델 공개"
+    "🎯 워런 버핏 별세(96세) — 가치투자 원칙을 되새기는 날",
+    "🎲 마이클 케인 별세, GTA 6 살인 없는 클리어 화제"
   ],
   "regions": [
+    {
+      "code": "PICK",
+      "name": "나를 위한 정보",
+      "flag": "🎯",
+      "summary": "에이전트·AI 시대의 데이터 플랫폼 소식과 증시·재테크, 투자계의 큰 별 버핏의 별세 소식이에요.",
+      "items": [
+        {
+          "id": "pick-1",
+          "topic": "data",
+          "title": "에이전트 시대, 데이터 플랫폼은 '거버넌스와 비용 통제'가 관건",
+          "summary": "Databricks는 Unity Gateway Skills를 Databricks Marketplace에 올려, 제공자가 관리되는(governed) 스킬을 게시하고 팀이 이를 가져다 쓰는 방식을 소개했어요. AWS는 Amazon Redshift에서 에이전트 작업을 돌릴 때 쓰는 가드레일과 비용 통제 방법을 다뤘고, Redshift 전용 설정이 있는 MCP 서버 활용도 포함돼요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "데이터",
+            "에이전트",
+            "MCP",
+            "Redshift",
+            "Databricks"
+          ],
+          "sources": [
+            {
+              "name": "Databricks",
+              "url": "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills",
+              "lang": "en"
+            },
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/guardrails-and-cost-control-for-your-agentic-workloads-with-amazon-redshift/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "데이터 엔지니어에게 'AI 에이전트가 데이터를 만지는' 구조에서의 권한·비용 관리가 새 핵심 업무가 되고 있어요.",
+          "publishedAt": "2026-12-02",
+          "easy": "AI가 알아서 데이터를 꺼내 쓰는 시대가 되니, '누가 무엇을 얼마까지 쓸 수 있게 할지' 규칙과 비용 상한을 미리 정해두는 일이 중요해졌다는 이야기예요.",
+          "background": "요즘 AI 에이전트는 사람 대신 데이터베이스에 질문하고 작업을 실행해요. 규칙 없이 풀어두면 민감한 데이터가 노출되거나 쿼리 비용이 폭증할 수 있어서, 데이터 플랫폼마다 권한·비용 통제 기능을 앞다퉈 내놓고 있어요.",
+          "terms": [
+            {
+              "term": "MCP 서버",
+              "meaning": "AI가 외부 도구·데이터에 접속할 때 쓰는 공통 연결 규격(통로)이에요"
+            },
+            {
+              "term": "가드레일",
+              "meaning": "AI가 선을 넘지 않게 걸어두는 안전 규칙이에요"
+            },
+            {
+              "term": "거버넌스",
+              "meaning": "데이터를 누가 어떻게 쓸지 정한 관리 규칙이에요"
+            }
+          ]
+        },
+        {
+          "id": "pick-2",
+          "topic": "data",
+          "title": "dbt로 S3 Tables(Iceberg) 변환 파이프라인 만들기",
+          "summary": "AWS가 Amazon S3 Tables와 dbt, AWS Glue를 함께 써서 Iceberg 기반으로 데이터를 변환하는 방법을 소개했어요. S3 Tables는 분석용 테이블 형식을 지원하는 S3 기능이에요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "Iceberg",
+            "dbt",
+            "Glue"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/amazon-s3-tables-with-dbt-iceberg-based-data-transformations-using-aws-glue/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "Iceberg + dbt 조합은 이직·해외 지원서에서 자주 보이는 스택이라 알아둘 만해요.",
+          "publishedAt": "2026-11-20",
+          "easy": "S3에 쌓은 데이터를 '표(테이블)'처럼 다루면서, dbt로 변환 작업을 코드로 관리하는 방법을 알려주는 글이에요.",
+          "background": "Iceberg는 대용량 데이터 파일을 DB 테이블처럼 쓰게 해 주는 개방형 형식이라 여러 도구가 함께 쓸 수 있어요. dbt는 SQL로 데이터 변환을 버전 관리·테스트하며 만드는 도구예요.",
+          "terms": [
+            {
+              "term": "Iceberg",
+              "meaning": "데이터 레이크 파일을 테이블처럼 관리하는 개방형 테이블 형식"
+            },
+            {
+              "term": "dbt",
+              "meaning": "SQL로 데이터 변환 로직을 코드처럼 관리하는 도구"
+            },
+            {
+              "term": "AWS Glue",
+              "meaning": "AWS의 데이터 변환·카탈로그 서비스"
+            }
+          ]
+        },
+        {
+          "id": "pick-3",
+          "topic": "data",
+          "title": "국내 빅테크의 'AI 에이전트 평가·분석 환경' 사례",
+          "summary": "네이버 D2는 AI 모델과 에이전트를 통합 평가하는 OmniEvaluator를 공개했고, 새벽에 에이전트가 먼저 장애를 분석·처리한 사례도 소개했어요. 카카오는 추천팀이 신뢰할 수 있는 AI 분석 환경을 위해 설계한 '컨텍스트' 이야기를 풀었어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "데이터",
+            "에이전트 평가",
+            "네이버",
+            "카카오"
+          ],
+          "sources": [
+            {
+              "name": "네이버 D2",
+              "url": "https://d2.naver.com/helloworld/4331341",
+              "lang": "ko"
+            },
+            {
+              "name": "카카오 테크",
+              "url": "https://tech.kakao.com/posts/844",
+              "lang": "ko"
+            },
+            {
+              "name": "네이버 D2",
+              "url": "https://d2.naver.com/helloworld/1126768",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "에이전트를 '믿고 쓰게 만드는' 평가·컨텍스트 설계 경험이 이력서의 차별점이 될 수 있어요.",
+          "publishedAt": "2026-11-25",
+          "easy": "AI가 일을 잘하는지 '채점'하는 공통 시험지를 만들고, 장애를 AI가 먼저 파악하게 한 사례예요.",
+          "background": "모델이 매번 다르게 답하기 때문에, 바꿀 때마다 성능이 올랐는지 같은 기준으로 재는 평가 체계가 없으면 서비스에 믿고 넣기 어려워요.",
+          "terms": [
+            {
+              "term": "평가 프레임워크",
+              "meaning": "AI 답변의 품질을 같은 기준으로 반복 측정하는 틀"
+            },
+            {
+              "term": "컨텍스트 설계",
+              "meaning": "AI에게 어떤 배경 정보를 어떤 형태로 줄지 정하는 일"
+            }
+          ]
+        },
+        {
+          "id": "pick-4",
+          "topic": "data",
+          "title": "카카오, 에이전트용 멀티모달 판단 모델 Kanana-2-v-decide 오픈소스 공개",
+          "summary": "카카오 Applied AI Model팀이 AI 에이전트를 위한 멀티모달 의사결정 모델을 오픈소스로 공개했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "오픈소스",
+            "카카오"
+          ],
+          "sources": [
+            {
+              "name": "카카오 테크",
+              "url": "https://tech.kakao.com/posts/846",
+              "lang": "ko"
+            }
+          ],
+          "publishedAt": "2026-11-06",
+          "easy": "카카오가 에이전트용 AI 모델을 누구나 쓰도록 공개했어요.",
+          "terms": [
+            {
+              "term": "멀티모달",
+              "meaning": "글뿐 아니라 이미지 등 여러 종류의 입력을 함께 다루는 것"
+            },
+            {
+              "term": "오픈소스",
+              "meaning": "코드·모델을 공개해 누구나 쓰고 고칠 수 있게 한 것"
+            }
+          ]
+        },
+        {
+          "id": "pick-5",
+          "topic": "career",
+          "title": "'잘 만들었다면 잘 배운 걸까?' 카카오가 본 주니어 개발자의 성장",
+          "summary": "카카오 기술인재양성팀이 카카오테크 캠퍼스를 운영하며 고민한 주니어 개발자 성장 방향을 공유했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "커리어",
+            "성장",
+            "커리어"
+          ],
+          "sources": [
+            {
+              "name": "카카오 테크",
+              "url": "https://tech.kakao.com/posts/847",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "결과물만 보지 말고 배운 점을 정리하는 습관을 점검해 볼 계기예요.",
+          "publishedAt": "2026-11-09",
+          "easy": "무언가를 만들어 내는 것보다, 만들면서 무엇을 배웠는지 돌아보는 것이 성장이라는 생각을 나눈 글이에요.",
+          "terms": [
+            {
+              "term": "주니어 개발자",
+              "meaning": "경력이 적은 개발자"
+            }
+          ]
+        },
+        {
+          "id": "pick-6",
+          "topic": "money",
+          "title": "워런 버핏 별세, 향년 96세",
+          "summary": "'오마하의 현인'으로 불린 버핏이 96세로 세상을 떠났어요. 버크셔 해서웨이를 침체한 뉴잉글랜드 섬유회사에서 약 1조 1천억 달러 규모 기업으로 키웠고, 저평가된 우량 기업을 사서 오래 보유하는 가치투자로 알려졌어요. BBC는 재산을 기부하겠다고 약속한 인물로 소개했어요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "재테크",
+            "버핏",
+            "가치투자"
+          ],
+          "sources": [
+            {
+              "name": "CNA",
+              "url": "https://www.channelnewsasia.com/world/warren-buffett-investor-berkshire-hathaway-dies-aged-96-6597606",
+              "lang": "en"
+            },
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/02/warren-buffett-obituary/",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cjqqwk5j03ko?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "Variety",
+              "url": "https://variety.com/2026/biz/people-news/warren-buffett-dead-billionaire-berkshire-hathaway-1236962710/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "장기·가치투자 원칙을 되새기는 계기가 되는 소식이에요(투자 권유 아님).",
+          "publishedAt": "2026-12-02",
+          "easy": "세계적 투자자 워런 버핏이 96세로 세상을 떠났어요. '좋은 회사를 싸게 사서 오래 들고 간다'는 방식으로 유명했어요.",
+          "background": "버핏은 투자회사 버크셔 해서웨이를 이끌며 오랜 기간 시장 평균을 웃도는 성과를 냈고, 개인 투자자에게도 장기투자의 상징이었어요. 재산을 사회에 기부하겠다고 약속한 것으로도 알려졌어요.",
+          "terms": [
+            {
+              "term": "가치투자",
+              "meaning": "기업 가치보다 싸게 거래되는 주식을 사서 오래 보유하는 방식"
+            },
+            {
+              "term": "버크셔 해서웨이",
+              "meaning": "버핏이 이끈 미국 투자 지주회사"
+            }
+          ]
+        },
+        {
+          "id": "pick-7",
+          "topic": "money",
+          "title": "'삼전닉스' 4거래일 연속 상승, 증권가 \"조정 끝\" 전망",
+          "summary": "삼성전자와 SK하이닉스가 4거래일 연속 오른 가운데 증권가에서는 반도체 슈퍼사이클이 압도적이라는 분석이 나와요. 한 보고서는 미국 빅테크의 AI 메모리 재고가 열흘치 수준이라는 점을 근거로 들었어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "재테크",
+            "반도체",
+            "증시"
+          ],
+          "sources": [
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/2026120234626",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/stock/12223599",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "월급·퇴직연금·주식 계좌에 반도체 비중이 높은 직장인이 많아 체감이 커요(투자 권유 아님, 증권사 전망일 뿐).",
+          "publishedAt": "2026-12-02",
+          "easy": "삼성전자·SK하이닉스 주가가 나흘 연속 올랐고, 증권사들은 반도체 호황이 계속될 거라고 봐요. 단, 어디까지나 증권사 의견이에요.",
+          "background": "AI 서버에 쓰는 메모리(HBM 등) 수요가 커지면서 반도체 업종이 시장을 이끌었어요. 국내 증시는 이 두 종목 비중이 커서 지수와 연금 수익률에 영향을 줘요.",
+          "terms": [
+            {
+              "term": "삼전닉스",
+              "meaning": "삼성전자와 SK하이닉스를 묶어 부르는 말"
+            },
+            {
+              "term": "슈퍼사이클",
+              "meaning": "가격·수요가 평소보다 훨씬 오래, 크게 오르는 호황 국면"
+            }
+          ]
+        },
+        {
+          "id": "pick-8",
+          "topic": "money",
+          "title": "하나증권 \"앤트로픽, 이달 나스닥100 편입 땐 수급 블랙홀 우려\"",
+          "summary": "하나증권은 앤트로픽이 이달 하순 미국 핵심 지수에 편입되면 다른 종목에서 자금이 빠져나가는 수급 쏠림이 생길 수 있다고 봤어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "나스닥100",
+            "미국주식"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261202039100008",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "미국 지수 ETF에 투자하는 사람은 구성 종목 변화가 수익률에 영향을 줄 수 있어요.",
+          "publishedAt": "2026-12-02",
+          "easy": "앤트로픽이 미국 대표 지수에 들어가면, 지수를 따라 사는 펀드들이 이 종목을 사느라 다른 종목을 팔 수 있다는 걱정이에요.",
+          "terms": [
+            {
+              "term": "나스닥100",
+              "meaning": "미국 나스닥 시장의 시가총액 상위 100개 비금융 기업 지수"
+            },
+            {
+              "term": "수급",
+              "meaning": "사려는 돈과 팔려는 돈의 균형"
+            }
+          ]
+        },
+        {
+          "id": "pick-9",
+          "topic": "money",
+          "title": "KB증권, 2027 중개형 ISA 순입금 이벤트 시작",
+          "summary": "KB증권이 이달부터 내년 2월까지 '2027 중개형ISA 순입금 이벤트 시즌1'을 진행해요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "ISA",
+            "절세"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261202043400008",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "ISA 한도·혜택은 연초에 새로 시작되니 연말 정리 때 계좌를 점검해 볼 만해요.",
+          "publishedAt": "2026-12-02",
+          "easy": "증권사 ISA 계좌에 돈을 넣으면 혜택을 주는 이벤트예요.",
+          "terms": [
+            {
+              "term": "ISA",
+              "meaning": "한 계좌에서 여러 상품에 투자하고 일정 한도까지 세금 혜택을 받는 계좌"
+            },
+            {
+              "term": "순입금",
+              "meaning": "넣은 돈에서 뺀 돈을 제한 순수 증가분"
+            }
+          ]
+        },
+        {
+          "id": "pick-10",
+          "topic": "tech",
+          "title": "AI가 암호 기술의 '이론적 약점'을 찾아냈다는 앤트로픽 발표",
+          "summary": "앤트로픽이 암호화 기술에서 이론적 약점을 발견했다고 밝혔어요. 같은 날 캐나다는 AI 기반 사이버 위협 때문에 일부 공공 웹사이트가 오프라인이 될 수 있다고 경고했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "보안",
+            "AI"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c6y80vl349zko?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "보안·암호 체계가 흔들리면 데이터 파이프라인의 암호화·키 관리 기준도 바뀔 수 있어요.",
+          "publishedAt": "2026-12-01",
+          "easy": "AI가 암호를 푸는 데 쓰일 수 있는 이론적 약점을 찾았다고 해요. 당장 뚫린다는 뜻은 아니에요.",
+          "terms": [
+            {
+              "term": "암호화",
+              "meaning": "정보를 열쇠 없이는 못 읽게 바꾸는 기술"
+            },
+            {
+              "term": "사이버 위협",
+              "meaning": "해킹 등 전산망을 노린 공격"
+            }
+          ]
+        }
+      ]
+    },
     {
       "code": "KR",
       "name": "대한민국",
@@ -1019,6 +1409,757 @@
             }
           ],
           "publishedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "일본",
+      "flag": "🇯🇵",
+      "summary": "유럽·러시아 국경 긴장과 일본의 에너지·관광 정책 소식이에요.",
+      "items": [
+        {
+          "id": "jp-1",
+          "topic": "world",
+          "title": "유럽, 러시아·벨라루스 국경 검문소 약 60% 폐쇄",
+          "summary": "모스크바의 파괴 공작에 대응해 유럽과 러시아·벨라루스 사이 통과 지점의 약 60%가 닫혔고 유럽은 국경을 더 닫는 쪽으로 움직이고 있어요(Japan Times).",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "유럽",
+            "러시아"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/news/2026/12/02/world/politics/europe-shutting-border-russia/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "러시아가 방해 공작을 해서, 유럽이 러시아·벨라루스와 맞닿은 국경 통로의 약 60%를 닫았어요.",
+          "terms": [
+            {
+              "term": "벨라루스",
+              "meaning": "러시아와 가까운 동유럽 국가"
+            }
+          ]
+        },
+        {
+          "id": "jp-2",
+          "topic": "economy",
+          "title": "UAE, 일본의 원유 비축 보충 돕기로",
+          "summary": "미국-이란 전쟁 이전 일본은 원유의 약 90%를 중동에서 들여와 수출이 막혔을 때 취약했고, UAE가 비축량 보충을 돕기로 합의했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "에너지",
+            "중동"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/01/economy/uae-help-japan-crude-stockpile/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "일본은 석유를 거의 중동에서 사 오는데 전쟁으로 공급이 막혀 어려웠고, UAE가 비축분을 다시 채우는 걸 돕기로 했어요.",
+          "terms": [
+            {
+              "term": "비축유",
+              "meaning": "비상시를 위해 쌓아둔 원유"
+            }
+          ]
+        },
+        {
+          "id": "jp-3",
+          "topic": "economy",
+          "title": "일본 고향납세 답례품에 항공권·기차표",
+          "summary": "일본이 고향납세 답례품으로 항공권과 기차표를 제공하기로 했어요. 기부자의 지방 여행 비용을 줄이려는 취지예요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "고향납세",
+            "관광"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/news/2026/12/01/japan/air-train-tickets-furusato-nozei/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "지방에 기부하면 세금 혜택과 답례품을 받는 제도에서, 앞으로 항공권·기차표도 답례품이 돼요.",
+          "terms": [
+            {
+              "term": "고향납세",
+              "meaning": "일본에서 지방자치단체에 기부하면 세금을 깎아 주고 답례품을 주는 제도"
+            }
+          ]
+        },
+        {
+          "id": "jp-4",
+          "topic": "economy",
+          "title": "푸르덴셜 생명, 불상사 뒤 업무 개선 계획 제출",
+          "summary": "푸르덴셜 생명과 지브롤터 생명, 푸르덴셜 홀딩스가 개선 계획을 냈고 임원 6명의 급여 삭감이 발표됐어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "보험",
+            "일본"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/01/companies/prudential-life-business-improvement-plan/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "보험회사가 문제를 일으킨 뒤 재발 방지 계획을 내고 임원 급여를 깎는다고 발표했어요.",
+          "terms": [
+            {
+              "term": "업무 개선 계획",
+              "meaning": "감독당국에 내는 재발 방지 계획서"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "중국·대만·홍콩",
+      "flag": "🇨🇳",
+      "summary": "미중 AI·반도체·로봇 규제와 중국 기술 기업 동향이에요.",
+      "items": [
+        {
+          "id": "cn-1",
+          "topic": "tech",
+          "title": "중국 신규 로봇 수출 통제, 미국 혁신에 타격 우려",
+          "summary": "서방 기술 기업이 중국산 로봇 하드웨어·소프트웨어에 크게 의존하고 있어 중국의 새 수출 통제가 미국에 피해를 줄 수 있다고 분석가들이 경고했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "로봇",
+            "수출통제"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/tech/tech-war/article/3376470/chinas-new-robotics-export-controls-will-harm-us-innovation-analysts-warn",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "중국이 로봇 관련 기술·부품 수출을 제한하면, 이를 쓰는 서구 기업이 곤란해질 수 있다는 분석이에요.",
+          "terms": [
+            {
+              "term": "수출 통제",
+              "meaning": "특정 기술·물품을 다른 나라에 못 팔게 막는 제도"
+            }
+          ]
+        },
+        {
+          "id": "cn-2",
+          "topic": "world",
+          "title": "중국 위성 요격 무기 시험 보도에 미국 \"궤도 무기 이미 있다\"",
+          "summary": "중국의 위성 요격 무기 시험 보도에 대해 미 국방부는 인지하고 있고 미국도 이미 궤도에 무기가 있다고 밝혔어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "우주",
+            "미중"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/news/china/diplomacy/article/3376492/trump-touts-us-space-tests-after-report-chinese-anti-satellite-weapon",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "중국이 위성을 부수는 무기를 시험했다는 보도가 나왔고, 미국은 자기들도 우주에 무기가 있다고 반응했어요.",
+          "terms": [
+            {
+              "term": "위성 요격 무기",
+              "meaning": "우주에 있는 인공위성을 공격해 무력화하는 무기"
+            }
+          ]
+        },
+        {
+          "id": "cn-3",
+          "topic": "economy",
+          "title": "아르헨티나 \"중국과의 50억 달러 스와프, 쓸 계획 없다\"",
+          "summary": "아르헨티나 정부는 중국 인민은행에 요청한 50억 달러 통화 스와프를 사용할 계획이 없다고 밝혔어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "스와프",
+            "아르헨티나"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/news/china/article/3376494/argentina-shrugs-us5-billion-china-swap-says-it-has-no-plans-use-it",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "아르헨티나는 중국과 맺은 50억 달러 통화 교환을 당장 쓸 계획은 없다고 밝혔어요.",
+          "terms": [
+            {
+              "term": "통화 스와프",
+              "meaning": "급할 때 서로의 돈을 빌려 쓰기로 맺는 약속"
+            }
+          ]
+        },
+        {
+          "id": "cn-4",
+          "topic": "tech",
+          "title": "바이트댄스 캡컷, ChatGPT 안으로",
+          "summary": "캡컷이 ChatGPT 플러그인으로 들어와 대화로 영상을 만들고 편집할 수 있게 됐고, 콰이쇼우 클링 AI 플러그인과 나란히 서비스돼요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "AI영상",
+            "바이트댄스"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/tech/article/3376451/bytedances-capcut-lands-chatgpt-chinese-ai-firms-press-advantage-video",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "ChatGPT 안에서 말로 영상 편집을 할 수 있게 하는 확장 기능이 들어왔어요.",
+          "terms": [
+            {
+              "term": "플러그인",
+              "meaning": "기존 서비스에 붙여 쓰는 추가 기능"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "영국",
+      "flag": "🇬🇧",
+      "summary": "엔비디아 CEO의 미 의회 출석과 AI 보안, 영국 연금 서비스 장애 소식이에요.",
+      "items": [
+        {
+          "id": "gb-1",
+          "topic": "tech",
+          "title": "엔비디아 젠슨 황, 미 의회에 출석",
+          "summary": "젠슨 황은 민감한 정보를 넘겼다는 의혹이 있는 사안에 대해 그렇게 믿지 않는다고 의회에 말했어요. BBC는 그가 CEO로 복귀한 뒤 열린 자리라고 전했어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "엔비디아",
+            "의회"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "엔비디아 CEO가 미국 의회에 나가 의혹에 대해 해명했어요. 엔비디아는 AI 반도체를 만드는 세계적 기업이에요.",
+          "terms": [
+            {
+              "term": "엔비디아",
+              "meaning": "AI 학습용 GPU 반도체를 공급하는 미국 기업"
+            }
+          ]
+        },
+        {
+          "id": "gb-2",
+          "topic": "world",
+          "title": "키이우 영국 대사관저, 러시아 공격 파편 피해",
+          "summary": "러시아 공격으로 키이우의 영국 대사 관저가 파편에 맞았어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "우크라이나",
+            "영국"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c9vg28l85ev1o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "러시아의 공격으로 우크라이나 키이우에 있는 영국 대사의 관저가 파편에 맞았어요.",
+          "terms": [
+            {
+              "term": "대사 관저",
+              "meaning": "대사가 머무르는 공관"
+            }
+          ]
+        },
+        {
+          "id": "gb-3",
+          "topic": "tech",
+          "title": "영국 연금·복지 온라인 서비스 '사이버 사고'로 여전히 중단",
+          "summary": "영국 DWP의 연금·복지 서비스가 사이버 사고 이후에도 복구되지 않았어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "사이버",
+            "영국"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-11-29",
+          "easy": "영국에서 연금·복지 혜택 신청·조회 사이트가 사이버 사고 뒤에도 복구되지 않았어요.",
+          "terms": [
+            {
+              "term": "DWP",
+              "meaning": "영국의 노동연금부"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BUZZ",
+      "name": "세상 이야기",
+      "flag": "🎲",
+      "summary": "마이클 케인 별세, GTA 6 화제, MLB 노사 협상 결렬 등 오늘 사람들 입에 오르내린 이야기예요.",
+      "items": [
+        {
+          "id": "buzz-1",
+          "topic": "entertainment",
+          "title": "마이클 케인 별세, 향년 93세",
+          "summary": "'다크 나이트' 3부작과 '머펫 크리스마스 캐럴'로 알려진 영국 배우 마이클 케인이 93세로 세상을 떠났어요. 아카데미상을 두 번 받았고 100편 넘는 영화에 출연했으며, 한국에서는 6·25 참전 인연도 언급돼요. 샌드라 불럭, 앤서니 홉킨스, 윌리엄 왕자 등이 추모했어요.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "연예",
+            "마이클케인",
+            "추모"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008873357&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/videos/cmde1697xx0lo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "Page Six",
+              "url": "https://pagesix.com/video/michael-caines-most-memorable-film-roles/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "세대를 넘어 사랑받은 배우라 SNS 추모가 이어지고 있어요.",
+          "publishedAt": "2026-12-02",
+          "easy": "'다크 나이트'의 집사 알프레드로 유명한 영국 배우 마이클 케인이 93세로 별세했어요.",
+          "background": "1966년 '알피'로 스타가 됐고 70년 가까이 100편 넘는 영화에 출연했어요. 아카데미상은 두 번 받았어요.",
+          "terms": [
+            {
+              "term": "알피",
+              "meaning": "1966년 케인을 스타로 만든 영화"
+            }
+          ]
+        },
+        {
+          "id": "buzz-2",
+          "topic": "game",
+          "title": "GTA 6, 벌써 '살인 없이 클리어' 첫 기록",
+          "summary": "한 플레이어가 GTA 6를 한 명도 죽이지 않는 방식으로 완주한 첫 사례가 나왔어요. 가디언은 이번 달이 사상 최대 게임 달이라며 젤다와 GTA에 대한 열기를 전했고, GTA VI 속 가볼 만한 곳도 소개했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "게임",
+            "GTA6",
+            "게임"
+          ],
+          "sources": [
+            {
+              "name": "Polygon",
+              "url": "https://www.polygon.com/gta-6-nonlethal-playthrough-interview/",
+              "lang": "en"
+            },
+            {
+              "name": "Guardian",
+              "url": "https://www.theguardian.com/games/2026/nov/27/legend-zelda-ocarina-of-time-grand-theft-auto-vi-six-dominik-diamond",
+              "lang": "en"
+            },
+            {
+              "name": "Guardian",
+              "url": "https://www.theguardian.com/games/2026/nov/26/seven-beautiful-places-to-visit-in-gta-vi-from-mountains-trails-to-an-afternoon-at-the-zoo",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "GTA 6에서 아무도 죽이지 않고 끝까지 깬 사람이 나왔다는 화제예요. 게임 업계가 이번 달 크게 들썩이고 있어요.",
+          "terms": [
+            {
+              "term": "비살상 클리어",
+              "meaning": "무기로 사람을 죽이지 않고 게임을 끝내는 도전"
+            }
+          ]
+        },
+        {
+          "id": "buzz-3",
+          "topic": "game",
+          "title": "바이오쇼크 3부작 전부 이달 Xbox 게임패스로",
+          "summary": "IGN에 따르면 바이오쇼크 세 편이 이달 안에 게임패스에 들어오고, 타이밍이 우연이 아닐 수 있다고 해요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "게임",
+            "Xbox",
+            "게임패스"
+          ],
+          "sources": [
+            {
+              "name": "IGN",
+              "url": "https://www.ign.com/articles/every-bioshock-game-is-coming-to-xbox-game-pass-this-month",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "바이오쇼크 시리즈 3편이 이번 달 Xbox 게임패스에서 해금돼요.",
+          "terms": [
+            {
+              "term": "게임패스",
+              "meaning": "월 구독료로 여러 게임을 즐기는 Xbox 구독 서비스"
+            }
+          ]
+        },
+        {
+          "id": "buzz-4",
+          "topic": "sports",
+          "title": "MLB 노사 최종 협상 결렬, 5년 만의 직장폐쇄 초읽기",
+          "summary": "메이저리그 사무국과 선수노조의 새 단체협약 협상이 최종 결렬돼 5년 만의 직장폐쇄가 가까워졌어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "스포츠",
+            "MLB",
+            "직장폐쇄"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261202028300007",
+              "lang": "ko"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "메이저리그 구단주와 선수들의 계약 협상이 깨져서, 시즌 전에 경기가 멈출 수 있어요.",
+          "terms": [
+            {
+              "term": "직장폐쇄",
+              "meaning": "사측이 일터 문을 닫아 선수들이 일을 못 하게 하는 것"
+            },
+            {
+              "term": "단체협약",
+              "meaning": "노사가 맺는 근로조건 합의"
+            }
+          ]
+        },
+        {
+          "id": "buzz-5",
+          "topic": "sports",
+          "title": "노시환 MLB 진출 무산, NC 라일리는 메츠행",
+          "summary": "한화 노시환은 포스팅 시한까지 MLB 구단과 계약하지 못해 한화와 11년 307억 원 계약이 발효돼요. 한편 NC의 에이스였던 라일리는 뉴욕 메츠로 가는 '역수출' 사례가 됐어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "스포츠",
+            "KBO",
+            "MLB"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008873272&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261202/135125937/2",
+              "lang": "ko"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "한화 노시환은 미국행이 불발돼 한화에 남고, NC 라일리는 반대로 뉴욕 메츠로 가요.",
+          "terms": [
+            {
+              "term": "포스팅",
+              "meaning": "KBO 선수가 MLB 구단과 협상하도록 허용받는 절차"
+            },
+            {
+              "term": "역수출",
+              "meaning": "한국에서 뛴 외국인 선수가 메이저리그로 가는 것"
+            }
+          ]
+        },
+        {
+          "id": "buzz-6",
+          "topic": "sports",
+          "title": "타이거 우즈 2년 반 만에 복귀, FC서울은 10년 만의 K리그 우승",
+          "summary": "우즈가 약 2년 반 만에 실전 필드로 돌아와 히어로 월드 챌린지에 나서요. FC서울은 10년 만의 K리그1 우승을 했고 주장 김진수의 리더십이 조명받았어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "스포츠",
+            "골프",
+            "K리그"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261202/135126668/1",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261202/135125941/2",
+              "lang": "ko"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "타이거 우즈가 오랜만에 복귀하고, FC서울이 10년 만에 K리그 우승을 했어요.",
+          "terms": [
+            {
+              "term": "K리그1",
+              "meaning": "한국 프로축구 1부 리그"
+            }
+          ]
+        },
+        {
+          "id": "buzz-7",
+          "topic": "entertainment",
+          "title": "'왕사남' 1600만 뒤 두 달째 100만 영화 0편, 한국 영화 보릿고개",
+          "summary": "1600만 관객을 모은 영화의 열기가 식은 뒤 두 달간 100만 관객을 넘긴 한국 영화가 한 편도 없다는 경향신문 분석이에요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "연예",
+            "영화",
+            "극장"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612020600171/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
+              "lang": "ko"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "대흥행 영화 이후 두 달 동안 100만 넘는 영화가 없어서 극장가가 어렵다는 분석이에요.",
+          "terms": [
+            {
+              "term": "보릿고개",
+              "meaning": "수입이 끊겨 힘든 시기를 가리키는 말"
+            }
+          ]
+        },
+        {
+          "id": "buzz-8",
+          "topic": "viral",
+          "title": "비치 보이스 공동 창립자 마이크 러브, 11월 28일 별세",
+          "summary": "위키백과 영문판에서 마이크 러브 문서가 어제 약 17만 회 조회됐어요. 1941년생으로 사촌과 비치 보이스를 만든 가수·작곡가이고 명상 전도로도 알려졌어요.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "화제",
+            "비치보이스",
+            "추모"
+          ],
+          "sources": [
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Mike_Love",
+              "lang": "en"
+            },
+            {
+              "name": "Smithsonian",
+              "url": "https://www.smithsonianmag.com/arts-culture/why-mike-loves-greatest-legacy-may-be-his-advocacy-for-meditation-as-a-way-to-live-a-better-life-180989966/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "비치 보이스 공동 창립자 마이크 러브가 세상을 떠나 위키백과 조회가 급증했어요.",
+          "terms": [
+            {
+              "term": "비치 보이스",
+              "meaning": "서핑·여름 노래로 유명한 미국 록 밴드"
+            }
+          ]
+        },
+        {
+          "id": "buzz-9",
+          "topic": "viral",
+          "title": "위키백과 조회 급증: 라마야나 영화·스타워즈 스타파이터·인도 흥행작",
+          "summary": "'Ramayana(2026 영화)'가 어제 약 23만 회, '스타워즈: 스타파이터'가 약 12만 회, '인도 최고 흥행 영화 목록'이 약 16만 회 조회됐어요. 왜 몰렸는지는 소개문에 없어 영화 소식에 관심이 쏠린 것으로만 볼 수 있어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "화제",
+            "영화",
+            "위키"
+          ],
+          "sources": [
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)",
+              "lang": "en"
+            },
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars%3A_Starfighter",
+              "lang": "en"
+            },
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-01",
+          "easy": "영화 관련 문서가 위키백과에서 많이 조회됐는데, 이유가 소개문에 없어 정확히 왜인지는 알 수 없어요."
+        },
+        {
+          "id": "buzz-10",
+          "topic": "trivia",
+          "title": "넷플릭스, 다비드상 설명 때문에 벌금",
+          "summary": "가디언 칼럼에 따르면 넷플릭스가 미켈란젤로의 '다비드'를 두고 한 표현 때문에 벌금을 받았다고 해요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "잡학",
+            "넷플릭스",
+            "미켈란젤로"
+          ],
+          "sources": [
+            {
+              "name": "Guardian",
+              "url": "https://www.theguardian.com/film/2026/dec/01/netflix-penis-michelangelo-david-michael-bay",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "넷플릭스가 다비드상을 설명하며 한 말 때문에 벌금을 맞았다는 기사예요. 세부는 확인되지 않았어요.",
+          "terms": [
+            {
+              "term": "다비드상",
+              "meaning": "미켈란젤로가 만든 르네상스 조각상"
+            }
+          ]
+        },
+        {
+          "id": "buzz-11",
+          "topic": "science",
+          "title": "고래 콧물로 유전체 해독, 바닷새는 '해상 스파이'",
+          "summary": "과학자들이 드론으로 모은 고래 숨 콧물 샘플로 고래의 전체 유전체를 해독했어요. 또 바닷새가 어선에 몰리는 습성을 이용해 숨은 선박을 찾고 어획 중 혼획 규모를 파악하는 연구도 나왔어요.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "과학",
+            "유전체",
+            "바닷새"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/21/nx-s1-6044816/scientists-sequenced-a-whales-entire-genome-using-drones-and-whale-snot",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/30/nx-s1-6053180/researchers-use-seabirds-as-spies-to-learn-how-many-are-being-killed-by-fishing-boats",
+              "lang": "en"
+            },
+            {
+              "name": "Smithsonian",
+              "url": "https://www.smithsonianmag.com/smart-news/eavesdropping-seabirds-are-helping-scientists-spot-hidden-ships-which-could-further-reveal-how-vessels-are-affecting-wildlife-180989954/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-11-21",
+          "easy": "고래 숨 콧물로 유전체를 읽고, 새의 습성으로 숨은 어선을 찾는 흥미로운 과학 이야기예요.",
+          "terms": [
+            {
+              "term": "유전체",
+              "meaning": "한 생물이 가진 전체 유전 정보"
+            }
+          ]
+        },
+        {
+          "id": "buzz-12",
+          "topic": "science",
+          "title": "시멘트를 몇 초 만에? '거대 전자레인지' 방식",
+          "summary": "네이처 논문이 기존과 근본적으로 다른 시멘트 제조법을 제안했고, 핵심은 아주 큰 전자레인지 같은 가열 방식이라고 아르스 테크니카가 전했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "과학",
+            "시멘트",
+            "탄소"
+          ],
+          "sources": [
+            {
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-02",
+          "easy": "시멘트를 거대한 전자레인지 같은 방식으로 아주 빨리 만들 수 있다는 연구예요.",
+          "background": "시멘트는 높은 열로 오래 구워 만들어 이산화탄소를 많이 내요. 새 방식은 이 과정을 바꾸려는 시도예요.",
+          "terms": [
+            {
+              "term": "시멘트",
+              "meaning": "콘크리트를 굳히는 건설 재료"
+            }
+          ]
         }
       ]
     }
