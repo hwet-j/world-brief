@@ -9,8 +9,13 @@ export const INDEX_PATH = path.join(ROOT, 'data', 'index.json');
 
 export const REGIONS = ['PICK', 'KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
 export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'other'];
+/** 한국 시각 → 회차 슬롯: 10시 전 am(아침), 15시 전 pm(오후), 이후 ev(저녁). 늦은 밤은 따로 돌리지 않는다 */
+export const slotOfKstHour = (h) => (h < 10 ? 'am' : h < 15 ? 'pm' : 'ev');
+export const SLOT_NAME = { am: '아침', pm: '오후', ev: '저녁' };
+/** 슬롯이 시작하는 한국 시각(시): 이보다 일찍 만든 회차는 임시본 */
+export const SLOT_START_HOUR = { am: 5, pm: 11, ev: 17 };
 export const CONFIDENCE = ['high', 'medium', 'low'];
-const ID_RE = /^\d{4}-\d{2}-\d{2}-(am|pm)$/;
+const ID_RE = /^\d{4}-\d{2}-\d{2}-(am|pm|ev)$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_ID_RE = /^[a-z0-9-]{1,24}$/;
 const HTML_RE = /<\/?[a-z][^>]*>/i;
@@ -28,12 +33,12 @@ export function validateEdition(e, fileId) {
   const err = (m) => errs.push(m);
   if (!e || typeof e !== 'object') return ['최상위가 객체가 아니에요'];
   if (e.schemaVersion !== 1) err('schemaVersion 은 1 이어야 해요');
-  if (typeof e.id !== 'string' || !ID_RE.test(e.id)) err('id 형식이 YYYY-MM-DD-am|pm 이 아니에요');
+  if (typeof e.id !== 'string' || !ID_RE.test(e.id)) err('id 형식이 YYYY-MM-DD-am|pm|ev 가 아니에요');
   if (fileId && e.id !== fileId) err(`id(${e.id}) 가 파일 이름(${fileId}) 과 달라요`);
   if (!validDate(e.date)) err('date 가 올바른 YYYY-MM-DD 가 아니에요');
   if (typeof e.id === 'string' && validDate(e.date) && !e.id.startsWith(e.date)) err('id 가 date 로 시작해야 해요');
-  if (e.slot !== 'am' && e.slot !== 'pm') err('slot 은 am 또는 pm');
-  if (typeof e.id === 'string' && e.slot && !e.id.endsWith(`-${e.slot}`)) err('id 의 am/pm 이 slot 과 달라요');
+  if (e.slot !== 'am' && e.slot !== 'pm' && e.slot !== 'ev') err('slot 은 am(아침)·pm(오후)·ev(저녁)');
+  if (typeof e.id === 'string' && e.slot && !e.id.endsWith(`-${e.slot}`)) err('id 의 am/pm/ev 가 slot 과 달라요');
   if (typeof e.generatedAt !== 'string' || Number.isNaN(Date.parse(e.generatedAt))) err('generatedAt 이 ISO 시각이 아니에요');
   if (!isStr(e.title, 80)) err('title 은 1~80자');
   if (!Array.isArray(e.headline) || e.headline.length < 3 || e.headline.length > 5 || !e.headline.every((h) => isStr(h, 120))) err('headline 은 3~5개, 각 1~120자');

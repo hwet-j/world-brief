@@ -22,6 +22,7 @@ const mockStore = {
   bookmarks: [makeBookmark(b, b.regions[0], b.regions[0].items[0], '메모 내용')],
   isBookmarked: jest.fn((e: string, i: string) => e === '2026-11-27-am' && i === 'kr-1'),
   toggleBookmark: jest.fn(async () => true), setNote: jest.fn(), removeBookmark: jest.fn(),
+  market: null as import('../src/lib/market').Market | null,
   cache: jest.fn(async () => ({ editions: 3, bytes: 20_000 })), clearCache: jest.fn(async () => {}),
 };
 
@@ -151,4 +152,27 @@ test('세계 흐름: 이어지는 이야기와 타임라인', async () => {
   expect(text(r)).toContain('이렇게 이어졌어요');
   await press(r, '지난 이야기');
   expect(text(r)).toContain('잠잠해졌어요');
+});
+
+test('시세: 없으면 안내, 있으면 환율·주가 그룹과 추이를 보여 주고 눌러서 펼친다', async () => {
+  const Market = require('../src/app/(tabs)/market').default;
+  mockStore.market = null;
+  let r = await render(<Market />);
+  expect(text(r)).toContain('아직 시세가 없어요');
+  const series = (base: number) => Array.from({ length: 30 }, (_, i) => ({ d: `2026-11-${String(i + 1).padStart(2, '0')}`, c: base + i }));
+  mockStore.market = { updatedAt: '2026-11-27T02:00:00Z', items: [
+    { id: 'usdkrw', name: '달러/원', sub: '1달러', group: 'fx', unit: '원', price: 1430, prev: 1429, change: 1, changePct: 0.07, asOf: null, stale: false, series: series(1400) },
+    { id: 'kospi', name: '코스피', group: 'kr', unit: '', price: 2600, prev: 2610, change: -10, changePct: -0.38, asOf: null, stale: true, series: series(2500) },
+    { id: 'nasdaq', name: '나스닥', group: 'us', unit: '', price: 18000, prev: 17900, change: 100, changePct: 0.56, asOf: null, stale: false, series: series(17000) },
+  ] };
+  r = await render(<Market />);
+  const t = text(r);
+  expect(t).toContain('환율 (미국·일본)');
+  expect(t).toContain('한국 주가');
+  expect(t).toContain('미국 주가');
+  expect(t).toContain('1,430');
+  expect(t).toContain('이전 값');
+  await press(r, '달러/원');
+  expect(text(r)).toContain('최고');
+  mockStore.market = null;
 });

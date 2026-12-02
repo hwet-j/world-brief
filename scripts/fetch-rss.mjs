@@ -5,7 +5,7 @@
 // 같은 id 의 회차 파일(요약본)이 있으면 절대 덮어쓰지 않는다 (REPLACE=1 이면 허용).
 import fs from 'node:fs';
 import path from 'node:path';
-import { EDITIONS_DIR, RAW_DIR } from './lib.mjs';
+import { EDITIONS_DIR, RAW_DIR, SLOT_START_HOUR, slotOfKstHour } from './lib.mjs';
 import { pickCandidates } from './candidates.mjs';
 import { buildEdition, extractLead, parseFeed } from './rss.mjs';
 
@@ -175,7 +175,7 @@ async function fetchText(url) {
 
 const slotId = (now = new Date()) => {
   const kst = new Date(now.getTime() + 9 * 3_600_000);
-  return `${kst.toISOString().slice(0, 10)}-${kst.getUTCHours() < 12 ? 'am' : 'pm'}`;
+  return `${kst.toISOString().slice(0, 10)}-${slotOfKstHour(kst.getUTCHours())}`;
 };
 
 /** 위키백과 '어제 가장 많이 읽힌 문서'(+ 오늘의 역사) — 사람들이 무엇에 관심을 보였는지 보여 준다. 실패하면 빈 목록 */
@@ -255,7 +255,7 @@ const fallback = process.argv.includes('--fallback');
 
 // 회차 슬롯이 시작되기 전에 만든 임시 회차(예: 새벽에 미리 만든 아침 회차)는 정식 수집·요약이 교체한다.
 // 슬롯 시작 이후에 만든 회차는 건드리지 않는다. 대체(fallback) 모드는 어떤 회차든 있으면 건드리지 않는다.
-const slotStart = Date.parse(`${id.slice(0, 10)}T${id.endsWith('am') ? '05' : '17'}:00:00+09:00`);
+const slotStart = Date.parse(`${id.slice(0, 10)}T${String(SLOT_START_HOUR[id.slice(-2)]).padStart(2, '0')}:00:00+09:00`);
 let existing = null;
 if (fs.existsSync(editionFile)) { try { existing = JSON.parse(fs.readFileSync(editionFile, 'utf8')); } catch { existing = {}; } }
 const interim = !!existing && Date.parse(existing.generatedAt) < slotStart;

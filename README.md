@@ -1,6 +1,6 @@
 # world-brief
 
-주요 국가의 뉴스·이슈를 **Claude Code 예약 작업**(매일 KST 06시·18시)이 수집·요약해 이 저장소의 `data/` 에 올리고,
+주요 국가의 뉴스·이슈를 **Claude Code 예약 작업**(하루 3회: 아침·오후·저녁)이 수집·요약해 이 저장소의 `data/` 에 올리고,
 **앱(`app/`)은 이 JSON 을 읽어서 보여 주기만** 하는 세계 브리핑입니다. 앱은 직접 데이터를 수집하지 않고 API 비용도 쓰지 않습니다.
 
 ```
@@ -10,7 +10,8 @@ Claude Code 예약 작업 ──(수집·요약·검증)──▶ data/editions/
 ```
 
 ## 구조
-- `data/editions/YYYY-MM-DD-am|pm.json` — 한 번의 브리핑(회차). 스키마: [`docs/schema.md`](docs/schema.md)
+- `data/editions/YYYY-MM-DD-am|pm|ev.json` — 한 번의 브리핑(회차). 스키마: [`docs/schema.md`](docs/schema.md)
+- `data/market.json` — 환율(달러/원·엔/원·달러/엔)·주가(코스피·코스닥·삼성전자·SK하이닉스, S&P500·나스닥·다우·엔비디아·애플·마이크로소프트)와 최근 3개월 추이. `scripts/fetch-market.mjs` 가 하루 3회 갱신
 - `data/index.json` — 회차 목록(최신순). `scripts/build-index.mjs` 가 자동 생성
 - `scripts/validate.mjs` — 회차 파일 검증 (스키마·출처 URL·길이·중복)
 - `docs/routine.md` — 예약 작업이 따르는 **수집·요약 절차와 편집 원칙**

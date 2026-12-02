@@ -17,4 +17,4 @@ export function dateLabel(date: string, now: Date = new Date()): string {
   const wd = WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   return `${y === now.getFullYear() ? '' : `${y}년 `}${m}월 ${d}일 (${wd})`;
 }
-export const slotLabel = (slot: 'am' | 'pm') => (slot === 'am' ? '아침' : '저녁');
+export const slotLabel = (slot: 'am' | 'pm' | 'ev') => (slot === 'am' ? '아침' : slot === 'pm' ? '오후' : '저녁');

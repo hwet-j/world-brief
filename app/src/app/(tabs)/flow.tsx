@@ -5,6 +5,7 @@ import { ItemCard } from '../../components/ItemCard';
 import { Screen } from '../../components/Screen';
 import { Badge, Card, Chip, Empty, Txt, useUi } from '../../components/ui';
 import { STAGE_LABEL, flowStories } from '../../lib/flow';
+import { slotLabel } from '../../lib/time';
 import { useBrief } from '../../store';
 
 const dayLabel = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
@@ -42,7 +43,7 @@ export default function Flow() {
                     <Txt size={12} bold color={t.sub}>이렇게 이어졌어요</Txt>
                     {[...s.timeline].reverse().map((p) => (
                       <View key={p.editionId} style={{ flexDirection: 'row', gap: 8 }}>
-                        <Txt size={12} color={t.faint} style={{ width: 52 }}>{`${dayLabel(p.date)} ${p.slot === 'am' ? '아침' : '저녁'}`}</Txt>
+                        <Txt size={12} color={t.faint} style={{ width: 52 }}>{`${dayLabel(p.date)} ${slotLabel(p.slot)}`}</Txt>
                         <View style={{ flex: 1 }}><Txt size={13}>{p.text}</Txt></View>
                       </View>
                     ))}

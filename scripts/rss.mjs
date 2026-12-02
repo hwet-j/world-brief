@@ -1,5 +1,5 @@
 // RSS/Atom 헤드라인을 회차 JSON 으로 만드는 순수 로직 (외부 의존성 없음). 요약·번역은 하지 않는다.
-import { REGIONS, TOPICS } from './lib.mjs';
+import { REGIONS, SLOT_NAME, TOPICS, slotOfKstHour } from './lib.mjs';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const decode = (s) =>
@@ -48,7 +48,7 @@ const DEFAULT_CAP = 5;
 export function buildEdition(feedsByRegion, now = new Date()) {
   const kst = new Date(now.getTime() + 9 * 3_600_000);
   const date = kst.toISOString().slice(0, 10);
-  const slot = kst.getUTCHours() < 12 ? 'am' : 'pm';
+  const slot = slotOfKstHour(kst.getUTCHours());
   const regions = [];
   for (const code of REGIONS) {
     const r = feedsByRegion[code];
@@ -93,7 +93,7 @@ export function buildEdition(feedsByRegion, now = new Date()) {
     date,
     slot,
     generatedAt: `${kst.toISOString().slice(0, 19)}+09:00`,
-    title: `${Number(m)}월 ${Number(d)}일 ${slot === 'am' ? '아침' : '저녁'} 헤드라인`,
+    title: `${Number(m)}월 ${Number(d)}일 ${SLOT_NAME[slot]} 헤드라인`,
     headline,
     regions,
     notes: '자동 수집한 RSS 헤드라인이에요. 번역과 요약은 없고 원문 언어 그대로예요. 사실 확인은 출처 링크에서 해 주세요.',
