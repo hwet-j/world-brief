@@ -40,9 +40,9 @@ const cut = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 const NOTE_ONLY = '제목만 모았어요. 자세한 내용은 출처 링크에서 확인하세요.';
 
 /** 지역별 피드 결과 → 회차 객체. feedsByRegion: { KR: { name, flag, items: [{title, link, description, source, lang, topic?}] } } */
-const TOPIC_LABEL = { politics: '정치', economy: '경제', society: '사회', world: '국제', tech: 'IT·과학', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', entertainment: '연예', game: '게임', sports: '스포츠', science: '과학', trivia: '잡학', viral: '화제', other: '기타' };
+const TOPIC_LABEL = { politics: '정치', economy: '경제', society: '사회', world: '국제', tech: 'IT·과학', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', entertainment: '연예', game: '게임', sports: '스포츠', science: '과학', trivia: '잡학', viral: '화제', career: '커리어', data: '데이터', money: '재테크', policy: '제도·정책', other: '기타' };
 /** 지역별 최대 항목 수: 비중이 큰 지역은 더 많이 */
-export const REGION_CAP = { KR: 12, US: 12, BUZZ: 14 };
+export const REGION_CAP = { KR: 12, US: 12, BUZZ: 14, PICK: 14, JP: 5, GB: 5, CN: 5 };
 const DEFAULT_CAP = 5;
 
 export function buildEdition(feedsByRegion, now = new Date()) {

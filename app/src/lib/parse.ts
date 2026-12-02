@@ -1,6 +1,6 @@
 import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch, WorldFlow } from './types';
 
-export const TOPICS: Topic[] = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'other'];
+export const TOPICS: Topic[] = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'other'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SUPPORTED = 1;

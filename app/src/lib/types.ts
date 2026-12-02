@@ -1,5 +1,5 @@
 /** 앱이 쓰는 브리핑 데이터 형태 (원본 스키마: 저장소 docs/schema.md). 알 수 없는 필드는 파서가 버린다 */
-export type Topic = 'politics' | 'economy' | 'society' | 'world' | 'tech' | 'security' | 'energy' | 'climate' | 'health' | 'culture' | 'entertainment' | 'game' | 'sports' | 'science' | 'trivia' | 'viral' | 'other';
+export type Topic = 'politics' | 'economy' | 'society' | 'world' | 'tech' | 'security' | 'energy' | 'climate' | 'health' | 'culture' | 'entertainment' | 'game' | 'sports' | 'science' | 'trivia' | 'viral' | 'career' | 'data' | 'money' | 'policy' | 'other';
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface Source { name: string; url: string; lang?: string }
