@@ -73,6 +73,7 @@ export const fitsMid = (y) => y === null || (y >= 2 && y <= 5);
 
 export function analyzeJobs(posts) {
   const mids = posts.filter((p) => fitsMid(p.years));
+  const krMids = mids.filter((p) => p.kr);
   const count = (list) => {
     const c = new Map();
     for (const p of list) for (const s of p.skills) c.set(s, (c.get(s) ?? 0) + 1);
@@ -81,7 +82,7 @@ export function analyzeJobs(posts) {
   const withYears = posts.filter((p) => p.years !== null);
   const yearsDist = {};
   for (const p of withYears) { const k = p.years >= 8 ? '8+' : String(p.years); yearsDist[k] = (yearsDist[k] ?? 0) + 1; }
-  return { sample: posts.length, midSample: mids.length, skills: count(posts).slice(0, 18), midSkills: count(mids).slice(0, 18), yearsDist };
+  return { sample: posts.length, midSample: mids.length, krSample: posts.filter((p) => p.kr).length, krMidSample: krMids.length, skills: count(posts).slice(0, 18), midSkills: count(mids).slice(0, 18), krMidSkills: count(krMids).slice(0, 18), yearsDist };
 }
 
 async function getJson(url, headers = {}) {
@@ -93,13 +94,25 @@ const clean = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&[a
 
 async function collectPosts() {
   const posts = [];
-  const add = (src, title, company, url, text, date) => {
-    if (!isDEPost(String(title), text)) return;
-    posts.push({ source: src, title: clean(title).slice(0, 120), company: clean(company).slice(0, 60), url, date, years: minYears(text), skills: skillsOf(`${title} ${text}`) });
+  const add = (src, title, company, url, text, date, extra = {}) => {
+    if (!extra.trusted && !isDEPost(String(title), text)) return;
+    posts.push({ source: src, title: clean(title).slice(0, 120), company: clean(company).slice(0, 60), url, date, years: extra.years !== undefined ? extra.years : minYears(text), skills: skillsOf(`${title} ${text}`), kr: !!extra.kr });
   };
+  const krHead = { 'Accept-Language': 'ko-KR,ko;q=0.9' };
   const tasks = [
     ['Remotive', async () => { const j = await getJson('https://remotive.com/api/remote-jobs?search=data%20engineer&limit=100'); for (const x of j.jobs ?? []) add('Remotive', x.title, x.company_name, x.url, clean(x.description), (x.publication_date ?? '').slice(0, 10)); }],
     ['RemoteOK', async () => { const j = await getJson('https://remoteok.com/api'); for (const x of j.slice?.(1) ?? []) add('RemoteOK', x.position ?? '', x.company ?? '', x.url, clean(`${x.description ?? ''} ${(x.tags ?? []).join(' ')}`), (x.date ?? '').slice(0, 10)); }],
+    // 국내 공고: 점핏의 공개 목록 조회 주소를 가볍게(하루 3회, 1건 요청) 읽는다. 형식이 바뀌면 건너뛴다. (원티드는 접근을 막아(403) 쓰지 않는다)
+    ['점핏', async () => {
+      const j = await getJson('https://jumpit-api.saramin.co.kr/api/positions?keyword=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4&sort=rsp_rate&page=1', krHead);
+      const list = j?.result?.positions ?? [];
+      if (!Array.isArray(list) || !list.length) throw new Error(`형식 확인 필요: ${Object.keys(j ?? {}).join(',')}`);
+      for (const x of list) {
+        const stacks = Array.isArray(x.techStacks) ? x.techStacks.join(' ') : '';
+        const years = Number.isFinite(x.minCareer) ? x.minCareer : null;
+        add('점핏', x.title ?? '', x.companyName ?? '', `https://jumpit.saramin.co.kr/position/${x.id}`, `${stacks} ${x.title ?? ''}`, (x.closedAt ?? '').slice(0, 10), { trusted: true, kr: true, years });
+      }
+    }],
     ['Arbeitnow', async () => { const j = await getJson('https://www.arbeitnow.com/api/job-board-api'); for (const x of j.data ?? []) add('Arbeitnow', x.title ?? '', x.company_name ?? '', x.url, clean(x.description), x.created_at ? new Date(x.created_at * 1000).toISOString().slice(0, 10) : ''); }],
     ['HN Who is hiring', async () => {
       const s = await getJson('https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&tags=story,author_whoishiring&hitsPerPage=6');
@@ -140,8 +153,8 @@ async function main() {
   const { posts, used } = await collectPosts();
   if (posts.length >= 8) {
     const a = analyzeJobs(posts);
-    const mids = posts.filter((p) => fitsMid(p.years)).sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).slice(0, 15);
-    jobs = { ...a, sources: used, postings: mids.map((p) => ({ title: p.title, company: p.company, url: p.url, date: p.date, years: p.years, skills: p.skills.slice(0, 8), source: p.source })) };
+    const mids = [...posts.filter((p) => p.kr && fitsMid(p.years)).slice(0, 10), ...posts.filter((p) => !p.kr && fitsMid(p.years)).sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).slice(0, 8)];
+    jobs = { ...a, sources: used, postings: mids.map((p) => ({ title: p.title, company: p.company, url: p.url, date: p.date, years: p.years, skills: p.skills.slice(0, 8), source: p.source, kr: p.kr })) };
   } else console.warn(`채용 공고가 ${posts.length}건뿐이라 이전 분석을 유지해요`);
   if (releases.length < 3 && !jobs) { console.error('수집된 것이 너무 적어요. 저장하지 않아요.'); process.exit(1); }
   fs.mkdirSync(path.dirname(TECH_PATH), { recursive: true });

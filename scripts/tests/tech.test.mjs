@@ -26,7 +26,8 @@ test('요구 경력과 3년차 적합 판정', () => {
 });
 test('기술 키워드와 집계', () => {
   assert.deepEqual(skillsOf('Python, SQL, PySpark on Databricks and AWS Glue'), ['SQL', 'Python', 'Spark', 'Databricks', 'AWS', 'Glue']);
-  const a = analyzeJobs([{ years: 3, skills: ['SQL', 'Spark'] }, { years: 9, skills: ['SQL'] }, { years: null, skills: ['SQL', 'dbt'] }]);
+  const a = analyzeJobs([{ years: 3, skills: ['SQL', 'Spark'], kr: true }, { years: 9, skills: ['SQL'] }, { years: null, skills: ['SQL', 'dbt'] }]);
+  assert.equal(a.krMidSample, 1); assert.equal(a.krMidSkills[0].name, 'SQL');
   assert.equal(a.sample, 3); assert.equal(a.midSample, 2);
   assert.equal(a.skills[0].name, 'SQL'); assert.equal(a.skills[0].pct, 100);
   assert.equal(a.midSkills.find((s) => s.name === 'Spark').pct, 50);

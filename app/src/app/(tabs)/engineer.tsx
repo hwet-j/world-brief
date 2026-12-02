@@ -32,13 +32,14 @@ function SkillBars({ rows, max = 12 }: { rows: SkillStat[]; max?: number }) {
 export default function Engineer() {
   const { t } = useUi();
   const { tech, latest, status, refresh } = useBrief();
-  const [mine, setMine] = useState(true);
+  const [mode, setMode] = useState<'kr' | 'mid' | 'all'>('mid');
   const [allRel, setAllRel] = useState(false);
   const de = latest?.regions.find((r) => r.code === 'DE') ?? null;
   const releases = useMemo(() => [...(tech?.releases ?? [])].sort((a, b) => Number(b.isNew) - Number(a.isNew)), [tech]);
   const shownRel = allRel ? releases : releases.slice(0, 6);
   const jobs = tech?.jobs ?? null;
-  const skills = jobs ? (mine ? jobs.midSkills : jobs.skills) : [];
+  const skills = jobs ? (mode === 'kr' ? jobs.krMidSkills : mode === 'mid' ? jobs.midSkills : jobs.skills) : [];
+  const hasKr = !!jobs && jobs.krMidSample > 0;
 
   return (
     <Screen title="엔지니어" subtitle={tech?.updatedAt ? `Databricks·Spark·AWS·Azure 소식과 공고 동향 · ${relative(tech.updatedAt)} 업데이트` : '데이터 엔지니어를 위한 소식과 공고 동향'} onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
@@ -74,13 +75,14 @@ export default function Engineer() {
       {jobs ? (
         <View style={{ gap: 10 }}>
           <SectionTitle>📋 데이터 엔지니어 공고 동향</SectionTitle>
-          <Txt size={12} color={t.faint}>{`공고 ${jobs.sample}건 분석(${jobs.sources.join(' · ')}) · 요구 경력 2~5년이거나 명시 없는 공고 ${jobs.midSample}건이 3년차 기준이에요.`}</Txt>
+          <Txt size={12} color={t.faint}>{`공고 ${jobs.sample}건 분석(${jobs.sources.join(' · ')}) · 요구 경력 2~5년이거나 명시 없는 공고 ${jobs.midSample}건이 3년차 기준${hasKr ? `, 그중 국내 ${jobs.krMidSample}건` : ''}이에요.`}</Txt>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Chip label="3년차 기준" on={mine} onPress={() => setMine(true)} />
-            <Chip label="전체" on={!mine} onPress={() => setMine(false)} />
+            {hasKr ? <Chip label="국내 3년차" on={mode === 'kr'} onPress={() => setMode('kr')} /> : null}
+            <Chip label="3년차 기준" on={mode === 'mid'} onPress={() => setMode('mid')} />
+            <Chip label="전체" on={mode === 'all'} onPress={() => setMode('all')} />
           </View>
           <Card style={{ gap: 8 }}>
-            <Txt bold>{mine ? '3년차 공고가 가장 많이 요구하는 기술' : '전체 공고가 가장 많이 요구하는 기술'}</Txt>
+            <Txt bold>{mode === 'kr' ? '국내 3년차 공고가 가장 많이 요구하는 기술' : mode === 'mid' ? '3년차 공고가 가장 많이 요구하는 기술' : '전체 공고가 가장 많이 요구하는 기술'}</Txt>
             {skills.length ? <SkillBars rows={skills} /> : <Txt size={13} color={t.sub}>분석할 공고가 아직 부족해요.</Txt>}
           </Card>
           {jobs.postings.length ? (
@@ -89,13 +91,13 @@ export default function Engineer() {
               {jobs.postings.map((p, i) => (
                 <Card key={i} style={{ gap: 4 }} onPress={() => open(p.url)} label={`${p.title} 열기`}>
                   <Txt bold lines={2}>{p.title}</Txt>
-                  <Txt size={12} color={t.faint}>{[p.company, p.source, p.date, p.years !== null ? `경력 ${p.years}년+` : '경력 미명시'].filter(Boolean).join(' · ')}</Txt>
+                  <Txt size={12} color={t.faint}>{[p.kr ? '🇰🇷' : '', p.company, p.source, p.date, p.years !== null ? `경력 ${p.years}년+` : '경력 미명시'].filter(Boolean).join(' · ')}</Txt>
                   {p.skills.length ? <Txt size={12} color={t.sub}>{p.skills.join(' · ')}</Txt> : null}
                 </Card>
               ))}
             </View>
           ) : null}
-          <Txt size={12} color={t.faint}>※ 해외·원격 공고 위주의 표본이라 국내 시장과 다를 수 있어요. 국내 공고(원티드·사람인 등)는 아직 포함되지 않았어요.</Txt>
+          <Txt size={12} color={t.faint}>{hasKr ? '※ 국내(점핏)와 해외·원격 공고를 함께 분석해요. 표본이 작아 경향 참고용이에요.' : '※ 해외·원격 공고 위주의 표본이라 국내 시장과 다를 수 있어요.'}</Txt>
         </View>
       ) : null}
     </Screen>

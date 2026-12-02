@@ -185,8 +185,8 @@ test('엔지니어: 없으면 안내, 있으면 버전·공고 동향(3년차 �
   expect(text(r)).toContain('아직 엔지니어 정보가 없어요');
   mockStore.tech = { updatedAt: '2026-12-02T02:00:00Z', releases: [
     { id: 'spark', name: 'Apache Spark', version: 'v4.1.1', prevVersion: 'v4.1.0', publishedAt: '2026-12-01', url: 'https://github.com/apache/spark/releases/tag/v4.1.1', notes: '버그 수정', isNew: true, stale: false },
-  ], jobs: { sample: 40, midSample: 28, skills: [{ name: 'SQL', count: 38, pct: 95 }], midSkills: [{ name: 'Spark', count: 20, pct: 71 }], yearsDist: { '3': 10 }, sources: ['Remotive', 'HN'],
-    postings: [{ title: 'Data Engineer', company: 'Acme', url: 'https://a.com/1', date: '2026-12-01', years: 3, skills: ['Spark', 'SQL'], source: 'HN' }] } };
+  ], jobs: { sample: 40, midSample: 28, krSample: 0, krMidSample: 0, krMidSkills: [], skills: [{ name: 'SQL', count: 38, pct: 95 }], midSkills: [{ name: 'Spark', count: 20, pct: 71 }], yearsDist: { '3': 10 }, sources: ['Remotive', 'HN'],
+    postings: [{ title: 'Data Engineer', company: 'Acme', url: 'https://a.com/1', date: '2026-12-01', years: 3, skills: ['Spark', 'SQL'], source: 'HN', kr: false }] } };
   r = await render(<Engineer />);
   const t = text(r);
   expect(t).toContain('도구 최신 버전');

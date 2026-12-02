@@ -5,6 +5,7 @@ import { bookmarkKey, makeBookmark, shareText } from '../src/lib/share';
 import { dateLabel, relative, slotLabel } from '../src/lib/time';
 import { dateOnly, formatBytes } from '../src/lib/misc';
 import { allEditions, edition } from './helpers';
+import { previousDays } from '../src/components/EditionView';
 
 test('검색: 한글 부분일치, 여러 낱말 AND, 태그·출처명, 최신 회차 우선', () => {
   const eds = allEditions();
@@ -121,8 +122,6 @@ test('북마크: 항목을 스냅샷으로 복사해 원문 변경과 무관, �
   expect(bm.item).not.toBe(item);
   expect(bm.regionName).toBe('대한민국');
 });
-
-import { previousDays } from '../src/components/EditionView';
 
 describe('previousDays', () => {
   const e = (id: string) => ({ id, date: id.slice(0, 10), slot: id.endsWith('am') ? 'am' as const : 'pm' as const, title: id, headline: [], regions: [], itemCount: 0, path: '' });
