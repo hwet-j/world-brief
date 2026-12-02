@@ -3,50 +3,32 @@
   "id": "2026-12-02-ev",
   "date": "2026-12-02",
   "slot": "ev",
-  "generatedAt": "2026-12-02T16:28:39+09:00",
-  "title": "12월 2일 저녁 헤드라인",
+  "generatedAt": "2026-12-02T17:53:17+09:00",
+  "title": "12월 2일 저녁 브리핑",
   "headline": [
-    "🇰🇷 [쇼츠] 美 무인전투기 'YFQ-42A' 첫 미사일 발사 성공",
-    "🇰🇷 코스피, 1.22% 올라 5,300선 회복…5거래일 연속 상승",
-    "🇺🇸 Supreme Court justices seem split over fine for a beer-carrying plane in Alaska",
-    "🇺🇸 Legendary investor Warren Buffett dies"
+    "🇰🇷 김정은 위원장 방중 이틀째, 시진핑과 부부 동반 차담·오찬… 청와대는 '동향 주목'",
+    "🇺🇸 엔비디아 젠슨 황 CEO가 12시간 비공개 조사를 받았고, 의원들은 '고의적 외면'이라고 비판했어요",
+    "🇺🇸 의회가 인허가 간소화 대형 법안을 통과시켰고, MLB는 직장폐쇄에 들어갔어요",
+    "🇰🇷 '오마하의 현인' 워런 버핏이 96세로 별세했고, 한국 정부는 내년 할당관세 88개 품목을 발표했어요",
+    "🎲 영국 배우 마이클 케인 별세(93세), 옥스퍼드 올해의 단어는 '슬로파간다'"
   ],
   "regions": [
     {
       "code": "PICK",
       "name": "나를 위한 정보",
       "flag": "🎯",
-      "summary": "나를 위한 정보 주요 기사 14건 (데이터 14) — 자동 수집 헤드라인",
+      "summary": "AI 에이전트 도구, 금융·부동산 제도 소식이 눈에 띄어요.",
       "items": [
         {
           "id": "pick-1",
           "topic": "data",
-          "title": "cellcentric gets more teams building dashboards with Databricks AI/BI",
-          "summary": "cellcentric develops, manufactures and sells hydrogen fuel cell systems for heavy-duty,...",
+          "title": "Databricks 마켓플레이스에 '유니티 게이트웨이 스킬' 등장",
+          "summary": "Databricks는 Unity Gateway Skills를 마켓플레이스에 올렸다고 밝혔어요. 공급자가 통제된 스킬을 게시하고 팀이 에이전트에 쓰게 하는 방식이고 엔비디아가 첫 사례예요.",
           "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-2",
-          "topic": "data",
-          "title": "Make your agents experts with Databricks Marketplace skills",
-          "summary": "Agents are only as good as what they know. Today's models can write code and query...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "데이터"
+            "데이터",
+            "Databricks"
           ],
           "sources": [
             {
@@ -54,37 +36,22 @@
               "url": "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills",
               "lang": "en"
             }
-          ]
-        },
-        {
-          "id": "pick-3",
-          "topic": "data",
-          "title": "Aurasell runs millisecond AI sales agents with Lakehouse//RT",
-          "summary": "Every sales organization wants AI agents that find the right buyers, write the right...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "데이터"
           ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert",
-              "lang": "en"
-            }
-          ]
+          "whyItMatters": "Databricks를 쓴다면 에이전트 활용 방식이 달라질 수 있어요.",
+          "easy": "AI 에이전트가 외부 데이터 사용법을 배우도록 '스킬'을 앱스토어처럼 내려받게 한 거예요.",
+          "publishedAt": "2026-12-02"
         },
         {
-          "id": "pick-4",
+          "id": "pick-2",
           "topic": "data",
-          "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
-          "summary": "1. Start with the developer's taskA developer asks a coding agent to update a data...",
+          "title": "Databricks, 코딩 에이전트 보안 강화(OpenShell·Lakewatch)",
+          "summary": "코딩 에이전트가 파이프라인을 고치고 테스트하는 과정에서 로컬 코드와 Databricks의 데이터에 안전하게 접근하도록 하는 방법을 소개했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-01",
           "tags": [
-            "데이터"
+            "데이터",
+            "Databricks",
+            "보안"
           ],
           "sources": [
             {
@@ -92,501 +59,22 @@
               "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
               "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "에이전트를 업무에 쓸 때 보안 기준이 될 수 있어요.",
+          "easy": "AI가 코드를 짜다가 중요한 데이터에 마음대로 접근하지 못하게 지키는 방법이에요.",
+          "publishedAt": "2026-12-01"
         },
         {
-          "id": "pick-5",
+          "id": "pick-3",
           "topic": "data",
-          "title": "Databricks wins five 2026 AWS Partner of the Year awards",
-          "summary": "Databricks, the Data and AI company, has been named a winner in five categories of...",
+          "title": "S3 Tables와 dbt·AWS Glue로 Iceberg 변환",
+          "summary": "AWS는 Apache Iceberg를 기본 지원하는 S3 Tables를 dbt와 Glue에 연결해 SQL 기반 데이터 변환을 하는 방법을 소개했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-01",
           "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/databricks-wins-five-2026-aws-partner-year-awards",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-6",
-          "topic": "data",
-          "title": "Databricks Ventures invests in Empirical Security to bring exploitation prediction to the security…",
-          "summary": "We are excited to welcome Empirical Security to the Databricks Ventures portfolio...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-7",
-          "topic": "data",
-          "title": "Retention, context, trust: turning observability data into business impact",
-          "summary": "It's 2:00 AM and your checkout service is giving errors. Your observability tool...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-30",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/retention-context-trust-turning-observability-data-business-impact",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-8",
-          "topic": "data",
-          "title": "Diagnosing serverless job performance: A practitioner's guide to query performance insights",
-          "summary": "When a job slows down, you have many places to start investigating and no obvious...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-30",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "Databricks",
-              "url": "https://www.databricks.com/blog/diagnosing-serverless-job-performance-practitioners-guide-query-performance-insights",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-9",
-          "topic": "data",
-          "title": "How Klaviyo processes 3 billion daily events at scale with Amazon MSK Express",
-          "summary": "Learn how Klaviyo migrated its event pipeline from RabbitMQ to Amazon MSK Express brokers, ingesting roughly 3 billion events per day. A small team scaled the broker fleet multi-fold for Black Friday/Cyber Monday 2025, delivered 22.7 billion messages (up 25% year over year), then scaled back down.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-klaviyo-processes-3-billion-daily-events-at-scale-with-amazon-msk-express/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-10",
-          "topic": "data",
-          "title": "Announcing in-place upgrades from Standard brokers to Express brokers for Amazon MSK",
-          "summary": "Amazon MSK now supports in-place upgrades from Standard brokers to Express brokers. You can modernize an existing MSK Provisioned cluster through a fully managed workflow, with no new cluster, no application changes, and no downtime. This post shows how to assess readiness, run the rolling upgrade, validate, and roll back if needed.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/announcing-in-place-upgrades-from-standard-brokers-to-express-brokers-for-amazon-msk/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-11",
-          "topic": "data",
-          "title": "How Twilio modernized billing at 70% lower cost with Amazon Redshift",
-          "summary": "How Twilio's Commerce Platform team modernized their billing pipeline on Amazon Redshift Serverless, cutting infrastructure costs 70% and speeding billing recalculations 12x with streaming ingestion from Amazon MSK and Zero-ETL from Amazon Aurora MySQL.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-twilio-modernized-billing-at-70-lower-cost-with-amazon-redshift/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-12",
-          "topic": "data",
-          "title": "Understanding and optimizing materialized views in Amazon Redshift",
-          "summary": "Materialized views in Amazon Redshift speed up expensive queries, but every refresh costs compute whether or not a query reads the result. This post shares a diagnostic view, v_mv_health, and the sp_populate_mv_definitions procedure that surface each MV's refresh eligibility, cost, staleness, dependencies, and usage in one result set.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/understanding-and-optimizing-materialized-views-in-amazon-redshift/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-13",
-          "topic": "data",
-          "title": "Introducing Amazon EMR Serverless Flex: Run non-urgent Spark jobs at a discount",
-          "summary": "Amazon EMR Serverless Flex is a new execution option that runs non-urgent Spark batch jobs on spare compute capacity at a fixed 60% discount compared to standard pricing. Flex handles Availability Zone selection, instance diversification, driver protection, and automatic retries, so jobs complete even when spare capacity is reclaimed.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/introducing-amazon-emr-serverless-flex-run-non-urgent-spark-jobs-at-a-discount/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "pick-14",
-          "topic": "data",
-          "title": "How Moonfrog scales analytics and lowers query cost with Amazon Redshift RG instances",
-          "summary": "Moonfrog Labs migrated a 148 TB Amazon Redshift warehouse from RA3 to Graviton-based RG instances with a single elastic resize. See how the team sized capacity for growing analytics demand, verified warehouse and data lake access, and measured faster loads and lower query cost.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-moonfrog-scales-analytics-and-lowers-query-cost-with-amazon-redshift-rg-instances/",
-              "lang": "en"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "DE",
-      "name": "데이터 엔지니어링",
-      "flag": "🛠️",
-      "summary": "데이터 엔지니어링 주요 기사 16건 (신기능·버전 8 · 데이터 8) — 자동 수집 헤드라인",
-      "items": [
-        {
-          "id": "de-1",
-          "topic": "release",
-          "title": "Introducing AWS Continuum for software supply chain (Preview)",
-          "summary": "Today, AWS announces the preview of AWS Continuum for software supply chain, a capability of AWS Continuum that helps protect developers and AI agents from supply chain attacks, so teams can build on open source with confidence. Its blocking capability is now available in public preview and checks open-source packages and MCP servers before they are installed, blocking those identified as malicious. As developers an…",
-          "importance": 2,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-2",
-          "topic": "release",
-          "title": "Amazon Athena powered by DuckDB, now available in preview",
-          "summary": "Amazon Athena powered by DuckDB, now in preview, brings the speed and simplicity of DuckDB, the open-source analytical database, to Athena’s serverless, fully managed query service. Queries now run up to 2x faster and cost up to 50% less on large datasets compared to Athena version 3. Athena can spread a single query across many nodes, returning results in seconds on tens of terabytes of data. AI agents often run ma…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-3",
-          "topic": "release",
-          "title": "Amazon Redshift Serverless now lets you run SQL within seconds with no setup",
-          "summary": "Amazon Redshift now offers a new Amazon Redshift Serverless express configuration experience that lets you start running SQL on your data in about 2 seconds, with no compute or networking setup required. Through a service-managed regional endpoint, you can query data registered in the AWS Glue Data Catalog , including Redshift Managed Storage registered through Amazon Redshift federated permissions , Amazon S3 Table…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-4",
-          "topic": "release",
-          "title": "Amazon Redshift extension for DuckDB brings warehouse scale to local SQL",
-          "summary": "Amazon Redshift now offers the Redshift extension for DuckDB , an open source extension that lets you run Amazon Redshift SQL from a local DuckDB session. Query results come back as DuckDB relations, so you can join them with local Parquet and CSV files in the same statement. The extension works with Amazon Redshift provisioned clusters and Amazon Redshift Serverless. AI agents, applications, and analysts that use D…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-5",
-          "topic": "release",
-          "title": "AWS Context is now generally available",
-          "summary": "Today, AWS announces the general availability of AWS Context, a new service that gives your agents a shared understanding of how your business works, so they provide answers and actions you can validate and rely on. AWS Context connects to your data and knowledge where they already live, including AWS Glue Data Catalog, Amazon S3, Amazon Redshift, Amazon Aurora, Amazon RDS, Amazon DynamoDB, SharePoint, Google Drive,…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-6",
-          "topic": "release",
-          "title": "​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​",
-          "summary": "​​​​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances are now available in preview for iOS and macOS developers. These instances, built on Apple M6 and M5 Pro chips, deliver performance improvements for application builds, testing, CI/CD pipelines, and AI coding agents.​​​​​​ ​​​​​​​​​​Amazon EC2 M6 Mac instances are powered by the Apple M6 chip with a 12-core CPU, 12-core GPU, and 32GB of unified memory, offerin…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m6-m5-pro-mac-preview/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-7",
-          "topic": "release",
-          "title": "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available",
-          "summary": "Today, AWS announces the general availability of Amazon Elastic Compute Cloud (Amazon EC2) P7-VeraRubin UltraServers, accelerated by NVIDIA Vera Rubin NVL72, and Amazon EC2 P7-Rubin instances, accelerated by NVIDIA Rubin GPUs. Together, they offer the highest GPU performance in Amazon EC2 for AI training and inference. Each P7-VeraRubin UltraServer connects 72 NVIDIA Rubin GPUs in a single NVLink domain, delivering…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-8",
-          "topic": "release",
-          "title": "​Introducing AWS Continuum for threats (Gated Preview)",
-          "summary": "​Today, AWS announces the gated preview of Continuum for threats, a capability of AWS Continuum that autonomously detects, investigates, and responds to threats in your AWS environment. It combines security findings with your infrastructure context to deliver high-fidelity detections, investigate them, and recommend or take response actions within the guardrails you define. Security teams can confirm which threats a…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "신기능·버전"
-          ],
-          "sources": [
-            {
-              "name": "AWS What's New",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-9",
-          "topic": "data",
-          "title": "How Klaviyo processes 3 billion daily events at scale with Amazon MSK Express",
-          "summary": "Learn how Klaviyo migrated its event pipeline from RabbitMQ to Amazon MSK Express brokers, ingesting roughly 3 billion events per day. A small team scaled the broker fleet multi-fold for Black Friday/Cyber Monday 2025, delivered 22.7 billion messages (up 25% year over year), then scaled back down.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-klaviyo-processes-3-billion-daily-events-at-scale-with-amazon-msk-express/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-10",
-          "topic": "data",
-          "title": "Announcing in-place upgrades from Standard brokers to Express brokers for Amazon MSK",
-          "summary": "Amazon MSK now supports in-place upgrades from Standard brokers to Express brokers. You can modernize an existing MSK Provisioned cluster through a fully managed workflow, with no new cluster, no application changes, and no downtime. This post shows how to assess readiness, run the rolling upgrade, validate, and roll back if needed.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/announcing-in-place-upgrades-from-standard-brokers-to-express-brokers-for-amazon-msk/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-11",
-          "topic": "data",
-          "title": "How Twilio modernized billing at 70% lower cost with Amazon Redshift",
-          "summary": "How Twilio's Commerce Platform team modernized their billing pipeline on Amazon Redshift Serverless, cutting infrastructure costs 70% and speeding billing recalculations 12x with streaming ingestion from Amazon MSK and Zero-ETL from Amazon Aurora MySQL.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-twilio-modernized-billing-at-70-lower-cost-with-amazon-redshift/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-12",
-          "topic": "data",
-          "title": "Understanding and optimizing materialized views in Amazon Redshift",
-          "summary": "Materialized views in Amazon Redshift speed up expensive queries, but every refresh costs compute whether or not a query reads the result. This post shares a diagnostic view, v_mv_health, and the sp_populate_mv_definitions procedure that surface each MV's refresh eligibility, cost, staleness, dependencies, and usage in one result set.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/understanding-and-optimizing-materialized-views-in-amazon-redshift/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-13",
-          "topic": "data",
-          "title": "Introducing Amazon EMR Serverless Flex: Run non-urgent Spark jobs at a discount",
-          "summary": "Amazon EMR Serverless Flex is a new execution option that runs non-urgent Spark batch jobs on spare compute capacity at a fixed 60% discount compared to standard pricing. Flex handles Availability Zone selection, instance diversification, driver protection, and automatic retries, so jobs complete even when spare capacity is reclaimed.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/introducing-amazon-emr-serverless-flex-run-non-urgent-spark-jobs-at-a-discount/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-14",
-          "topic": "data",
-          "title": "How Moonfrog scales analytics and lowers query cost with Amazon Redshift RG instances",
-          "summary": "Moonfrog Labs migrated a 148 TB Amazon Redshift warehouse from RA3 to Graviton-based RG instances with a single elastic resize. See how the team sized capacity for growing analytics demand, verified warehouse and data lake access, and measured faster loads and lower query cost.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/how-moonfrog-scales-analytics-and-lowers-query-cost-with-amazon-redshift-rg-instances/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-15",
-          "topic": "data",
-          "title": "Guardrails and cost control for your agentic workloads with Amazon Redshift",
-          "summary": "AI agents are becoming major consumers of warehouse data, and two risks decide whether they reach production: excessive agency and unbounded consumption. Learn how to run agentic analytics on Amazon Redshift safely and without runaway costs, using one model: six guardrails, three enforcement layers, and one cost envelope.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
-          ],
-          "sources": [
-            {
-              "name": "AWS Big Data",
-              "url": "https://aws.amazon.com/blogs/big-data/guardrails-and-cost-control-for-your-agentic-workloads-with-amazon-redshift/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "de-16",
-          "topic": "data",
-          "title": "Amazon S3 Tables with dbt: Iceberg-based data transformations using AWS Glue",
-          "summary": "Amazon S3 Tables, a capability of Amazon S3, bring built-in Apache Iceberg support to object storage. This post shows how to configure and run dbt transformations on S3 Tables with the AWS Glue dbt-glue adapter, using incremental merge and append strategies across a staging and mart architecture.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-11-20",
-          "tags": [
-            "데이터"
+            "데이터",
+            "Iceberg",
+            "dbt"
           ],
           "sources": [
             {
@@ -594,7 +82,308 @@
               "url": "https://aws.amazon.com/blogs/big-data/amazon-s3-tables-with-dbt-iceberg-based-data-transformations-using-aws-glue/",
               "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "이력서에 쓸 수 있는 요즘 스택이에요.",
+          "easy": "S3에 쌓은 표 형태 데이터를 SQL로 가공하는 최신 구성이에요.",
+          "publishedAt": "2026-11-20"
+        },
+        {
+          "id": "pick-4",
+          "topic": "money",
+          "title": "12월에 만들면 납입한도 4000만원? KB증권 중개형 ISA 이벤트",
+          "summary": "KB증권은 중개형 ISA에 입금하거나 다른 금융사에서 계좌를 옮기면 최대 140만원 상당의 상품권을 주는 이벤트를 내년 2월까지 해요. 12월 가입 시 납입한도 4000만원이 제목에 언급됐어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "ISA"
+          ],
+          "sources": [
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/stock/12224012",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "절세 계좌를 고를 때 참고할 수 있지만 투자 권유는 아니에요.",
+          "easy": "증권사가 계좌를 만들게 하려는 혜택이에요. 조건은 확인이 필요해요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "pick-5",
+          "topic": "money",
+          "title": "LH, 내년 64.8조 역대 최대 투자… 택지 확보 29.8조",
+          "summary": "한국토지주택공사가 내년 역대 최대 규모인 64.8조원을 투자하고 이 중 택지 확보에 29.8조원을 쓴다고 해요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "LH"
+          ],
+          "sources": [
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/202612024247i",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "공급 정책을 가늠하는 단서예요.",
+          "easy": "공공 주택 공급을 위한 땅 마련에 돈을 많이 쓰겠다는 계획이에요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "pick-6",
+          "topic": "career",
+          "title": "미국 '싱가포르 CPF가 소비를 누른다'… 관세 추진에 전문가 '의문'",
+          "summary": "미국이 싱가포르 수출품에 새 관세를 매기려 하며 CPF(중앙적립기금)가 국내 소비를 억누른다고 주장했어요. 전문가들은 소비가 줄어든 게 아니라 미뤄진 것이라고 반박했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "커리어",
+            "싱가포르"
+          ],
+          "sources": [
+            {
+              "name": "CNA",
+              "url": "https://www.channelnewsasia.com/singapore/cpf-us-tariffs-domestic-consumption-savings-6598306",
+              "lang": "en"
+            },
+            {
+              "name": "CNA",
+              "url": "https://www.channelnewsasia.com/commentary/us-trade-tariffs-singapore-central-provident-fund-6598331",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "해외 취업지로 싱가포르를 본다면 무역 환경을 가늠할 수 있어요.",
+          "easy": "싱가포르의 강제 저축 제도가 무역흑자 원인이라는 미국 주장을 전문가들이 반박했어요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "pick-7",
+          "topic": "money",
+          "title": "AI 투심 개선 조짐에 반도체 소부장주 강세",
+          "summary": "최근 위축됐던 AI 밸류체인 투자 심리가 살아날 조짐을 보이며 반도체 소재·부품·장비주가 강세로 마감했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "반도체"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261202050051008",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "IT 업계 분위기를 가늠할 수 있어요.",
+          "easy": "AI 관련 회사들에 대한 기대가 되살아나는 분위기예요.",
+          "publishedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "데이터 엔지니어링",
+      "flag": "🛠️",
+      "summary": "AWS와 구글 클라우드의 에이전트·SQL 신기능 소식이에요.",
+      "items": [
+        {
+          "id": "de-1",
+          "topic": "release",
+          "title": "Redshift Serverless, 설정 없이 약 2초 만에 SQL 실행",
+          "summary": "Redshift Serverless에 express 구성 경험이 추가돼 컴퓨트·네트워크 설정 없이 약 2초 만에 SQL을 실행해요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Redshift"
+          ],
+          "sources": [
+            {
+              "name": "AWS What's New",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "테스트·탐색용 환경 준비 시간이 줄어요.",
+          "easy": "창고를 따로 준비하지 않아도 바로 쿼리를 돌릴 수 있어요.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-2",
+          "topic": "release",
+          "title": "DuckDB용 Redshift 확장 공개",
+          "summary": "오픈소스 확장으로 로컬 DuckDB에서 Redshift SQL을 실행하고 결과를 DuckDB 관계로 받아 로컬 데이터와 조인할 수 있어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "DuckDB"
+          ],
+          "sources": [
+            {
+              "name": "AWS What's New",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "로컬 개발과 검증이 쉬워져요.",
+          "easy": "내 PC의 데이터와 웨어하우스 데이터를 한 번에 합쳐 분석할 수 있어요.",
+          "terms": [
+            {
+              "term": "DuckDB",
+              "meaning": "내 컴퓨터에서 도는 분석용 SQL 데이터베이스"
+            }
+          ],
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-3",
+          "topic": "release",
+          "title": "AWS Context 정식 출시(GA)",
+          "summary": "AWS는 에이전트에게 회사 업무에 대한 공통 이해를 주는 서비스 AWS Context의 정식 출시를 발표했어요. 데이터와 지식에 연결해요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "AWS"
+          ],
+          "sources": [
+            {
+              "name": "AWS What's New",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "데이터 에이전트 정확도를 높일 후보예요.",
+          "easy": "AI 에이전트가 우리 회사 용어와 맥락을 알게 해 주는 서비스예요.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-4",
+          "topic": "release",
+          "title": "EC2 P7-VeraRubin UltraServer·P7-Rubin 인스턴스 정식 출시",
+          "summary": "엔비디아 Vera Rubin NVL72 기반 EC2 인스턴스가 정식 출시됐어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "EC2"
+          ],
+          "sources": [
+            {
+              "name": "AWS What's New",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+              "lang": "en"
+            }
+          ],
+          "easy": "최신 AI 전용 서버를 AWS에서 빌려 쓸 수 있게 됐어요.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-5",
+          "topic": "release",
+          "title": "BigQuery AI.AGG() 정식 출시, PDF 문서 처리 기능",
+          "summary": "BigQuery의 AI.AGG()가 정식 출시됐어요. 수백만 행의 비정형 텍스트·멀티모달 데이터를 SQL로 요약해요. PDF 처리용 document AI로 RAG 파이프라인도 만들 수 있어요.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "BigQuery"
+          ],
+          "sources": [
+            {
+              "name": "Google Cloud Data",
+              "url": "https://cloud.google.com/blog/products/data-analytics/extract-structured-insights-from-across-entire-tables-of-unstructured-data-with-bigquery-ai/",
+              "lang": "en"
+            },
+            {
+              "name": "Google Cloud Data",
+              "url": "https://cloud.google.com/blog/products/data-analytics/document-intelligence-in-bigquery-with-parse-chunk-and-search/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "비정형 데이터 분석 업무가 간단해져요.",
+          "easy": "SQL 한 줄로 방대한 글을 AI가 요약해 줘요.",
+          "terms": [
+            {
+              "term": "RAG",
+              "meaning": "검색한 자료를 AI에 붙여 답하게 하는 방식"
+            }
+          ],
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "de-6",
+          "topic": "release",
+          "title": "OneLake 온디맨드 과금: 쓴 만큼만 낸다",
+          "summary": "Fabric 용량이 없거나 일시정지 상태에서도 OneLake 접근이 가능하도록 온디맨드 과금이 도입됐어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Fabric"
+          ],
+          "sources": [
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/On-Demand-Billing-for-OneLake-Pay-Only-for-What-You-Use/ba-p/5428932",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "비용 구조 점검 포인트예요.",
+          "easy": "쓴 만큼만 돈을 내고 데이터는 항상 읽을 수 있어요.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-7",
+          "topic": "data",
+          "title": "구글: 여러 클라우드 에이전트를 위한 컨텍스트 엔지니어링",
+          "summary": "BigQuery에서 Snowflake·Databricks·AWS Glue 데이터를 그 자리에서 조회한 다음, AI 에이전트가 같은 방식으로 답하게 만드는 방법을 설명했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "BigQuery"
+          ],
+          "sources": [
+            {
+              "name": "Google Cloud Data",
+              "url": "https://cloud.google.com/blog/products/data-analytics/from-borderless-data-to-borderless-context/",
+              "lang": "en"
+            }
+          ],
+          "easy": "클라우드가 달라도 AI가 같은 기준으로 답하게 하는 방법이에요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "de-8",
+          "topic": "data",
+          "title": "AWS NAT Gateway vs VPC Endpoint: 숨은 네트워크 비용",
+          "summary": "온프레미스에서 S3로 대용량 데이터를 옮길 때 NAT Gateway를 쓰면 비용이 늘 수 있고 VPC Endpoint가 대안이라는 글이에요.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "데이터",
+            "AWS",
+            "비용"
+          ],
+          "sources": [
+            {
+              "name": "Medium 데이터엔지니어링",
+              "url": "https://medium.com/@omayr.qureshi/the-hidden-aws-networking-cost-nat-gateway-vs-vpc-endpoints-cf4efa13e080?source=rss------data_engineering-5",
+              "lang": "en"
+            },
+            {
+              "name": "dev.to",
+              "url": "https://dev.to/omayrashraf/nat-gateway-vs-vpc-endpoints-the-hidden-aws-networking-cost-22f8",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "클라우드 비용 최적화 사례예요.",
+          "easy": "인터넷 통로를 잘못 고르면 요금이 크게 불어날 수 있어요.",
+          "publishedAt": "2026-12-02"
         }
       ]
     },
@@ -602,235 +391,354 @@
       "code": "KR",
       "name": "대한민국",
       "flag": "🇰🇷",
-      "summary": "대한민국 주요 기사 12건 (정치 8 · 경제 4) — 자동 수집 헤드라인",
+      "summary": "김정은 위원장의 방중과 청와대 반응, 겨울 전력수급·관세 정책, 버핏 별세 소식이 중심이에요.",
       "items": [
         {
           "id": "kr-1",
           "topic": "politics",
-          "title": "[쇼츠] 美 무인전투기 'YFQ-42A' 첫 미사일 발사 성공",
-          "summary": "(서울=연합뉴스) 미국 방산기업 제너럴 아토믹스가 개발한 무인 전투기 YFQ-42A 벤전스(Vengeance)가 첫 미사일 발사에 성공했습니다.",
-          "importance": 2,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "title": "김정은·시진핑, 부부 동반 차담… 고위급 교류·실무협력 확대 공동인식",
+          "summary": "김정은 북한 국무위원장이 중국을 국빈 방문해 이틀째인 2일 시진핑 주석과 부부 동반으로 베이징 중난하이에서 차담하고 오찬도 했어요. 전날 정상회담에서 김 위원장은 무역·기반시설·관광 협력을 넓히겠다고 했고, 시 주석도 국경을 잇는 기반시설 확충으로 화답했어요. 시 주석은 고위급 교류 유지와 실무협력 확대 등에 새롭고 중요한 공동인식을 이뤘다고 밝혔어요.",
+          "importance": 3,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "정치",
+            "북중",
+            "김정은"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202138700704",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021515001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874388&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/politics/12223246",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "북·중 밀착은 한반도 안보와 대북 정책 환경에 영향을 줄 수 있어요.",
+          "easy": "두 나라 최고 지도자가 가족까지 함께 만날 만큼 가까움을 보여 주고, 앞으로 더 자주 만나 경제 협력도 늘리자고 약속했다는 이야기예요.",
+          "background": "김 위원장은 지난 10월 개통한 신압록강대교를 협력의 성과로 꼽았어요.",
+          "terms": [
+            {
+              "term": "중난하이",
+              "meaning": "중국 최고 지도부의 집무·거주 공간"
+            },
+            {
+              "term": "국빈 방문",
+              "meaning": "초청국이 국가 손님으로 예우하는 공식 방문"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-2",
           "topic": "politics",
-          "title": "소공연, 국회 복지위원장과 간담회…업종별 규제 개선 건의",
-          "summary": "(서울=연합뉴스) 이상서 기자 = 소상공인연합회는 1일 국회에서 이만희 국회 보건복지위원장과 간담회를 열어 소상공인 업종별 규제 애로 사항을 전...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "title": "청와대 '김정은 방중 동향 주목… 북핵 해결에 중국 등과 협력'",
+          "summary": "청와대는 2일 김정은 위원장의 국빈 방중과 관련해 동향을 주목하고 있다고 밝혔어요. 북·중 교류가 한반도 평화와 안정에 기여하는 방향이 되길 기대한다고 했어요. 북핵 문제 해결과 대화 재개 여건 조성을 위해 중국 등 관련국과 협력하겠다는 입장이에요.",
+          "importance": 2,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "정치",
+            "청와대",
+            "북핵"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202138600030",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021357001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874134&plink=RSSLINK&cooper=RSSREADER",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "한국 정부의 대외 입장 방향을 보여 줘요.",
+          "easy": "우리 정부는 '지켜보고 있다, 평화에 도움 되길 바란다'며 중국과도 계속 이야기하겠다고 한 거예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-3",
           "topic": "politics",
-          "title": "여야, 세종 중학교 피습에 한목소리로 재발 방지대책 촉구",
-          "summary": "(서울=연합뉴스) 박형빈 기자 = 여야는 세종시 한 중학교에서 발생한 교직원 흉기 피습 사건과 관련해 한목소리로 학교 안전관리 체계의 허점을 지...",
-          "importance": 1,
+          "title": "북한 김덕훈 제1부총리 등 정부 대표단, 러시아로 출발",
+          "summary": "김덕훈 북한 내각 제1부총리가 이끄는 정부 대표단이 2일 오전 항공편으로 평양을 출발해 러시아를 방문한다고 일본 교도통신이 보도했어요. 방문 목적과 일정은 알려지지 않았어요. 김정은 위원장이 중국을 국빈 방문 중인 때예요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "정치",
+            "북러"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202132100001",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021344001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "북한 지도자가 중국에 가 있는 동안, 정부 대표단은 러시아로 떠났다는 뜻이에요. 목적은 아직 몰라요.",
+          "publishedAt": "2026-12-02",
+          "isUpdate": true
         },
         {
           "id": "kr-4",
           "topic": "politics",
-          "title": "해경 \"침몰 해광호에 화재 추정 흔적…실종자는 못 찾아\"",
-          "summary": "(태안=연합뉴스) 정윤덕 기자 = 7명을 태운 채 연락이 두절됐다가 충남 태안 격렬비열도 인근 바다에서 침몰한 것으로 확인된 어선 해광호에서 화...",
+          "title": "김여정, 북·중 정상회담 테이블에 처음 공식 배석",
+          "summary": "김여정 북한 노동당 총무부장이 김정은 위원장과 시진핑 주석의 정상회담 테이블에 처음으로 공식 배석했다고 동아일보가 전했어요. 그간 의전과 실무를 챙기는 수행원 역할에 머물렀는데 본회담에 이름을 올렸다는 점이 달라졌어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "정치",
+            "김여정"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202137500063",
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261202/135130176/1",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "그동안 뒤에서 챙기던 김여정이 이번엔 정식 회담 자리에 앉았다는 뜻이에요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-5",
-          "topic": "politics",
-          "title": "민주당 부산시당 \"시민 안전 사업, 정쟁으로 중단돼선 안 돼\"",
-          "summary": "(부산=연합뉴스) 민영규 기자 = 더불어민주당 부산시당은 2일 국민의힘이 압도적인 다수를 차지하는 부산시의회가 상임위원회별로 부산시의 내년도 예...",
-          "importance": 1,
+          "topic": "economy",
+          "title": "내년 설탕 할당관세 물량 25% 확대… 반도체·자동차 원자재도 지원",
+          "summary": "재정경제부는 2일 비상경제장관회의에서 2027년 정기 탄력관세 운용계획을 발표했어요. 내년 설탕의 할당관세 적용 물량을 25% 늘리고 커피·코코아 등 식품 원료 관세 인하는 내년 상반기까지 이어가요. 반도체·자동차 관련 원자재·중간재에도 새로 적용해 대상은 모두 88개 품목, 지원 규모는 9278억원이에요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "경제",
+            "관세",
+            "물가"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202137300051",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021439001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "식품·외식 물가에 영향을 줄 수 있어요.",
+          "easy": "수입 원료에 붙는 세금을 한시적으로 깎아 줘서 식품 가격 부담을 낮추고 수출 산업도 돕겠다는 계획이에요.",
+          "background": "할당관세는 일정 기간 기본관세율을 낮춰 적용하는 제도예요.",
+          "terms": [
+            {
+              "term": "할당관세",
+              "meaning": "정해 둔 물량 안에서 수입 관세를 낮춰 주는 제도"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-6",
-          "topic": "politics",
-          "title": "선거법 위반 혐의 인천 전·현직 지자체장들 잇달아 기소",
-          "summary": "(인천=연합뉴스) 최은지 기자 = 6·3 지방선거 관련 선거범죄의 공소시효 만료를 앞두고 인천지역 전·현직 지방자치단체장들이 잇달아 재판에 넘겨...",
-          "importance": 1,
+          "topic": "economy",
+          "title": "한파·폭설 겹치면 겨울 전력수요 역대 최고 넘을 수 있어",
+          "summary": "기후에너지환경부는 올겨울 최대 전력수요를 90.6~96.0GW로 전망했어요. 상한인 96.0GW는 역대 겨울철 최대치인 2022년의 94.5GW를 웃돌아요. 올겨울은 강한 엘니뇨로 평년보다 포근하겠지만 기습 한파와 폭설이 겹치는 경우를 상한으로 본 거예요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "경제",
+            "전력",
+            "겨울"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202134800065",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021412001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "겨울이 포근해도 갑자기 매우 추워지면 전기 사용량이 사상 최고를 넘을 수 있다고 정부가 내다봤어요.",
+          "terms": [
+            {
+              "term": "GW",
+              "meaning": "전력 단위. 1GW는 약 100만kW"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-7",
-          "topic": "politics",
-          "title": "속초시, 폭설 대비 관계기관 합동훈련…제설·차량 견인 점검",
-          "summary": "(속초=연합뉴스) 류호준 기자 = 강원 속초시는 예기치 못한 폭설에 대비해 시민과 관광객의 안전을 확보하기 위한 겨울철 대설 대응 합동훈련을 실...",
-          "importance": 1,
+          "topic": "economy",
+          "title": "기준금리 올라도 10억 이하 아파트 매수세 이어질까",
+          "summary": "한국은행 금융통화위원회는 지난달 26일 기준금리를 연 3.00%에서 3.25%로 0.25%포인트 올렸어요. 올해 7월·8월에 이어 세 번째 인상이에요. 금리 인상으로 자금 부담이 커졌지만, 전월세 상승 압력이 있고 중저가 주택은 정책대출을 쓸 수 있어 실수요 매수세가 이어질지 주목돼요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "경제",
+            "금리",
+            "부동산"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202133700062",
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/economy/12223958",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "대출 이자와 집 구하는 계획에 직접 영향을 줘요.",
+          "easy": "금리가 올라 대출이 부담스러워졌는데도, 10억 이하 집은 여전히 사려는 사람이 있을지 보는 기사예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-8",
-          "topic": "politics",
-          "title": "한동훈, '국힘 제명 징계' 불복…가처분·무효확인소송 제기",
-          "summary": "(서울=연합뉴스) 박수윤 노선웅 기자 = 무소속 한동훈 의원은 2일 국민의힘 중앙윤리위원회가 올해 1월 자신에게 내린 제명 징계에 대해 효력정지...",
-          "importance": 1,
+          "topic": "economy",
+          "title": "'집값 띄우기' 의심 미등기 아파트 거래 1,518건 전수조사",
+          "summary": "국토교통부는 2023년부터 올해 상반기까지 신고된 전국 아파트 거래 161만여 건을 분석했어요. 법정 기한 내 소유권 이전 등기가 안 됐거나 해제 신고가 안 된 거래가 1천518건 확인됐고, 전수조사에 들어가요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "경제",
+            "부동산",
+            "국토부"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202132800001",
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008873866&plink=RSSLINK&cooper=RSSREADER",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "집을 샀다고 신고만 하고 실제 등기를 안 한 수상한 거래들을 정부가 하나하나 확인하겠다는 거예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-9",
           "topic": "economy",
-          "title": "코스피, 1.22% 올라 5,300선 회복…5거래일 연속 상승",
-          "summary": "(서울=연합뉴스) 김유아 기자 = 2일 코스피가 상승 마감했다. 5거래일 연속 상승이다.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "title": "'모두의 AI'에서 KTX 승차권 예매 가능해진다",
+          "summary": "과학기술정보통신부는 한국철도공사, SK텔레콤·카카오·KT 등 3개 컨소시엄과 업무협약을 맺었어요. 앱·웹·메신저의 '모두의 AI'에서 가고 싶은 곳과 시간을 말하면 AI가 열차를 찾고 예매까지 도와줘요.",
+          "importance": 2,
+          "confidence": "high",
           "tags": [
-            "경제"
+            "경제",
+            "AI",
+            "KTX"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202142300008",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021524011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261202151707",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "AI에게 '몇 시에 어디 가고 싶어'라고 말하면 기차표까지 끊어 주는 기능이 추진돼요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-10",
-          "topic": "economy",
-          "title": "[전남광주소식] 광주은행, '희망나눔캠페인' 1억9천만원 후원",
-          "summary": "(전남광주=연합뉴스) 광주은행은 지난 1일 국립아시아문화전당 5·18 민주광장에서 열린 '희망 2027 나눔캠페인' 출범 및 사랑의 온도탑 제막...",
+          "topic": "tech",
+          "title": "'한국이 피지컬 AI 주인공'… 국내 기업, 상용화 속도",
+          "summary": "국내 피지컬 AI 기업들이 내년을 기술 실증에서 산업 현장 적용으로 넘어가는 원년으로 삼겠다고 했어요. AWS 리인벤트 2026 행사에서 한국 피지컬 AI 기자간담회가 열렸고 AWS와 협력 확대 전략을 밝혔어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "경제"
+            "IT·과학",
+            "AI"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202141700054",
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261202150500",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "로봇처럼 현실에서 움직이는 AI를 한국 제조업 데이터로 키워 해외에 팔겠다는 뜻이에요.",
+          "terms": [
+            {
+              "term": "피지컬 AI",
+              "meaning": "로봇·기계처럼 현실 세계에서 움직이는 인공지능"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-11",
-          "topic": "economy",
-          "title": "삼성화재, 위탁업체 해킹사고로 고객 휴대전화번호 18건 유출",
-          "summary": "(서울=연합뉴스) 강수련 기자 = 삼성화재[000810]는 상담업무 위탁업체의 시스템 해킹 사고로 고객 휴대전화번호 18건이 유출된 사실을 확인...",
-          "importance": 1,
+          "topic": "tech",
+          "title": "한 달 새 49% 급락했지만… 서학개미, 美 반도체 3배 ETF 4.2조 순매수",
+          "summary": "11월 한 달간 국내 투자자는 가격이 48.6% 떨어진 미국 반도체 3배 ETF SOXL을 약 4조2000억원 순매수했어요. 순매수액 31억6039만달러로 2위 엔비디아의 4배를 넘었어요. 7월과 10월에도 큰 하락 속에 순매수가 이어졌어요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "경제"
+            "IT·과학",
+            "ETF",
+            "투자"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202141800002",
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261202000292",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "가격이 반 토막 났는데도 한국 개인 투자자들이 위험이 큰 상품에 계속 돈을 넣고 있다는 이야기예요.",
+          "terms": [
+            {
+              "term": "3배 ETF",
+              "meaning": "지수의 하루 수익률을 3배로 따라가는 상품. 손실도 3배"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "kr-12",
-          "topic": "economy",
-          "title": "외국환시세(12월2일·15:30 기준가)",
-          "summary": "제목만 모았어요. 자세한 내용은 출처 링크에서 확인하세요.",
-          "importance": 1,
+          "topic": "society",
+          "title": "김건희 '매관매직' 대법 선고 내일 생중계… 2심 징역 5년",
+          "summary": "대법원 2부는 3일 오전 11시 김건희 씨의 특정범죄가중법상 알선수재 등 혐의 사건 상고심 선고를 생중계하기로 했어요. 2심은 징역 5년이었어요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "경제"
+            "사회",
+            "대법원"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202141400002",
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874330&plink=RSSLINK&cooper=RSSREADER",
               "lang": "ko"
             }
-          ]
+          ],
+          "easy": "대법원이 최종 판단을 내리는 날이 내일이고, 그 과정을 TV로 공개한다는 뜻이에요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "kr-13",
+          "topic": "tech",
+          "title": "워런 버핏 별세, 향년 96세… 미 정재계 애도",
+          "summary": "버크셔해서웨이 명예회장 워런 버핏이 1일(현지시간) 96세로 별세했어요. 1964년 말부터 2025년 말까지 버크셔 주가 누적 수익률은 약 610만%로 S&P500의 약 4만6000%를 크게 웃돌았어요. 오바마 전 대통령 등이 애도했어요.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "버핏"
+          ],
+          "sources": [
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261202000312",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261202054151009",
+              "lang": "ko"
+            }
+          ],
+          "easy": "세계에서 가장 유명한 장기 투자자가 세상을 떠났고 많은 사람이 추모하고 있어요.",
+          "publishedAt": "2026-12-02"
         }
       ]
     },
@@ -838,235 +746,342 @@
       "code": "US",
       "name": "미국",
       "flag": "🇺🇸",
-      "summary": "미국 주요 기사 12건 (정치 8 · 경제 4) — 자동 수집 헤드라인",
+      "summary": "엔비디아 CEO 청문, 인허가 개혁 법안 통과, MLB 직장폐쇄가 중심이에요.",
       "items": [
         {
           "id": "us-1",
           "topic": "politics",
-          "title": "Supreme Court justices seem split over fine for a beer-carrying plane in Alaska",
-          "summary": "The Supreme Court heard arguments Tuesday over whether confiscating a plane was an excessive fine for bringing alcohol to a dry village in Alaska.",
-          "importance": 2,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "title": "젠슨 황, 12시간 비공개 조사… 의원들 '고의적 외면' 비판",
+          "summary": "엔비디아 젠슨 황 CEO는 하원 외교위·중국특위의 약 12시간 비공개 조사를 받았어요. 황 CEO는 사전 진술에서 알리스 황을 중국 정보원이나 스파이로 믿지 않았고 민감 정보를 준 적이 없다고 했어요. 공화당 위원장은 중국 칩 밀반출에 관한 이전 입장을 철회했다고 했고, 의원들은 '고의적 외면'이라고 비판했어요.",
+          "importance": 3,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "정치",
+            "엔비디아",
+            "청문"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6060224/supreme-court-alaska-beer-plane-fine",
+              "name": "Axios",
+              "url": "https://www.axios.com/2026/12/02/jensen-huang-nvidia-gop-rebuke-china-smuggling",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/huang-tells-congress-he-didnt-believe-affair-partner-was-chinese-spy",
               "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "AI 칩 수출 규제와 기업 책임에 대한 논쟁이 커질 수 있어요.",
+          "easy": "엔비디아 대표가 중국으로 칩이 흘러간 문제로 의회에서 오래 추궁받았고, 일부 의원은 그의 설명이 부족하다고 봤어요.",
+          "background": "황 CEO는 개인사가 논란이 된 뒤 복귀한 것으로 보도됐어요.",
+          "terms": [
+            {
+              "term": "고의적 외면",
+              "meaning": "알면서도 모른 척했다는 비판 표현"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "us-2",
           "topic": "politics",
-          "title": "Bill allowing Epstein survivors to sue the Justice Department passes in the House",
-          "summary": "A year after a law compelled the release of millions of files related to Jeffrey Epstein, a second bill that aims to address problems with how those files were released is headed to the Senate.",
-          "importance": 1,
+          "title": "황 CEO '밴스 부통령이 이사회에 복귀 요청'… 칸나 의원 전언",
+          "summary": "로 칸나 하원의원은 황 CEO가 의원들에게 밴스 부통령이 엔비디아 이사회에 전화해 자신을 복직시키라고 촉구했다고 말했다고 전했어요. 백악관의 개입은 반대 진영의 비판을 키워 온 쟁점이에요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "정치",
+            "엔비디아",
+            "밴스"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6060151/jeffrey-epstein-files-transparency-survivors",
+              "name": "Axios",
+              "url": "https://www.axios.com/2026/12/02/vance-huang-nvidia-congress-interview-khanna",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "부통령이 회사 이사회에 연락했다는 증언이 나왔고, 이는 칸나 의원의 전언으로 전해진 내용이에요.",
+          "publishedAt": "2026-12-02",
+          "isUpdate": true
         },
         {
           "id": "us-3",
-          "topic": "politics",
-          "title": "House sends sweeping permitting bill that's split environmentalists to Trump's desk",
-          "summary": "The bill sets out to cut red tape to help speed construction of both clean energy and fossil fuel projects. To do so, it weakens several bedrock environmental and historic preservation laws.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "topic": "economy",
+          "title": "상원 은행위원장 '러트닉 소환 불사'… 백악관은 출석 확인",
+          "summary": "팀 스콧 상원 은행위원장은 러트닉 상무장관이 엔비디아 관련 증언을 거부했다며 필요하면 강제하겠다고 했어요. 이후 백악관은 러트닉 장관이 상원 은행위에 출석할 것이라고 확인해 앞선 거부 입장을 뒤집었어요.",
+          "importance": 2,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "경제",
+            "러트닉"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja",
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/lutnick-senate-testimony-nvidia-huang.html",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "증언 안 하겠다던 장관이 압박이 나오자 나가겠다고 입장을 바꿨어요.",
+          "publishedAt": "2026-12-02",
+          "isUpdate": true
         },
         {
           "id": "us-4",
           "topic": "politics",
-          "title": "Senate Democrats go with Schumer over Van Hollen for majority leader",
-          "summary": "Maryland's Chris Van Hollen ran against Schumer for the role of majority leader, but in the end the New York Democrat managed to stave off a challenge that was fueled by more progressive Democrats.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "title": "하원, 대형 인허가 개혁 법안 통과… 대통령 서명만 남아",
+          "summary": "하원이 에너지·인프라 사업의 연방 인허가 절차를 크게 손보는 초당적 법안을 통과시켜 대통령 책상으로 넘겼어요. 인허가 기간을 줄이고 송전망을 넓히는 내용이에요. 지지자는 전력망 신뢰성 개선과 전기요금 인하를 기대하지만 환경 보호 규정을 줄인다는 이유로 환경단체 의견은 갈렸어요.",
+          "importance": 3,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "정치",
+            "에너지",
+            "법안"
           ],
           "sources": [
             {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/house-passes-sweeping-overhaul-of-permitting-for-energy-and-infrastructure-projects",
+              "lang": "en"
+            },
+            {
               "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6058295/senate-democrats-go-with-schumer-over-van-hollen-for-majority-leader",
+              "url": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html",
+              "lang": "en"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers",
               "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "데이터센터와 전력 확충 속도에 영향을 줘요.",
+          "easy": "발전소·송전선·데이터센터 같은 대형 사업을 허가받는 시간을 줄이는 법이 의회를 통과했어요.",
+          "terms": [
+            {
+              "term": "인허가",
+              "meaning": "공사 전에 정부 허락을 받는 절차"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "us-5",
           "topic": "politics",
-          "title": "Why Scott Bessent is seen as a 'transformational' Treasury Secretary",
-          "summary": "New Yorker staff writer Jason Zengerle discusses his profile of Bessent, who made a fortune working for billionaire George Soros before becoming MAGA. He's now tasked with steering the U.S. economy.",
-          "importance": 1,
+          "title": "하원, 엡스타인 파일 공개 압박 법안 통과",
+          "summary": "하원은 제프리 엡스타인 피해자와 주 검찰이 남은 엡스타인 파일의 공개를 정부에 강제할 수 있게 하는 법안을 통과시켰어요. 1년 넘게 전에 의회가 공개를 사실상 만장일치로 의결했지만 아직 수백만 건 문서를 둘러싼 다툼이 이어지고 있어요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "정치",
+            "엡스타인"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6059522/why-scott-bessent-is-seen-as-a-transformational-treasury-secretary",
+              "name": "Axios",
+              "url": "https://www.axios.com/2026/12/01/epstein-files-trump-massie-khanna-house-vote",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "공개하기로 해 놓고 아직 안 나온 문서를 내놓게 할 도구를 의회가 더 만들어 줬다는 이야기예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "us-6",
-          "topic": "politics",
-          "title": "Chuck Schumer elected Senate majority leader",
-          "summary": "New York's Chuck Schumer was elected Senate majority leader by his fellow Democrats on Tuesday, beating back a challenge from Chris Van Hollen of Maryland.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "topic": "society",
+          "title": "MLB, 샐러리캡 분쟁으로 선수 직장폐쇄… 2027 시즌 위협",
+          "summary": "메이저리그가 동부시간 2일 새벽 선수들을 대상으로 직장폐쇄에 들어갔어요. 구단이 샐러리캡을 추진하고 선수노조가 반대하는 가운데 새 단체협약이 불발됐어요. 역대 10번째 업무 중단이고 추후 협상 일정도 잡히지 않았어요.",
+          "importance": 2,
+          "confidence": "high",
           "tags": [
-            "정치"
+            "사회",
+            "MLB"
           ],
           "sources": [
             {
               "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6060276/chuck-schumer-elected-senate-majority-leader",
+              "url": "https://www.npr.org/2026/12/02/g-s1-156560/mlb-lockout-salary-cap",
               "lang": "en"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874188&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
             }
-          ]
+          ],
+          "easy": "구단이 선수들의 일터를 닫아 압박하는 상황이고, 내년 시즌이 열릴지 불투명해졌어요.",
+          "terms": [
+            {
+              "term": "직장폐쇄",
+              "meaning": "사측이 노동자의 일터 접근을 막는 것"
+            },
+            {
+              "term": "샐러리캡",
+              "meaning": "팀이 쓸 수 있는 선수 연봉 총액 상한"
+            }
+          ],
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "us-7",
-          "topic": "politics",
-          "title": "Deputy chief of staff to Harry Reid discusses the vote on Democratic Senate leadership",
-          "summary": "NPR's Leila Fadel speaks with Adam Jentleson, who served as deputy chief of staff to the late Senate Majority Leader Harry Reid, about today's vote on Democratic Senate leadership.",
-          "importance": 1,
+          "topic": "society",
+          "title": "FAA 청장 '지난달 전국 운항중단, 계약업체의 네트워크 작업이 원인'",
+          "summary": "브라이언 베드퍼드 FAA 청장은 하원 청문회에서 지난달 전국 운항중단이 네트워크 문제를 해결하려던 연방 계약업체의 실수로 시작됐다고 밝혔어요.",
+          "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "정치"
+            "사회",
+            "FAA",
+            "항공"
           ],
           "sources": [
             {
               "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6060138/deputy-chief-of-staff-to-harry-reid-discusses-the-vote-on-democratic-senate-leadership",
+              "url": "https://www.npr.org/2026/12/01/nx-s1-6060121/faa-administrator-bedford-house-committee-air-traffic-control",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "비행기가 전국에서 멈춘 이유가 시스템 문제를 고치려다 생긴 사고였다는 설명이에요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "us-8",
-          "topic": "politics",
-          "title": "Senate Dems to pick majority leader. And, SCOTUS to weigh gun law case",
-          "summary": "Sen. Chuck Schumer has more public support than Sen. Chris Van Hollen ahead of today's secret ballot vote. And, SCOTUS weighs a case on states' rights regarding decisions on semi-automatic weapons.",
+          "topic": "economy",
+          "title": "미국 관세와 물가: 새 관세 계획·ICE 단속의 경제 부담",
+          "summary": "트럼프 행정부는 중국·EU 등에 새 관세를 매기는 계획을 발표했고 중국은 대부분의 제품에 20%가 부과될 전망이에요(11월 26일 보도). NPR은 이민 단속이 뉴욕 소상공인에 준 타격도 전했어요.",
           "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
+          "confidence": "high",
           "tags": [
-            "정치"
+            "경제",
+            "관세"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/g-s1-156305/up-first-newsletter-senate-democrats-schumer-van-hollen-jensen-huang-faa-gun-control",
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/how-trumps-newest-tariffs-could-impact-americans-and-the-economy",
               "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "us-9",
-          "topic": "economy",
-          "title": "Legendary investor Warren Buffett dies",
-          "summary": "Buffett was widely considered one of the world's greatest investors. Yet despite the accolades, he remained an unpretentious son of Omaha.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "경제"
-          ],
-          "sources": [
-            {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-1001421/warren-buffett-investor-obituary-berkshire-hathaway",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "us-10",
-          "topic": "economy",
-          "title": "AI is coming for Santa's job. How much is a human ho-ho-ho really worth?",
-          "summary": "\"Elf Annie\" built a business selling live phone calls with Santa. Now she's facing a question familiar to workers far beyond the North Pole. What happens when AI can do your job for less?",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "경제"
-          ],
-          "sources": [
-            {
-              "name": "NPR",
-              "url": "https://www.npr.org/sections/planet-money/2026/12/01/g-s1-155890/ai-is-coming-for-santas-job-how-much-is-a-human-ho-ho-ho-really-worth",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "us-11",
-          "topic": "economy",
-          "title": "Even Trump voters say they are feeling it: the economic toll of ICE raids",
-          "summary": "Economists are getting a clearer picture of the cost that Trump's historic immigration crackdown is having.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
-          "tags": [
-            "경제"
-          ],
-          "sources": [
+            },
             {
               "name": "NPR",
               "url": "https://www.npr.org/2026/12/01/nx-s1-6054157/trump-immigration-ice-raids-economy-costs",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "새 관세와 단속이 작은 가게 매출과 생활비에 부담을 준다는 보도들이에요.",
+          "publishedAt": "2026-11-26"
         },
         {
-          "id": "us-12",
-          "topic": "economy",
-          "title": "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security",
-          "summary": "Republicans and Democrats said Jensen Huang's closed-door testimony raises concerns about the CEO's behavior and the Trump administration's handling of AI chip trade with China.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-01",
+          "id": "us-9",
+          "topic": "tech",
+          "title": "스페이스X, 우주 데이터센터용 반도체를 연 190억 달러 규모로 발사 구상",
+          "summary": "테크크런치는 스페이스X가 최대 100만 개의 궤도 데이터센터 위성 계획을 구체화하고 있다고 전했어요. 엔비디아는 GTC 2026에서 스페이스X와 개발한 우주 AI 컴퓨터 시스템과 파트너와 함께 미국 내 최대 5000억 달러 규모 컴퓨팅 인프라 생산 계획을 발표했어요.",
+          "importance": 2,
+          "confidence": "high",
           "tags": [
-            "경제"
+            "IT·과학",
+            "엔비디아",
+            "우주"
           ],
           "sources": [
             {
-              "name": "NPR",
-              "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+              "lang": "en"
+            },
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021419001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "easy": "AI 컴퓨터를 우주에 띄우겠다는 구상이 구체화되고 있고, 엔비디아는 미국 안에서 만드는 것도 강조했어요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "us-10",
+          "topic": "world",
+          "title": "트럼프, 이스라엘 야권 지도자 아이젠코트와 이란 접근 '같은 파장'",
+          "summary": "트럼프 대통령은 이스라엘 야권 지도자 가디 아이젠코트와 첫 통화를 하고 이란 문제 접근법에서 같은 파장이라고 말했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "이란",
+            "이스라엘"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/trump-says-he-and-israeli-opposition-leader-eisenkot-are-on-same-wavelength-on-iran",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "미국 대통령이 이스라엘 야당 지도자와 통화하며 이란 대응에 공감한다고 밝혔어요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "us-11",
+          "topic": "world",
+          "title": "트럼프, 아제르바이잔 제재 영구 해제 통보",
+          "summary": "트럼프 대통령은 알리예프 대통령의 백악관 방문 중 아르메니아와의 오랜 분쟁 때문에 30여 년 전 부과된 아제르바이잔 제한을 영구 해제하겠다고 의회에 통보했어요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "아제르바이잔"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/watch-trump-signs-notice-to-congress-in-move-to-end-restrictions-on-azerbaijan",
+              "lang": "en"
+            }
+          ],
+          "easy": "30년 넘게 이어진 제한이 풀리게 되었어요.",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "id": "us-12",
+          "topic": "world",
+          "title": "인도 의회 개편안, 첫 관문 통과",
+          "summary": "반세기 만의 최대 개편안으로 하원 의석을 늘리고 3분의 1을 여성에게 배정하는 내용이에요.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "인도"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/01/world/asia/modi-india-parliament-womens-quota-delimitation.html",
+              "lang": "en"
+            }
+          ],
+          "easy": "인도가 국회를 크게 키우고 여성 몫을 3분의 1로 하는 법을 추진하고 있어요.",
+          "publishedAt": "2026-12-02"
         }
       ]
     },
@@ -1074,102 +1089,74 @@
       "code": "JP",
       "name": "일본",
       "flag": "🇯🇵",
-      "summary": "일본 주요 기사 5건 (국제 5) — 자동 수집 헤드라인",
+      "summary": "북중 회담의 파장과 일본 시장 소식이에요.",
       "items": [
         {
           "id": "jp-1",
           "topic": "world",
-          "title": "Kim’s state visit to China ups price for Trump to have coveted meeting",
-          "summary": "North Korean leader's meeting with China's Xi Jinping helps lock in his country's status as a nuclear weapons state, experts say.",
+          "title": "김정은 방중, 트럼프와의 회담 '몸값' 높여",
+          "summary": "재팬타임스는 김 위원장의 방중이 핵보유국 지위를 굳히고 트럼프 대통령과의 회담 조건을 높인다고 분석했어요. 닛케이는 김 위원장이 중국의 영향력을 치켜세웠다고 전했어요.",
           "importance": 2,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "confidence": "high",
           "tags": [
-            "국제"
+            "국제",
+            "북중"
           ],
           "sources": [
             {
               "name": "Japan Times",
               "url": "https://www.japantimes.co.jp/news/2026/12/02/asia-pacific/politics/north-korea-china-kim-xi-trump/",
               "lang": "en"
+            },
+            {
+              "name": "Nikkei Asia",
+              "url": "https://asia.nikkei.com/politics/international-relations/north-korea-leader-kim-praises-xi-for-china-s-rising-global-clout",
+              "lang": "en"
             }
-          ]
+          ],
+          "easy": "북한이 중국을 뒷배로 삼아 미국과 협상할 때 유리해지려는 분석이에요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "jp-2",
-          "topic": "world",
-          "title": "The impossible quest to bring budget flights to long-haul routes",
-          "summary": "Airlines have tried for decades, charging passengers for everything from inflight meals to blankets, but the model has proven to be unsustainable.",
+          "topic": "economy",
+          "title": "일본 11월 신차 판매 3.6% 감소",
+          "summary": "일본의 11월 신차 판매는 2개월 연속 줄었고 경차 부진이 이어졌어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "경제",
+            "자동차"
           ],
           "sources": [
             {
               "name": "Japan Times",
-              "url": "https://www.japantimes.co.jp/business/2026/12/02/companies/budget-flights-long-haul-routes/",
+              "url": "https://www.japantimes.co.jp/business/2026/12/02/japan-new-car-sales-down/",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "일본 자동차 시장이 두 달째 움츠렸어요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "jp-3",
-          "topic": "world",
-          "title": "Israeli settler attacks on West Bank churches spark outcry",
-          "summary": "The violence drew a rebuke from Israeli caretaker Prime Minister Benjamin Netanyahu, who called on law enforcement to find those responsible.",
+          "topic": "economy",
+          "title": "일본, 해외 바이오 스타트업 유치 추진",
+          "summary": "다카이치 총리는 '약 손실' 문제 속에서 해외 스타트업을 유치하려 한다고 닛케이가 전했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "경제",
+            "제약"
           ],
           "sources": [
             {
-              "name": "Japan Times",
-              "url": "https://www.japantimes.co.jp/news/2026/12/02/world/israel-west-bank-churches/",
+              "name": "Nikkei Asia",
+              "url": "https://asia.nikkei.com/editor-s-picks/interview/japan-is-positively-changing-for-drugmakers-industry-chief-says",
               "lang": "en"
             }
-          ]
-        },
-        {
-          "id": "jp-4",
-          "topic": "world",
-          "title": "South Korea’s Moreno to stay on for Asian Cup",
-          "summary": "Former Spain coach Robert Moreno has presided over a turbulent three months as interim boss.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
           ],
-          "sources": [
-            {
-              "name": "Japan Times",
-              "url": "https://www.japantimes.co.jp/sports/2026/12/02/soccer/south-korea-moreno-contract/",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "jp-5",
-          "topic": "world",
-          "title": "Xi’s robot curbs show Trump that China has cards to play",
-          "summary": "Beijing's move came after the U.S. renewed some tariffs on Chinese exports — and threatened to ratchet them up to 40% if trade talks fall through.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
-          ],
-          "sources": [
-            {
-              "name": "Japan Times",
-              "url": "https://www.japantimes.co.jp/business/2026/12/02/tech/xi-robot-curbs-trump-china/",
-              "lang": "en"
-            }
-          ]
+          "easy": "외국 신약 회사를 일본으로 불러오려는 정책이에요."
         }
       ]
     },
@@ -1177,18 +1164,18 @@
       "code": "CN",
       "name": "중국·대만·홍콩",
       "flag": "🇨🇳",
-      "summary": "중국·대만·홍콩 주요 기사 5건 (국제 5) — 자동 수집 헤드라인",
+      "summary": "북중 관계, 미중 갈등, 중국 기업 동향이에요.",
       "items": [
         {
           "id": "cn-1",
           "topic": "world",
-          "title": "Xi Jinping pledges closer party ties with North Korea during Kim Jong-un’s historic visit",
-          "summary": "Chinese President Xi Jinping pledged to step up inter-party exchanges with North Korea as the country’s leader, Kim Jong-un, continued his state visit to China. Xi made the remarks at a tea chat in Beijing on Wednesday morning with Kim. China’s first lady, Peng Liyuan, and Kim’s wife, Ri Sol-ju, also took part in the event at Zhongnanhai, the central leadership compound in Beijing that houses China’s top Communist P…",
+          "title": "시진핑, 북한과 당 간 교류 강화 약속",
+          "summary": "시 주석은 김정은 위원장의 역사적 방문 중 북한과의 당 간 교류를 늘리겠다고 약속했어요.",
           "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "국제",
+            "북중"
           ],
           "sources": [
             {
@@ -1196,18 +1183,20 @@
               "url": "https://www.scmp.com/news/china/diplomacy/article/3376544/xi-jinping-pledges-closer-party-ties-north-korea-during-kim-jong-uns-historic-visit",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "공산당과 노동당이 더 자주 만나기로 했어요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "cn-2",
           "topic": "world",
-          "title": "US is not pursuing ‘the strangulation of China’, top Pentagon official says",
-          "summary": "A top Pentagon official on Tuesday said that the United States is not “pursuing the strangulation of China” and is instead seeking “strategic stability”, just days before President Donald Trump is set to meet Chinese leader Xi Jinping for a record fourth time this year. “We are not pursuing the strangulation of China. We are not pursuing our own attempt at regime change, et cetera, et cetera,” said Elbridge Colby, U…",
+          "title": "미 국방부 고위 관리 '중국 숨통 조이는 것 아니다'",
+          "summary": "미 국방부 고위 관리가 미국이 중국을 질식시키려는 것이 아니라고 말했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "국제",
+            "미중"
           ],
           "sources": [
             {
@@ -1215,64 +1204,30 @@
               "url": "https://www.scmp.com/news/china/military/article/3376536/us-not-pursuing-strangulation-china-top-pentagon-official-says",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "미국이 중국을 압박하는 건 아니라는 메시지예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "cn-3",
-          "topic": "world",
-          "title": "China’s J-15T carrier fighter switches from Russian engines to home-grown WS-10",
-          "summary": "China appears to have begun equipping its new carrier-based fighter with domestically developed WS-10 engines, marking a significant milestone for the People’s Liberation Army’s efforts to end reliance on Russian-made engines. Photographs circulating online of a J-15T fighter’s arrival at the Zhuhai air show revealed a pair of home-grown WS-10 Taihang engines instead of the imported AL-31F series previously used to…",
+          "topic": "economy",
+          "title": "BYD·지리, 둔화 시장에서 버텨",
+          "summary": "BYD의 중국·해외 전기차 판매는 2025년 대비 4.2% 늘어 50만170대였어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "경제",
+            "BYD"
           ],
           "sources": [
             {
               "name": "SCMP",
-              "url": "https://www.scmp.com/news/china/military/article/3376522/chinas-j-15t-carrier-fighter-switches-russian-engines-home-grown-ws-10",
+              "url": "https://www.scmp.com/business/china-business/article/3376506/byd-geely-show-resilience-slowing-auto-market-consumers-shun-their-smaller-rivals",
               "lang": "en"
             }
-          ]
-        },
-        {
-          "id": "cn-4",
-          "topic": "world",
-          "title": "Could a bamboo-based railway track be the answer in China’s quake zones?",
-          "summary": "China is building some of the world’s most ambitious railways, including projects that will link Sichuan, Tibet and Xinjiang – running through regions where earthquakes are an ever-present risk. Because these railways must run across major active fault zones and challenging terrain, they are not only a massive financial and engineering undertaking but also create a huge environmental impact, using countless tonnes o…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
           ],
-          "sources": [
-            {
-              "name": "SCMP",
-              "url": "https://www.scmp.com/news/china/science/article/3376444/could-bamboo-based-railway-track-be-answer-chinas-quake-zones",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "cn-5",
-          "topic": "world",
-          "title": "FBI accuses Chinese citizen of gathering intel in US on rare earths, Treasury bonds",
-          "summary": "A grand jury on Tuesday charged a Chinese woman with acting as a foreign agent and making false statements to federal agents. The US Department of Justice said the woman, Di Jin, a citizen of the People’s Republic of China, allegedly operated in the United States as an agent of the Chinese government from around 2022 through September 2026 without registering as required under federal law. The FBI said topics she wa…",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
-          ],
-          "sources": [
-            {
-              "name": "SCMP",
-              "url": "https://www.scmp.com/news/china/diplomacy/article/3376499/fbi-accuses-chinese-citizen-gathering-intel-us-rare-earths-treasury-bonds",
-              "lang": "en"
-            }
-          ]
+          "easy": "큰 업체는 버티고 작은 업체는 밀리고 있어요.",
+          "publishedAt": "2026-12-02"
         }
       ]
     },
@@ -1280,18 +1235,18 @@
       "code": "GB",
       "name": "영국",
       "flag": "🇬🇧",
-      "summary": "영국 주요 기사 5건 (국제 5) — 자동 수집 헤드라인",
+      "summary": "마이클 케인 추모와 엔비디아·버핏 소식이 이어졌어요.",
       "items": [
         {
           "id": "gb-1",
           "topic": "world",
-          "title": "Sir Michael Caine 'blew the doors off life': Royal Family leads tributes to acting legend",
-          "summary": "The star of films including The Italian Job, Get Carter and The Dark Knight has died at the age of 93.",
+          "title": "마이클 케인 경 별세… 왕실 등 추모",
+          "summary": "영국 배우 마이클 케인이 93세로 별세해 왕실이 추모했어요.",
           "importance": 2,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "국제",
+            "케인"
           ],
           "sources": [
             {
@@ -1299,56 +1254,20 @@
               "url": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "영국의 국민 배우가 세상을 떠났어요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "gb-2",
           "topic": "world",
-          "title": "Judges to be legally required to dispel rape myths under government plans",
-          "summary": "Ministers are bringing forward a proposal after a barrister was accused of using rape myths during Russell Brand's trial.",
+          "title": "키이우 주재 영국 대사 관저, 러시아 공격 파편 피해",
+          "summary": "러시아 공격으로 키이우의 영국 대사 관저가 파편에 맞았어요. 닐 크롬프턴 대사는 지난해 10월부터 재임 중이에요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
-          ],
-          "sources": [
-            {
-              "name": "BBC",
-              "url": "https://www.bbc.co.uk/news/articles/cj752v3zvdxpo?at_medium=RSS&at_campaign=rss",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "gb-3",
-          "topic": "world",
-          "title": "Drug rape husband admits he 'ruined' family's life, court hears",
-          "summary": "A man who drugged and raped his wife told a jury when he was arrested he knew his life was \"ruined\".",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
-          ],
-          "sources": [
-            {
-              "name": "BBC",
-              "url": "https://www.bbc.co.uk/news/articles/cvn0d913zpz8o?at_medium=RSS&at_campaign=rss",
-              "lang": "en"
-            }
-          ]
-        },
-        {
-          "id": "gb-4",
-          "topic": "world",
-          "title": "UK ambassador's residence in Kyiv hit by shrapnel in Russian attack",
-          "summary": "Ambassador Neil Crompton and his staff were not hurt in the Tuesday morning attack, Prime Minister Andy Burnham said.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "국제"
+            "국제",
+            "우크라이나"
           ],
           "sources": [
             {
@@ -1356,26 +1275,30 @@
               "url": "https://www.bbc.co.uk/news/articles/c9vg28l85ev1o?at_medium=RSS&at_campaign=rss",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "러시아의 공습이 영국 외교 시설 근처까지 닿았어요.",
+          "publishedAt": "2026-12-02"
         },
         {
-          "id": "gb-5",
-          "topic": "world",
-          "title": "Discount retailer Poundstretcher up for sale, boss tells staff",
-          "summary": "The discount chain has been put on the market just days after the collapse of rival Poundland.",
+          "id": "gb-3",
+          "topic": "tech",
+          "title": "앤트로픽, 암호화 기술의 이론적 약점 발견",
+          "summary": "BBC는 앤트로픽이 암호화 기술에서 이론적 약점을 찾았다고 말했다고 전했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "국제"
+            "IT·과학",
+            "보안"
           ],
           "sources": [
             {
               "name": "BBC",
-              "url": "https://www.bbc.co.uk/news/articles/c5kg7drm3gv0o?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/c6y80vl349zko?at_medium=RSS&at_campaign=rss",
               "lang": "en"
             }
-          ]
+          ],
+          "easy": "AI 회사가 암호 방식의 허점을 이론상 찾아냈다는 소식이에요.",
+          "publishedAt": "2026-12-01"
         }
       ]
     },
@@ -1383,276 +1306,277 @@
       "code": "BUZZ",
       "name": "세상 이야기",
       "flag": "🎲",
-      "summary": "세상 이야기 주요 기사 14건 (연예 8 · 문화 6) — 자동 수집 헤드라인",
+      "summary": "케인 별세, 올해의 단어, 한국 스포츠·영화 소식이에요.",
       "items": [
         {
           "id": "buzz-1",
           "topic": "entertainment",
-          "title": "[게시판] 갤럭시코퍼레이션, 중기부 '벤처천억기업' 선정",
-          "summary": "▲ 가수 지드래곤 등이 소속된 갤럭시코퍼레이션은 중소벤처기업부와 벤처기업협회가 발표한 '벤처천억기업'에 선정됐다고 2일 밝혔다. 갤럭시코퍼레이션...",
+          "title": "마이클 케인 별세, 93세",
+          "summary": "'다크 나이트'의 마이클 케인이 93세로 별세했어요. 1966년 영화 '알피'로 유명해졌고 아카데미상을 두 번 수상했어요.",
           "importance": 2,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "confidence": "high",
           "tags": [
-            "연예"
+            "연예",
+            "케인"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202135700005",
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008873357&plink=RSSLINK&cooper=RSSREADER",
               "lang": "ko"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/01/1112030692/michael-caine-dead",
+              "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "한 시대의 배우를 많은 사람이 추억해요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-2",
-          "topic": "entertainment",
-          "title": "박보검, 항공권·호텔 정보 불법 거래에 직접 경고…\"즉시 중단\"",
-          "summary": "(서울=연합뉴스) 고가혜 기자 = 배우 박보검이 자신의 항공권 및 호텔 예약 정보 등을 불법으로 거래하는 행위에 대해 직접 경고에 나섰다.",
+          "topic": "trivia",
+          "title": "옥스퍼드 올해의 단어 '슬로파간다'",
+          "summary": "옥스퍼드는 올해의 단어로 '슬로파간다'를 뽑았어요. 생성형 AI로 만든 저품질 선전물이 SNS에 퍼지는 것을 뜻해요.",
           "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
+          "confidence": "high",
           "tags": [
-            "연예"
+            "잡학",
+            "AI"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202134600005",
-              "lang": "ko"
+              "name": "IGN",
+              "url": "https://www.ign.com/articles/slopaganda-is-oxfords-word-of-the-year",
+              "lang": "en"
+            },
+            {
+              "name": "Mental Floss",
+              "url": "https://www.mentalfloss.com/language/words/slopaganda-oxford-word-year-2026?utm_source=RSS",
+              "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "AI 허위 콘텐츠 문제가 일상이 됐다는 신호예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-3",
           "topic": "entertainment",
-          "title": "래퍼 양홍원, 마포 길거리서 프로듀서와 몸싸움…경찰 출동",
-          "summary": "(서울=연합뉴스) 전재훈 이태수 기자 = 래퍼 양홍원이 2일 서울 마포구 길거리에서 소속사 프로듀서와 몸싸움을 벌여 경찰이 출동했다.",
+          "title": "전도연, 아시아 배우 최초 뉴욕비평가협회 여우주연상",
+          "summary": "전도연이 '가능한 사랑'으로 뉴욕영화비평가협회 여우주연상을 아시아 배우 최초로 받았어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "연예"
+            "연예",
+            "전도연"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202122400004",
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612021001001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "오스카 레이스 기대를 높여요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-4",
-          "topic": "entertainment",
-          "title": "넷플릭스 \"광고형 요금제 확대…K-브랜드 해외 접점 넓힌다\"(종합)",
-          "summary": "(서울=연합뉴스) 유현민 기자 = 넷플릭스가 광고형 요금제의 글로벌 확대를 통해 한국 브랜드의 해외 소비자 접점을 넓히겠다는 사업 전략을 밝혔다...",
+          "topic": "sports",
+          "title": "모레노, 임시 딱지 떼고 한국 축구 정식 감독",
+          "summary": "대한축구협회가 이사회에서 모레노 감독과 정식 재계약을 승인했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "연예"
+            "스포츠",
+            "축구"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202033551017",
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261202/135129011/1",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "아시안컵까지 한국 축구를 이끌게 됐어요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-5",
-          "topic": "entertainment",
-          "title": "[게시판] 하이브, 부패방지·규범준수 국제 인증 획득…준법경영 강화",
-          "summary": "▲ 하이브(대표이사 이재상)는 최근 한국공정경쟁연합회 부설 한국컴플라이언스기준원(KIC)으로부터 국제표준화기구(ISO)가 제정한 부패방지경영시스...",
+          "topic": "sports",
+          "title": "김도영, 프로야구 대상 수상",
+          "summary": "KIA 김도영이 부상 복귀 후 최고의 활약으로 대상을 받았어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "연예"
+            "스포츠",
+            "야구"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202098500005",
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261202/135129125/1",
               "lang": "ko"
             }
-          ]
+          ],
+          "whyItMatters": "올 시즌을 정리하는 소식이에요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-6",
-          "topic": "entertainment",
-          "title": "방미통위, 싱가포르서 AI 방송콘텐츠 투자 유치 나서",
-          "summary": "(서울=연합뉴스) 유현민 기자 = 방송미디어통신위원회와 한국방송통신전파진흥원은 2일부터 싱가포르에서 열리는 '제27회 아시아 TV 포럼'(ATF...",
+          "topic": "game",
+          "title": "바이오쇼크 3부작, 이달 Xbox 게임패스 합류",
+          "summary": "IGN은 바이오쇼크 3편이 모두 이달 말 게임패스에 온다고 전했어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "연예"
+            "게임",
+            "게임"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202090700017",
-              "lang": "ko"
+              "name": "IGN",
+              "url": "https://www.ign.com/articles/every-bioshock-game-is-coming-to-xbox-game-pass-this-month",
+              "lang": "en"
             }
-          ]
+          ],
+          "whyItMatters": "고전 명작을 편하게 해볼 기회예요.",
+          "publishedAt": "2026-12-02"
         },
         {
           "id": "buzz-7",
-          "topic": "entertainment",
-          "title": "넷플릭스 \"광고형 요금제 확대…K-브랜드 해외 접점 넓힌다\"",
-          "summary": "(서울=연합뉴스) 유현민 기자 = 넷플릭스가 광고형 요금제의 글로벌 확대를 통해 한국 브랜드의 해외 소비자 접점을 넓히겠다는 사업 전략을 밝혔다...",
+          "topic": "science",
+          "title": "유럽우주국, 가이아 최대 데이터 공개",
+          "summary": "ESA는 가이아 망원경의 4번째 데이터를 공개한다고 했어요. 20억 개 천체에 대한 1.5조 관측이 담겼어요.",
           "importance": 1,
           "confidence": "medium",
-          "publishedAt": "2026-12-02",
           "tags": [
-            "연예"
+            "과학",
+            "우주"
           ],
           "sources": [
             {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202033500017",
-              "lang": "ko"
+              "name": "Space.com",
+              "url": "https://www.space.com/astronomy/watch-live-europe-unveils-gaia-space-telescopes-largest-goldmine-of-cosmic-data-today",
+              "lang": "en"
             }
-          ]
-        },
-        {
-          "id": "buzz-8",
-          "topic": "entertainment",
-          "title": "천재 첼리스트로 변신한 페드로 파스칼…영화 '베헤모스!'",
-          "summary": "(서울=연합뉴스) 정래원 기자 = 배우 페드로 파스칼이 천재 첼리스트로 변신한 영화 '베헤모스!'가 2일 개봉했다.",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "연예"
           ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202084400005",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-9",
-          "topic": "culture",
-          "title": "동대문구, 지역 양조장과 함께 선농단 이야기 담은 홍보물 제작",
-          "summary": "(서울=연합뉴스) 정준영 기자 = 서울 동대문구(구청장 최동민)는 지역 양조장과 협업해 지역문화유산 선농단의 이야기를 담아 만든 막걸리로 구 홍...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202141300004",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-10",
-          "topic": "culture",
-          "title": "방미통위, 'YTN 청문'에 노조·우리사주조합 참여 승인",
-          "summary": "(서울=연합뉴스) 유현민 기자 = 방송미디어통신위원회가 유진이엔티의 YTN[040300] 최다액출자자 변경 승인 관련 청문에 전국언론노조 YTN...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202138400017",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-11",
-          "topic": "culture",
-          "title": "영암군, '관광인구 확대 지원사업' 선정",
-          "summary": "(영암=연합뉴스) 조근영 기자 = 전남광주시 영암군과 영암문화관광재단은 한국관광공사 주관 '2027년 배터리(BETTER里) 인구감소지역 관광인...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202140200054",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-12",
-          "topic": "culture",
-          "title": "레소토 '바소토 모자', 한지와 함께 유네스코 인류무형유산 등재",
-          "summary": "(서울=연합뉴스) 성도현 기자 = 우리나라 한지(韓紙) 제작 기술이 2일 유네스코 인류무형문화유산 대표 목록으로 등재된 가운데, 아프리카 남부 ...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202135800371",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-13",
-          "topic": "culture",
-          "title": "[충북소식] 도청 옛 본관 '그림책정원 1937', 국토부 장관상 수상",
-          "summary": "(청주=연합뉴스) 충북도는 도청 내 복합문화공간인 '그림책정원 1937'이 '2026 대한민국 국토대전'에서 건축물 부분 1위를 차지해 국토교통...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202136300064",
-              "lang": "ko"
-            }
-          ]
-        },
-        {
-          "id": "buzz-14",
-          "topic": "culture",
-          "title": "시장경제 지향한 프리드먼…그의 사상은 어떻게 만들어졌나",
-          "summary": "(서울=연합뉴스) 박상현 기자 = 20세기 경제사에 한 획을 그은 밀턴 프리드먼(1912∼2006)은 각국 정치인들이 지금도 소환하는 꽤 논쟁적...",
-          "importance": 1,
-          "confidence": "medium",
-          "publishedAt": "2026-12-02",
-          "tags": [
-            "문화"
-          ],
-          "sources": [
-            {
-              "name": "연합뉴스",
-              "url": "https://www.yna.co.kr/view/AKR20261202133600005",
-              "lang": "ko"
-            }
-          ]
+          "whyItMatters": "은하 지도를 가장 자세하게 보여 줘요.",
+          "publishedAt": "2026-12-02"
         }
       ]
     }
   ],
-  "notes": "자동 수집한 RSS 헤드라인이에요. 번역과 요약은 없고 원문 언어 그대로예요. 사실 확인은 출처 링크에서 해 주세요."
+  "themes": [
+    {
+      "title": "북·중 밀착과 북·러 행보",
+      "summary": "김정은 위원장이 첫 국빈 방중에서 시진핑 주석과 고위급 교류·실무협력 확대에 합의했다고 해요. 같은 때 북한 정부 대표단이 러시아로 향했고, 청와대는 동향을 주목한다는 입장이에요.",
+      "items": [
+        "kr-1",
+        "kr-3",
+        "kr-4"
+      ]
+    },
+    {
+      "title": "엔비디아 칩과 안보 논란",
+      "summary": "황 CEO가 하원 위원회에서 12시간 조사를 받았고 의원들은 중국 칩 밀반출과 관련해 비판했어요. 상무장관 증언 문제도 이어지고 있어요. 한편 엔비디아는 미국 내 생산과 우주 데이터센터 구상을 내놨어요.",
+      "items": [
+        "us-1",
+        "us-3",
+        "us-9"
+      ]
+    },
+    {
+      "title": "AI·반도체와 시장",
+      "summary": "AI 인프라·피지컬 AI 투자 소식이 이어지고, 한국 투자자의 반도체 3배 ETF 쏠림이 눈에 띄었어요. 금리와 부동산 정책도 함께 움직이고 있어요.",
+      "items": [
+        "kr-11",
+        "kr-10",
+        "kr-7"
+      ]
+    },
+    {
+      "title": "에너지·전력 수급",
+      "summary": "미국은 인허가 간소화 법안을 통과시켰고, 한국은 한파 시 전력수요가 역대 최고를 넘을 수 있다고 전망했어요.",
+      "items": [
+        "us-4",
+        "kr-6"
+      ]
+    }
+  ],
+  "worldFlow": [
+    {
+      "id": "korean-peninsula",
+      "title": "한반도·북중 관계",
+      "stage": "ongoing",
+      "summary": "김정은 위원장이 44년 만에 중국을 국빈 방문해 시진핑 주석과 정상회담을 했어요. 양측은 경제·인프라·관광 협력 확대를 말했어요.",
+      "today": "방중 이틀째 부부 동반 차담·오찬이 있었고 양측이 고위급 교류·실무협력 확대에 새 공동인식을 이뤘다고 했어요. 청와대는 동향을 주목한다고 밝혔어요.",
+      "items": [
+        "kr-1",
+        "kr-3"
+      ]
+    },
+    {
+      "id": "ai-chips",
+      "title": "AI 반도체 패권과 엔비디아",
+      "stage": "ongoing",
+      "summary": "중국으로 흘러간 엔비디아 칩과 젠슨 황 CEO의 개인사가 안보 문제로 번졌어요.",
+      "today": "황 CEO가 알리스 황을 중국 스파이로 믿지 않았다고 진술했고, 의원들은 '고의적 외면'이라 했어요. 러트닉 상무장관은 상원 증언을 하기로 입장을 바꿨어요.",
+      "items": [
+        "us-1",
+        "us-3"
+      ]
+    },
+    {
+      "id": "us-energy-permits",
+      "title": "미국 에너지·인허가 개혁",
+      "stage": "new",
+      "summary": "연방 인허가 제도를 손보는 초당적 법안이 의회에서 오랫동안 논의됐어요.",
+      "today": "하원이 법안을 통과시켜 대통령 서명만 남았어요. 환경단체 의견은 갈렸어요.",
+      "items": [
+        "us-4"
+      ]
+    },
+    {
+      "id": "kr-markets",
+      "title": "한국 증시·경기와 정책",
+      "stage": "ongoing",
+      "summary": "AI·반도체 호황으로 삼성전자·SK하이닉스가 오르고 잠재성장률 전망이 올랐어요.",
+      "today": "코스피가 5거래일 연속 올라 5,300선을 회복했어요. 한국은행은 지난달 기준금리를 3.25%로 올렸어요.",
+      "items": [
+        "kr-7",
+        "kr-11"
+      ]
+    },
+    {
+      "id": "mlb-lockout",
+      "title": "MLB 노사 갈등",
+      "stage": "new",
+      "summary": "메이저리그 구단과 선수노조가 새 단체협약을 맺지 못했어요.",
+      "today": "미국 동부시간 2일 0시 1분부터 직장폐쇄가 시작됐어요.",
+      "items": [
+        "us-6"
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "date": "2026-12-03",
+      "title": "대법원이 김건희 씨 알선수재 등 사건 상고심 선고(오전 11시, 생중계)",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "SOOP의 AGF 2026 현장 프로그램 시작(6일까지)",
+      "region": "BUZZ"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "한국선급, 선상 탄소포집장치 성능 검증 시작(25일까지)",
+      "region": "KR"
+    }
+  ],
+  "notes": "저장소의 원본 기사 목록만 읽어 요약했어요. 소개문에 없는 내용은 쓰지 않았어요.",
+  "recap": "오후에는 김정은 방중 이틀째와 젠슨 황 CEO 조사가 큰 이야기였어요. 저녁인 지금은 방중 마무리 소식(부부 동반 차담, 북한 대표단의 러시아행)과 황 CEO 조사 결과 공방, 의회의 인허가 법안 통과, MLB 직장폐쇄 시작이 이어졌어요."
 }

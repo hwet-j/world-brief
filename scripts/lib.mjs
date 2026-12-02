@@ -150,7 +150,7 @@ export function loadEdition(file) {
 
 /** 회차 목록(index.json) 내용을 만든다. editions 는 검증된 회차 객체 배열 */
 export function buildIndex(editions, now = new Date()) {
-  const sorted = [...editions].sort((a, b) => b.id.localeCompare(a.id));
+  const sorted = [...editions].sort((a, b) => { const k = (e) => `${e.id.slice(0, 10)}-${{ am: 0, pm: 1, ev: 2 }[e.id.slice(-2)] ?? 9}`; return k(b).localeCompare(k(a)); });
   return {
     schemaVersion: 1,
     updatedAt: now.toISOString(),
