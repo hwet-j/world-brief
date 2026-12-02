@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// 데이터 엔지니어링 도구의 최신 버전과 데이터 엔지니어 채용 동향을 모아 data/tech.json 에 저장한다 (AI·API 비용 없음).
+//   버전: GitHub 릴리스 API (새 버전이면 changed:true, 며칠간 NEW 로 보이도록 changedAt 유지)
+//   채용: Remotive·RemoteOK 공개 API 와 Hacker News 'Who is hiring' 에서 데이터 엔지니어 공고를 모아 기술 요구 빈도를 센다
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './lib.mjs';
+
+export const TECH_PATH = path.join(ROOT, 'data', 'tech.json');
+export const TOOLS = [
+  { id: 'spark', name: 'Apache Spark', repo: 'apache/spark' },
+  { id: 'delta', name: 'Delta Lake', repo: 'delta-io/delta' },
+  { id: 'iceberg', name: 'Apache Iceberg', repo: 'apache/iceberg' },
+  { id: 'hudi', name: 'Apache Hudi', repo: 'apache/hudi' },
+  { id: 'airflow', name: 'Apache Airflow', repo: 'apache/airflow' },
+  { id: 'dbt', name: 'dbt Core', repo: 'dbt-labs/dbt-core' },
+  { id: 'kafka', name: 'Apache Kafka', repo: 'apache/kafka' },
+  { id: 'flink', name: 'Apache Flink', repo: 'apache/flink' },
+  { id: 'dagster', name: 'Dagster', repo: 'dagster-io/dagster' },
+  { id: 'trino', name: 'Trino', repo: 'trinodb/trino' },
+  { id: 'duckdb', name: 'DuckDB', repo: 'duckdb/duckdb' },
+  { id: 'polars', name: 'Polars', repo: 'pola-rs/polars' },
+  { id: 'dbx-sdk', name: 'Databricks SDK (Python)', repo: 'databricks/databricks-sdk-py' },
+  { id: 'terraform-dbx', name: 'Databricks Terraform', repo: 'databricks/terraform-provider-databricks' },
+];
+const NEW_DAYS = 7;
+const strip = (s) => String(s ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/[#*>`_\[\]]/g, '').replace(/\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+
+/** GitHub release JSON → 한 줄 항목 */
+export function parseRelease(tool, j, prev, now = new Date()) {
+  const version = typeof j?.tag_name === 'string' ? j.tag_name : typeof j?.name === 'string' ? j.name : null;
+  if (!version) return null;
+  const changed = !!prev && prev.version !== version;
+  const changedAt = changed ? now.toISOString() : prev?.changedAt ?? null;
+  const recent = changedAt && now - Date.parse(changedAt) < NEW_DAYS * 86_400_000;
+  return {
+    id: tool.id, name: tool.name, repo: tool.repo, version, prevVersion: changed ? prev.version : prev?.prevVersion ?? null,
+    publishedAt: typeof j.published_at === 'string' ? j.published_at.slice(0, 10) : null, url: typeof j.html_url === 'string' && j.html_url.startsWith('https://') ? j.html_url : `https://github.com/${tool.repo}/releases`,
+    notes: strip(j.body).slice(0, 360), changedAt: recent ? changedAt : null, isNew: !!recent,
+  };
+}
+
+// ── 채용 분석 ────────────────────────────────────────────────
+export const SKILLS = [
+  ['SQL', /\bsql\b/i], ['Python', /\bpython\b/i], ['Spark', /\bspark\b|pyspark/i], ['Databricks', /databricks/i], ['Airflow', /airflow/i], ['dbt', /\bdbt\b/i],
+  ['Kafka', /kafka/i], ['Flink', /flink/i], ['Snowflake', /snowflake/i], ['BigQuery', /bigquery/i], ['Redshift', /redshift/i], ['AWS', /\baws\b|amazon web/i],
+  ['Azure', /azure/i], ['GCP', /\bgcp\b|google cloud/i], ['Iceberg', /iceberg/i], ['Delta Lake', /delta lake|\bdelta\b/i], ['Terraform', /terraform/i], ['Kubernetes', /kubernetes|\bk8s\b/i],
+  ['Docker', /docker/i], ['Scala', /\bscala\b/i], ['Java', /\bjava\b(?!script)/i], ['ETL/ELT', /\betl\b|\belt\b/i], ['데이터 모델링', /data model|dimensional|star schema|모델링/i],
+  ['Glue', /\baws glue\b|\bglue\b/i], ['Fabric/Synapse', /fabric|synapse/i], ['CI/CD', /ci\/cd|github actions|jenkins/i], ['Streaming', /streaming|real-?time|실시간/i], ['MLOps/AI', /mlops|llm|machine learning|\bai\b/i],
+];
+export function skillsOf(text) { return SKILLS.filter(([, re]) => re.test(text)).map(([n]) => n); }
+/** "3+ years", "2-4 years", "3년" 처럼 요구 경력(최소 년수)을 찾는다. 없으면 null */
+export function minYears(text) {
+  const m = /(\d{1,2})\s*(?:\+|-|–|to)?\s*(?:\d{1,2})?\s*\+?\s*(?:years?|yrs?)\b/i.exec(text) ?? /(\d{1,2})\s*년\s*(?:이상|차|\+)?/.exec(text);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return n >= 0 && n <= 20 ? n : null;
+}
+const isDE = (t) => /data engineer|데이터 ?엔지니어|analytics engineer|data platform|etl developer|big ?data/i.test(t);
+/** 3년차에 맞는 공고인지: 요구 경력이 2~5년이거나 명시가 없는 경우 */
+export const fitsMid = (y) => y === null || (y >= 2 && y <= 5);
+
+export function analyzeJobs(posts) {
+  const mids = posts.filter((p) => fitsMid(p.years));
+  const count = (list) => {
+    const c = new Map();
+    for (const p of list) for (const s of p.skills) c.set(s, (c.get(s) ?? 0) + 1);
+    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, count: n, pct: list.length ? Math.round((n / list.length) * 100) : 0 }));
+  };
+  const withYears = posts.filter((p) => p.years !== null);
+  const yearsDist = {};
+  for (const p of withYears) { const k = p.years >= 8 ? '8+' : String(p.years); yearsDist[k] = (yearsDist[k] ?? 0) + 1; }
+  return { sample: posts.length, midSample: mids.length, skills: count(posts).slice(0, 18), midSkills: count(mids).slice(0, 18), yearsDist };
+}
+
+async function getJson(url, headers = {}) {
+  const res = await fetch(url, { headers: { 'User-Agent': 'world-brief-tech/1.0 (+https://github.com/hwet-j/world-brief)', Accept: 'application/json', ...headers }, signal: AbortSignal.timeout(25_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+const clean = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+
+async function collectPosts() {
+  const posts = [];
+  const add = (src, title, company, url, text, date) => {
+    if (!isDE(`${title} ${text.slice(0, 300)}`)) return;
+    posts.push({ source: src, title: clean(title).slice(0, 120), company: clean(company).slice(0, 60), url, date, years: minYears(text), skills: skillsOf(`${title} ${text}`) });
+  };
+  const tasks = [
+    ['Remotive', async () => { const j = await getJson('https://remotive.com/api/remote-jobs?category=data&limit=100'); for (const x of j.jobs ?? []) add('Remotive', x.title, x.company_name, x.url, clean(x.description), (x.publication_date ?? '').slice(0, 10)); }],
+    ['RemoteOK', async () => { const j = await getJson('https://remoteok.com/api'); for (const x of j.slice?.(1) ?? []) add('RemoteOK', x.position ?? '', x.company ?? '', x.url, clean(`${x.description ?? ''} ${(x.tags ?? []).join(' ')}`), (x.date ?? '').slice(0, 10)); }],
+    ['HN Who is hiring', async () => {
+      const s = await getJson('https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&tags=story,author_whoishiring&hitsPerPage=3');
+      const hit = (s.hits ?? []).find((h) => /who is hiring/i.test(h.title ?? ''));
+      if (!hit) throw new Error('스레드 없음');
+      const t = await getJson(`https://hn.algolia.com/api/v1/items/${hit.objectID}`);
+      for (const c of t.children ?? []) { const text = clean(c.text); add('HN', text.split('|').slice(0, 2).join(' | ').slice(0, 100), '', `https://news.ycombinator.com/item?id=${c.id}`, text, (c.created_at ?? '').slice(0, 10)); }
+    }],
+  ];
+  const used = [];
+  for (const [name, fn] of tasks) {
+    try { const before = posts.length; await fn(); console.log(`채용 ${name}: ${posts.length - before}건`); if (posts.length > before) used.push(name); } catch (e) { console.warn(`채용 ${name}: 건너뜀 (${e.message})`); }
+  }
+  return { posts, used };
+}
+
+async function main() {
+  let prev = {};
+  try { prev = JSON.parse(fs.readFileSync(TECH_PATH, 'utf8')); } catch { /* 첫 실행 */ }
+  const gh = process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'X-GitHub-Api-Version': '2022-11-28' } : {};
+  const releases = [];
+  await Promise.all(TOOLS.map(async (tool) => {
+    const old = prev.releases?.find((x) => x.id === tool.id);
+    try {
+      const r = parseRelease(tool, await getJson(`https://api.github.com/repos/${tool.repo}/releases/latest`, gh), old);
+      if (r) { releases.push(r); console.log(`${tool.id}: ${r.version}${r.isNew ? ' (NEW)' : ''}`); }
+    } catch (e) { console.warn(`${tool.id}: 건너뜀 (${e.message})`); if (old) releases.push({ ...old, stale: true }); }
+  }));
+  releases.sort((a, b) => TOOLS.findIndex((t) => t.id === a.id) - TOOLS.findIndex((t) => t.id === b.id));
+  let jobs = prev.jobs ?? null;
+  const { posts, used } = await collectPosts();
+  if (posts.length >= 15) {
+    const a = analyzeJobs(posts);
+    const mids = posts.filter((p) => fitsMid(p.years)).sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).slice(0, 15);
+    jobs = { ...a, sources: used, postings: mids.map((p) => ({ title: p.title, company: p.company, url: p.url, date: p.date, years: p.years, skills: p.skills.slice(0, 8), source: p.source })) };
+  } else console.warn(`채용 공고가 ${posts.length}건뿐이라 이전 분석을 유지해요`);
+  if (releases.length < 3 && !jobs) { console.error('수집된 것이 너무 적어요. 저장하지 않아요.'); process.exit(1); }
+  fs.mkdirSync(path.dirname(TECH_PATH), { recursive: true });
+  fs.writeFileSync(TECH_PATH, `${JSON.stringify({ schemaVersion: 1, updatedAt: new Date().toISOString(), releases, jobs })}\n`);
+  console.log(`저장: 버전 ${releases.length}개, 채용 표본 ${jobs?.sample ?? 0}건`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();

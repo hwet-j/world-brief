@@ -12,6 +12,7 @@
 | ME | 중동 | Al Jazeera, Times of Israel, Reuters, AP, Al-Monitor |
 | IN | 인도·남아시아 | The Hindu, Indian Express, Reuters, Dawn |
 | PICK | 나를 위한 정보 | 🎯 30대 한국인·데이터 엔지니어·직장인·해외 진출 희망자 관점. 데이터/AI 기술 블로그(Databricks·AWS·Netflix·카카오·우아한형제들), 커리어, 재테크·세금·연금·부동산, 제도·정책(정책브리핑) |
+| DE | 데이터 엔지니어링 | 🛠️ Databricks·Spark·AWS·Azure·Snowflake·GCP 신기능·릴리스 노트, 엔지니어 블로그·뉴스레터(Data Engineering Weekly 등), 국내 기술블로그(카카오·네이버·토스), Hacker News·Reddit r/dataengineering. 앱 '엔지니어' 탭 |
 | BUZZ | 세상 이야기 | 🎲 화제·가십·연예·게임·스포츠·과학·잡학. 연합뉴스 연예·문화·스포츠, 게임 매체(인벤·IGN·Polygon), BBC·Guardian 문화, ScienceDaily, Atlas Obscura·Mental Floss, 위키백과 조회 급증, Reddit·Hacker News 인기글 |
 | GLOBAL | 글로벌(경제·기술·기후·국제기구) | Reuters, Bloomberg(제목), IMF·OECD·UN 보도자료, 주요 기술 매체(The Verge, Ars) |
 

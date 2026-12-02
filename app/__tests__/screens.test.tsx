@@ -23,6 +23,7 @@ const mockStore = {
   isBookmarked: jest.fn((e: string, i: string) => e === '2026-11-27-am' && i === 'kr-1'),
   toggleBookmark: jest.fn(async () => true), setNote: jest.fn(), removeBookmark: jest.fn(),
   market: null as import('../src/lib/market').Market | null,
+  tech: null as import('../src/lib/tech').Tech | null,
   cache: jest.fn(async () => ({ editions: 3, bytes: 20_000 })), clearCache: jest.fn(async () => {}),
 };
 
@@ -35,7 +36,7 @@ jest.mock('expo-router', () => ({
   Tabs: Object.assign(() => null, { Screen: () => null }),
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }), SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children }));
-jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({})) }));
 jest.mock('expo-notifications', () => ({ AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DAILY: 'daily' } }));
 jest.mock('expo-sqlite', () => ({}));
 jest.mock('expo-secure-store', () => ({}));
@@ -175,4 +176,25 @@ test('시세: 없으면 안내, 있으면 환율·주가 그룹과 추이를 보
   await press(r, '달러/원');
   expect(text(r)).toContain('최고');
   mockStore.market = null;
+});
+
+test('엔지니어: 없으면 안내, 있으면 버전·공고 동향(3년차 기준)을 보여 준다', async () => {
+  const Engineer = require('../src/app/(tabs)/engineer').default;
+  mockStore.tech = null;
+  let r = await render(<Engineer />);
+  expect(text(r)).toContain('아직 엔지니어 정보가 없어요');
+  mockStore.tech = { updatedAt: '2026-12-02T02:00:00Z', releases: [
+    { id: 'spark', name: 'Apache Spark', version: 'v4.1.1', prevVersion: 'v4.1.0', publishedAt: '2026-12-01', url: 'https://github.com/apache/spark/releases/tag/v4.1.1', notes: '버그 수정', isNew: true, stale: false },
+  ], jobs: { sample: 40, midSample: 28, skills: [{ name: 'SQL', count: 38, pct: 95 }], midSkills: [{ name: 'Spark', count: 20, pct: 71 }], yearsDist: { '3': 10 }, sources: ['Remotive', 'HN'],
+    postings: [{ title: 'Data Engineer', company: 'Acme', url: 'https://a.com/1', date: '2026-12-01', years: 3, skills: ['Spark', 'SQL'], source: 'HN' }] } };
+  r = await render(<Engineer />);
+  const t = text(r);
+  expect(t).toContain('도구 최신 버전');
+  expect(t).toContain('v4.1.1');
+  expect(t).toContain('NEW');
+  expect(t).toContain('Spark');
+  expect(t).toContain('71%');
+  await press(r, '전체');
+  expect(text(r)).toContain('95%');
+  mockStore.tech = null;
 });

@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback } from 'react';
 import { Pressable } from 'react-native';
 
 import { EditionView } from '../../components/EditionView';
 import { Screen } from '../../components/Screen';
-import { Banner, Empty, Skeleton, Txt, useUi } from '../../components/ui';
+import { Banner, Button, Empty, Skeleton, Txt, useUi } from '../../components/ui';
 import { relative } from '../../lib/time';
 import { useBrief } from '../../store';
 
@@ -34,6 +34,7 @@ export default function Today() {
           ? <Empty icon="cloud-offline-outline" title="브리핑을 불러오지 못했어요" hint={status.error} />
           : <Empty title="아직 올라온 브리핑이 없어요" hint="예약 작업이 첫 브리핑을 올리면 여기에 나타나요. 아래로 당겨 새로고침해 보세요." />
       ) : null}
+      {ready && latest ? <Button title="지난 브리핑 보관함 열기" kind="soft" onPress={() => router.push('/archive')} /> : null}
       {ready && latest && index && index.latest && latest.id !== index.latest ? <Txt size={12} color={t.faint}>최신 회차({index.latest})를 불러오는 중이에요.</Txt> : null}
     </Screen>
   );
