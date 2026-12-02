@@ -2,7 +2,7 @@ import { byTopic, compareRegions, tagCounts, tagTimeline, topicCounts } from '..
 import { groupByTopic, knownRegions, maxImportance, orderRegions, sortItems, TOPIC_LABEL } from '../src/lib/group';
 import { highlightRanges, searchEditions } from '../src/lib/search';
 import { bookmarkKey, makeBookmark, shareText } from '../src/lib/share';
-import { dateLabel, relative, slotLabel } from '../src/lib/time';
+import { dateLabel, kstStamp, relative, slotLabel } from '../src/lib/time';
 import { dateOnly, formatBytes } from '../src/lib/misc';
 import { allEditions, edition } from './helpers';
 import { previousDays } from '../src/components/EditionView';
@@ -131,4 +131,11 @@ describe('previousDays', () => {
     expect(previousDays(index, { id: '2026-11-25-am', date: '2026-11-25' })).toEqual([]);
     expect(previousDays(null, { id: 'x', date: '2026-11-28' })).toEqual([]);
   });
+});
+
+test('kstStamp: 시각을 한국 시간으로 고정해 보여 줌', () => {
+  expect(kstStamp('2026-12-02T04:28:00Z')).toBe('12/02 (수) 13:28');
+  expect(kstStamp('2026-12-01T20:05:00Z')).toBe('12/02 (수) 05:05');
+  expect(kstStamp(null)).toBe('');
+  expect(kstStamp('nope')).toBe('');
 });

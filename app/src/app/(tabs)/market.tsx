@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Screen } from '../../components/Screen';
 import { Badge, Card, Chip, Empty, SectionTitle, Txt, useUi } from '../../components/ui';
 import { RANGES, barHeights, fmtChange, fmtNum, rangeStats, type MarketGroup, type MarketItem } from '../../lib/market';
-import { relative } from '../../lib/time';
+import { kstStamp } from '../../lib/time';
 import { useBrief } from '../../store';
 
 const GROUP_TITLE: Record<MarketGroup, string> = { fx: '💱 환율 (미국·일본)', kr: '🇰🇷 한국 주가', us: '🇺🇸 미국 주가' };
@@ -34,6 +34,7 @@ function Row({ it, open, onPress }: { it: MarketItem; open: boolean; onPress: ()
         <View style={{ flex: 1 }}>
           <Txt bold>{it.name}{it.sub ? <Txt size={12} color={t.faint}>{`  ${it.sub}`}</Txt> : null}</Txt>
           <Txt size={12} color={col}>{fmtChange(it.change, it.changePct)}</Txt>
+          <Txt size={11} color={t.faint}>{it.asOf ? `기준 ${kstStamp(it.asOf)}` : '기준 시각: 수집 시각'}</Txt>
         </View>
         <View style={{ alignItems: 'flex-end', width: 150 }}>
           <Txt size={20} bold>{fmtNum(it.price)}<Txt size={12} color={t.faint}>{it.unit ? ` ${it.unit}` : ''}</Txt></Txt>
@@ -68,7 +69,7 @@ export default function Market() {
   const [open, setOpen] = useState<string | null>(null);
   const groups = useMemo(() => (['fx', 'kr', 'us'] as MarketGroup[]).map((g) => ({ g, items: (market?.items ?? []).filter((i) => i.group === g) })).filter((x) => x.items.length), [market]);
   return (
-    <Screen title="시세" subtitle={market?.updatedAt ? `하루 3번(아침·오후·저녁) 갱신 · ${relative(market.updatedAt)} 업데이트` : '환율과 주가 추이'} onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
+    <Screen title="시세" subtitle={market?.updatedAt ? `수집 ${kstStamp(market.updatedAt)} (한국 시간)` : '환율과 주가 추이'} onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
       {!market ? <Empty icon="stats-chart-outline" title="아직 시세가 없어요" hint="당겨서 새로고침하거나 잠시 뒤 다시 확인해 주세요. 저장소의 시세 파일을 읽어 와요." /> : null}
       {groups.map(({ g, items }) => (
         <View key={g} style={{ gap: 10 }}>
@@ -76,7 +77,7 @@ export default function Market() {
           {items.map((it) => <Row key={it.id} it={it} open={open === it.id} onPress={() => setOpen(open === it.id ? null : it.id)} />)}
         </View>
       ))}
-      {market ? <Txt size={12} color={t.faint}>※ 직전 거래일 종가 대비 변화예요. 지연·오차가 있을 수 있는 참고용 시세이고 투자 권유가 아니에요. 빨강은 상승, 파랑은 하락이에요.</Txt> : null}
+      {market ? <Txt size={12} color={t.faint}>※ 이 화면은 저장된 값이라 실시간이 아니에요. 하루 3번(06·12·18시 무렵) 갱신되고, 각 항목의 기준 시각이 그 값의 시세 시각이에요(한국 시간). 장이 닫혀 있으면 마지막 거래 값이에요. 직전 거래일 종가 대비 변화예요. 지연·오차가 있을 수 있는 참고용 시세이고 투자 권유가 아니에요. 빨강은 상승, 파랑은 하락이에요.</Txt> : null}
     </Screen>
   );
 }
