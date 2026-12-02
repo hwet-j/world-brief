@@ -121,8 +121,9 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
 
       {upcoming.length ? (
         <>
-          <SectionTitle>이번 주 주목</SectionTitle>
+          <SectionTitle>앞으로 예정된 일</SectionTitle>
           <Card style={{ gap: 8 }}>
+            <Txt size={12} color={t.faint}>지금 기사에 나온 일 중 앞으로 발표·시행될 날짜예요. 아직 일어나지 않은 일이에요.</Txt>
             {upcoming.map((w, i) => (
               <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
                 <Txt bold color={t.primary} style={{ width: 70 } as never}>{dateLabel(w.date)}</Txt>
