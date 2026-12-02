@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --test scripts/tests/tech.test.mjs
-      - run: node scripts/fetch-tech.mjs
+      - run: node scripts/probe-sites.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit
