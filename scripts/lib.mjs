@@ -7,8 +7,8 @@ export const EDITIONS_DIR = path.join(ROOT, 'data', 'editions');
 export const RAW_DIR = path.join(ROOT, 'data', 'raw');
 export const INDEX_PATH = path.join(ROOT, 'data', 'index.json');
 
-export const REGIONS = ['KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL'];
-export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'other'];
+export const REGIONS = ['KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
+export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'other'];
 export const CONFIDENCE = ['high', 'medium', 'low'];
 const ID_RE = /^\d{4}-\d{2}-\d{2}-(am|pm)$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

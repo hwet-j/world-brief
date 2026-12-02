@@ -25,7 +25,7 @@ test('타입이 틀린 값은 기본값, 잘못된 항목은 그 항목만 건�
   const p = parseEdition({
     id: 'x-am', date: '2026-11-27',
     regions: [
-      { code: 'KR', items: [{ id: 'a', title: 'ok', summary: 's', importance: 9, confidence: 'wow', topic: 'sports', tags: 'no', sources: 'no' }, 'bad', { id: 'b' }, { id: 'a', title: 'dup', summary: 'x' }] },
+      { code: 'KR', items: [{ id: 'a', title: 'ok', summary: 's', importance: 9, confidence: 'wow', topic: 'cooking', tags: 'no', sources: 'no' }, 'bad', { id: 'b' }, { id: 'a', title: 'dup', summary: 'x' }] },
       'broken', { name: '코드 없음', items: [] },
     ],
   });

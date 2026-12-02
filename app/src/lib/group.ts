@@ -1,12 +1,12 @@
 import type { Edition, Item, Prefs, Region, Topic } from './types';
 
 export const TOPIC_LABEL: Record<Topic, string> = {
-  politics: '정치', economy: '경제', society: '사회', world: '국제', tech: '기술', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', other: '기타',
+  politics: '정치', economy: '경제', society: '사회', world: '국제', tech: '기술', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', entertainment: '연예', game: '게임', sports: '스포츠', science: '과학', trivia: '잡학', viral: '화제', other: '기타',
 };
 export const TOPIC_ICON: Record<Topic, string> = {
-  politics: '🏛️', economy: '💹', society: '👥', world: '🌐', tech: '💻', security: '🛡️', energy: '⚡', climate: '🌡️', health: '🩺', culture: '🎭', other: '📌',
+  politics: '🏛️', economy: '💹', society: '👥', world: '🌐', tech: '💻', security: '🛡️', energy: '⚡', climate: '🌡️', health: '🩺', culture: '🎭', entertainment: '🎬', game: '🎮', sports: '⚽', science: '🔬', trivia: '💡', viral: '🔥', other: '📌',
 };
-export const TOPIC_ORDER: Topic[] = ['politics', 'economy', 'security', 'world', 'tech', 'energy', 'climate', 'society', 'health', 'culture', 'other'];
+export const TOPIC_ORDER: Topic[] = ['politics', 'economy', 'security', 'world', 'tech', 'energy', 'climate', 'society', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'other'];
 
 /** 중요도(높은 순) → 신뢰도 → 원래 순서 */
 export function sortItems(items: Item[]): Item[] {
@@ -32,7 +32,7 @@ export function orderRegions(regions: Region[], prefs: Pick<Prefs, 'hiddenRegion
 export const maxImportance = (r: Region): number => r.items.reduce((m, it) => Math.max(m, it.importance), 0);
 
 /** 설정 화면용: 알려진 모든 지역 코드(캐시된 회차들에서 모은 것 + 기본 목록) */
-export const DEFAULT_REGION_CODES = ['KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL'];
+export const DEFAULT_REGION_CODES = ['KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
 export function knownRegions(editions: Edition[]): { code: string; name: string; flag: string }[] {
   const m = new Map<string, { code: string; name: string; flag: string }>();
   for (const e of editions) for (const r of e.regions) if (!m.has(r.code)) m.set(r.code, { code: r.code, name: r.name, flag: r.flag });
