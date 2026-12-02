@@ -97,7 +97,7 @@ export function parseEdition(raw: unknown): Parsed<Edition> {
   return {
     value: {
       schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1, id, date,
-      slot: raw.slot === 'pm' ? 'pm' : 'am', generatedAt: str(raw.generatedAt, 40) ?? `${date}T00:00:00+09:00`,
+      slot: raw.slot === 'pm' || raw.slot === 'ev' ? raw.slot : 'am', generatedAt: str(raw.generatedAt, 40) ?? `${date}T00:00:00+09:00`,
       title: str(raw.title, 120) ?? `${date} 브리핑`,
       headline: arr(raw.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 6),
       regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions), worldFlow: parseFlow(raw.worldFlow, regions),
@@ -117,7 +117,7 @@ export function parseIndex(raw: unknown): Parsed<BriefIndex> {
     const date = typeof e.date === 'string' && DATE_RE.test(e.date) ? e.date : undefined;
     if (!id || !date) return void warnings.push(`목록 ${i + 1}: id/date 오류로 건너뜀`);
     editions.push({
-      id, date, slot: e.slot === 'pm' ? 'pm' : 'am', generatedAt: str(e.generatedAt, 40), title: str(e.title, 120) ?? id,
+      id, date, slot: e.slot === 'pm' || e.slot === 'ev' ? e.slot : 'am', generatedAt: str(e.generatedAt, 40), title: str(e.title, 120) ?? id,
       headline: arr(e.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 3),
       regions: arr(e.regions).map((c) => str(c, 12)).filter((c): c is string => !!c),
       itemCount: typeof e.itemCount === 'number' ? e.itemCount : 0, path: str(e.path, 200) ?? `data/editions/${id}.json`,

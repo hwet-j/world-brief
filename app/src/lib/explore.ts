@@ -1,7 +1,7 @@
 import { sortItems } from './group';
-import type { Edition, Item, Topic } from './types';
+import type { Edition, Item, Slot, Topic } from './types';
 
-export interface Ref { editionId: string; editionDate: string; slot: 'am' | 'pm'; regionCode: string; regionName: string; flag: string; item: Item }
+export interface Ref { editionId: string; editionDate: string; slot: Slot; regionCode: string; regionName: string; flag: string; item: Item }
 
 function* walk(editions: Edition[]): Generator<Ref> {
   for (const e of editions) for (const r of e.regions) for (const item of r.items) yield { editionId: e.id, editionDate: e.date, slot: e.slot, regionCode: r.code, regionName: r.name, flag: r.flag, item };

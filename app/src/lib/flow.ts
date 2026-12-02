@@ -1,6 +1,6 @@
-import type { Edition, FlowStage, Item, Region, Term } from './types';
+import type { Edition, FlowStage, Item, Region, Slot, Term } from './types';
 
-export interface FlowPoint { date: string; slot: 'am' | 'pm'; editionId: string; text: string }
+export interface FlowPoint { date: string; slot: Slot; editionId: string; text: string }
 export interface FlowStory {
   id: string; title: string; stage: FlowStage; summary: string; today: string;
   /** 가장 최근 회차의 관련 항목 */

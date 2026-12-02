@@ -1,13 +1,13 @@
 # 브리핑 데이터 스키마 (schemaVersion 1)
 
-회차 파일 `data/editions/<id>.json` (id = `YYYY-MM-DD-am` 또는 `YYYY-MM-DD-pm`, 한국 시간 기준 날짜).
+회차 파일 `data/editions/<id>.json` (id = `YYYY-MM-DD-am`·`-pm`·`-ev`, 한국 시간 기준 날짜).
 
 ```jsonc
 {
   "schemaVersion": 1,
   "id": "2026-11-27-am",
   "date": "2026-11-27",                    // KST 날짜
-  "slot": "am",                            // am(아침 6시 회차) | pm(저녁 6시 회차)
+  "slot": "am",                            // am(아침 6시 무렵) | pm(오후 12시 무렵) | ev(저녁 6시 무렵)
   "generatedAt": "2026-11-27T07:15:00+09:00",
   "title": "11월 27일 아침 브리핑",
   "headline": ["핵심 한 줄", "핵심 한 줄", "핵심 한 줄"],   // 3~5개, 각 120자 이하

@@ -31,7 +31,10 @@ test('회차 객체가 스키마 검증을 통과한다 (KST 날짜·슬롯)', (
   assert.deepEqual(validateEdition(ed, ed.id), []);
   assert.equal(ed.regions.length, 3);
   assert.equal(ed.regions[0].items.length, 7); // KR 은 최대 12개라 가진 7개 전부
-  const pm = buildEdition({ KR: mk('KR', 1), US: mk('US', 1), GB: mk('GB', 1) }, new Date('2026-11-28T09:40:00Z')); // KST 18:40
+  const ev = buildEdition({ KR: mk('KR', 1), US: mk('US', 1), GB: mk('GB', 1) }, new Date('2026-11-28T09:40:00Z')); // KST 18:40
+  assert.equal(ev.id, '2026-11-28-ev');
+  assert.deepEqual(validateEdition(ev, ev.id), []);
+  const pm = buildEdition({ KR: mk('KR', 1), US: mk('US', 1), GB: mk('GB', 1) }, new Date('2026-11-28T03:40:00Z')); // KST 12:40
   assert.equal(pm.id, '2026-11-28-pm');
   assert.deepEqual(validateEdition(pm, pm.id), []);
 });

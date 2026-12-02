@@ -1,4 +1,5 @@
 /** 앱이 쓰는 브리핑 데이터 형태 (원본 스키마: 저장소 docs/schema.md). 알 수 없는 필드는 파서가 버린다 */
+export type Slot = 'am' | 'pm' | 'ev';
 export type Topic = 'politics' | 'economy' | 'society' | 'world' | 'tech' | 'security' | 'energy' | 'climate' | 'health' | 'culture' | 'entertainment' | 'game' | 'sports' | 'science' | 'trivia' | 'viral' | 'career' | 'data' | 'money' | 'policy' | 'other';
 export type Confidence = 'high' | 'medium' | 'low';
 
@@ -17,7 +18,7 @@ export interface Item {
 export interface Region { code: string; name: string; flag: string; summary: string; items: Item[] }
 export interface Watch { date: string; title: string; region?: string }
 export interface Edition {
-  schemaVersion: number; id: string; date: string; slot: 'am' | 'pm'; generatedAt: string; title: string;
+  schemaVersion: number; id: string; date: string; slot: Slot; generatedAt: string; title: string;
   headline: string[]; regions: Region[]; watchlist: Watch[]; notes?: string;
   /** 어제와 이어서 본 오늘의 흐름 ("어제는 …, 오늘은 …") */
   recap?: string;
@@ -30,7 +31,7 @@ export type FlowStage = 'new' | 'ongoing' | 'cooling';
 /** 며칠에 걸쳐 이어지는 큰 이야기. 같은 id 를 회차마다 이어 쓰면 앱이 날짜별 타임라인으로 쌓는다 */
 export interface WorldFlow { id: string; title: string; stage: FlowStage; summary: string; today: string; items: string[] }
 export interface Theme { title: string; summary: string; items: string[] }
-export interface IndexEntry { id: string; date: string; generatedAt?: string; slot: 'am' | 'pm'; title: string; headline: string[]; regions: string[]; itemCount: number; path: string }
+export interface IndexEntry { id: string; date: string; generatedAt?: string; slot: Slot; title: string; headline: string[]; regions: string[]; itemCount: number; path: string }
 export interface BriefIndex { schemaVersion: number; updatedAt: string; latest: string | null; editions: IndexEntry[] }
 
 export interface Parsed<T> { value: T | null; warnings: string[]; futureSchema: boolean }
