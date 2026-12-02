@@ -5,6 +5,7 @@ import { allCachedEditionJson, cacheDb, cacheSize, clearEditionCache, clearToken
 import { loadEdition, pruneCache, syncIndex } from './lib/cache';
 import { makeBookmark } from './lib/share';
 import { parseMarket, type Market } from './lib/market';
+import { RELEASES_API, hasNewer, latestApk, ownBuildNumber, type LatestApk } from './lib/update';
 import { parseTech, type Tech } from './lib/tech';
 import { parseEdition, parseIndex } from './lib/parse';
 import { fetchJson, type Src } from './lib/source';
@@ -20,6 +21,7 @@ interface Ctx {
   editions: Edition[]; latest: Edition | null; status: Status;
   hasNew: boolean; markSeen(): void;
   market: Market | null; tech: Tech | null;
+  newerApk: LatestApk | null; checkUpdate(): Promise<LatestApk | null>;
   refresh(opts?: { force?: boolean }): Promise<void>;
   getEdition(id: string): Promise<Edition | null>;
   bookmarks: Bookmark[]; isBookmarked(editionId: string, itemId: string): boolean;
@@ -42,6 +44,16 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
   const [seen, setSeen] = useState<string | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
   const [tech, setTech] = useState<Tech | null>(null);
+  const [newerApk, setNewerApk] = useState<LatestApk | null>(null);
+  const checkUpdate = useCallback(async (): Promise<LatestApk | null> => {
+    try {
+      const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return null;
+      const latest = latestApk(await res.json());
+      setNewerApk(hasNewer(ownBuildNumber(), latest) ? latest : null);
+      return latest;
+    } catch { return null; }
+  }, []);
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [status, setStatus] = useState<Status>({ refreshing: false, offline: false, fetchedAt: null, futureSchema: false, warnings: [] });
   const prefsRef = useRef(prefs);
@@ -57,6 +69,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
     busy.current = true;
     setStatus((s) => ({ ...s, refreshing: true }));
     try {
+      checkUpdate();
       // 시세(환율·주가): 실패해도 저장해 둔 값을 계속 보여 준다
       fetchJson(fetchAdapter, src(), 'data/market.json').then(async (m) => {
         if (m.status !== 'ok') return;
@@ -95,7 +108,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
     } finally {
       busy.current = false;
     }
-  }, [src]);
+  }, [src, checkUpdate]);
 
   // 시작: 저장된 설정·캐시를 먼저 읽고(오프라인에서도 바로 보이도록), 오래됐으면 갱신
   useEffect(() => {
@@ -132,7 +145,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
   const hasNew = !!index?.latest && index.latest !== seen;
 
   const value = useMemo<Ctx>(() => ({
-    ready, prefs, hasToken: !!token, market, tech, index, editions, latest, status, hasNew, refresh, bookmarks,
+    ready, prefs, hasToken: !!token, market, tech, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks,
     async setPrefs(p) { const n = { ...prefsRef.current, ...p }; setPrefsState(n); prefsRef.current = n; await savePrefs(n); },
     async setToken(t) { await storeToken(t); setTokenState(t.trim()); tokenRef.current = t.trim(); },
     async removeToken() { await clearToken(); setTokenState(null); tokenRef.current = null; },
@@ -162,7 +175,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
     async removeBookmark(key) { await deleteBookmark(key); setBookmarks((b) => b.filter((x) => x.key !== key)); },
     cache: cacheSize,
     async clearCache() { await clearEditionCache(); setEdMap(new Map()); setIndex(null); indexRef.current = null; setStatus((s) => ({ ...s, fetchedAt: null })); await refresh({ force: true }); },
-  }), [ready, prefs, token, market, tech, index, editions, latest, status, hasNew, refresh, bookmarks, edMap, src]);
+  }), [ready, prefs, token, market, tech, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks, edMap, src]);
 
   return <C.Provider value={value}>{children}</C.Provider>;
 }

@@ -24,6 +24,7 @@ const mockStore = {
   toggleBookmark: jest.fn(async () => true), setNote: jest.fn(), removeBookmark: jest.fn(),
   market: null as import('../src/lib/market').Market | null,
   tech: null as import('../src/lib/tech').Tech | null,
+  newerApk: null as import('../src/lib/update').LatestApk | null, checkUpdate: jest.fn(async () => ({ n: 20, tag: 'apk-20', apkUrl: 'https://github.com/hwet-j/world-brief/releases/download/apk-20/world-brief-20.apk', page: 'https://github.com/hwet-j/world-brief/releases/tag/apk-20', publishedAt: null })),
   cache: jest.fn(async () => ({ editions: 3, bytes: 20_000 })), clearCache: jest.fn(async () => {}),
 };
 
@@ -39,6 +40,7 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({})) }));
 jest.mock('expo-notifications', () => ({ AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DAILY: 'daily' } }));
 jest.mock('expo-sqlite', () => ({}));
+jest.mock('expo-linking', () => ({ openURL: jest.fn(async () => true) }));
 jest.mock('expo-secure-store', () => ({}));
 
 const render = async (el: React.ReactElement) => {
@@ -197,4 +199,17 @@ test('엔지니어: 없으면 안내, 있으면 버전·공고 동향(3년차 �
   await press(r, '전체');
   expect(text(r)).toContain('95%');
   mockStore.tech = null;
+});
+
+test('설정: 앱 업데이트 섹션에서 새 버전을 확인하고 APK 받기 버튼을 누를 수 있다', async () => {
+  const Settings = require('../src/app/(tabs)/settings').default;
+  const Linking = require('expo-linking');
+  const r = await render(<Settings />);
+  expect(text(r)).toContain('앱 업데이트');
+  expect(text(r)).toContain('아직 확인하지 않았어요');
+  await press(r, '새 버전 확인');
+  expect(mockStore.checkUpdate).toHaveBeenCalled();
+  expect(text(r)).toContain('빌드 #20');
+  await press(r, '최신 APK 받기');
+  expect(Linking.openURL).toHaveBeenCalledWith('https://github.com/hwet-j/world-brief/releases/download/apk-20/world-brief-20.apk');
 });
