@@ -18,3 +18,12 @@ export function dateLabel(date: string, now: Date = new Date()): string {
   return `${y === now.getFullYear() ? '' : `${y}년 `}${m}월 ${d}일 (${wd})`;
 }
 export const slotLabel = (slot: 'am' | 'pm' | 'ev') => (slot === 'am' ? '아침' : slot === 'pm' ? '오후' : '저녁');
+
+/** ISO 시각 → '12/02 (수) 15:30' (한국 시간 고정, 기기 시간대와 무관). 해석 못 하면 '' */
+export function kstStamp(iso: string | null | undefined): string {
+  const ms = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(ms)) return '';
+  const k = new Date(ms + 9 * 3_600_000);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(k.getUTCMonth() + 1)}/${p(k.getUTCDate())} (${WD[k.getUTCDay()]}) ${p(k.getUTCHours())}:${p(k.getUTCMinutes())}`;
+}

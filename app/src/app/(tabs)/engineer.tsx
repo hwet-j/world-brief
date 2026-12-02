@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { ItemCard } from '../../components/ItemCard';
 import { Screen } from '../../components/Screen';
 import { Badge, Button, Card, Chip, Empty, SectionTitle, Txt, useUi } from '../../components/ui';
-import { relative } from '../../lib/time';
+import { kstStamp } from '../../lib/time';
 import type { SkillStat } from '../../lib/tech';
 import { useBrief } from '../../store';
 
@@ -42,7 +42,7 @@ export default function Engineer() {
   const hasKr = !!jobs && jobs.krMidSample > 0;
 
   return (
-    <Screen title="엔지니어" subtitle={tech?.updatedAt ? `Databricks·Spark·AWS·Azure 소식과 공고 동향 · ${relative(tech.updatedAt)} 업데이트` : '데이터 엔지니어를 위한 소식과 공고 동향'} onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
+    <Screen title="엔지니어" subtitle={tech?.updatedAt ? `Databricks·Spark·AWS·Azure 소식과 공고 동향 · 수집 ${kstStamp(tech.updatedAt)}` : '데이터 엔지니어를 위한 소식과 공고 동향'} onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
       {!tech && !de ? <Empty icon="construct-outline" title="아직 엔지니어 정보가 없어요" hint="당겨서 새로고침해 보세요. 도구 버전과 공고 동향은 하루 3번 갱신돼요." /> : null}
 
       {de ? (
