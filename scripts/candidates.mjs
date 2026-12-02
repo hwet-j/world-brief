@@ -9,6 +9,7 @@ const QUOTA = {
   KR: { politics: 10, economy: 10, tech: 6, society: 5, world: 6 },
   US: { politics: 10, economy: 10, tech: 10, world: 6, society: 2 },
   PICK: { data: 10, career: 5, money: 8, policy: 6, tech: 4 },
+  DE: { release: 14, data: 12 },
   JP: { world: 4, economy: 4, tech: 3 },
   GB: { world: 4, economy: 4, tech: 3 },
   CN: { world: 4, economy: 4, tech: 3 },

@@ -10,7 +10,8 @@ import { pickCandidates } from './candidates.mjs';
 import { buildEdition, extractLead, parseFeed } from './rss.mjs';
 
 // topic: politics|economy|tech|society|world|culture. 접속·형식 오류가 나는 피드는 건너뛴다 (로그에 남음)
-const f = (source, lang, topic, url) => ({ source, lang, topic, url });
+const f = (source, lang, topic, url, grep) => ({ source, lang, topic, url, ...(grep ? { grep } : {}) });
+const DE_RE = /spark|databricks|delta lake|iceberg|hudi|airflow|dbt\b|kafka|flink|snowflake|redshift|athena|glue|emr\b|lake formation|kinesis|msk\b|s3 tables|fabric|synapse|data factory|event hubs|stream analytics|unity catalog|lakehouse|data warehouse|data lake|etl|elt|pipeline|trino|duckdb|polars|bigquery|dataflow|dagster|데이터 ?엔지니어|데이터 ?파이프라인|데이터 ?레이크|웨어하우스/i;
 const REGION_FEEDS = {
   KR: { name: '대한민국', flag: '🇰🇷', feeds: [
     f('연합뉴스', 'ko', 'politics', 'https://www.yna.co.kr/rss/politics.xml'),
@@ -125,6 +126,36 @@ const REGION_FEEDS = {
     f('SCMP', 'en', 'tech', 'https://www.scmp.com/rss/36/feed'),
     f('Focus Taiwan', 'en', 'world', 'https://focustaiwan.tw/rss/aall.xml'),
   ] },
+  DE: { name: '데이터 엔지니어링', flag: '🛠️', feeds: [
+    // 클라우드·도구의 신기능·버전 소식과 엔지니어 글. grep 이 있으면 제목·소개문에 키워드가 있는 글만 남긴다.
+    f('AWS What\'s New', 'en', 'release', 'https://aws.amazon.com/about-aws/whats-new/recent/feed/', DE_RE),
+    f('AWS Big Data', 'en', 'data', 'https://aws.amazon.com/blogs/big-data/feed/'),
+    f('Azure 업데이트', 'en', 'release', 'https://www.microsoft.com/releasecommunications/api/v2/azure/rss', DE_RE),
+    f('Microsoft Fabric', 'en', 'release', 'https://blog.fabric.microsoft.com/en-us/blog/feed/'),
+    f('Azure Data', 'en', 'data', 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureDataBlog'),
+    f('Databricks', 'en', 'release', 'https://www.databricks.com/feed'),
+    f('Databricks 릴리스 노트', 'en', 'release', 'https://docs.databricks.com/aws/en/feed.xml'),
+    f('Snowflake', 'en', 'release', 'https://www.snowflake.com/en/blog/feed/'),
+    f('Google Cloud Data', 'en', 'release', 'https://cloudblog.withgoogle.com/products/data-analytics/rss/'),
+    f('Apache Spark', 'en', 'release', 'https://spark.apache.org/news/rss.xml'),
+    f('GitHub spark', 'en', 'release', 'https://github.com/apache/spark/releases.atom'),
+    f('GitHub iceberg', 'en', 'release', 'https://github.com/apache/iceberg/releases.atom'),
+    f('GitHub airflow', 'en', 'release', 'https://github.com/apache/airflow/releases.atom'),
+    f('GitHub delta', 'en', 'release', 'https://github.com/delta-io/delta/releases.atom'),
+    f('GitHub dbt-core', 'en', 'release', 'https://github.com/dbt-labs/dbt-core/releases.atom'),
+    f('Data Engineering Weekly', 'en', 'data', 'https://www.dataengineeringweekly.com/feed'),
+    f('Seattle Data Guy', 'en', 'data', 'https://seattledataguy.substack.com/feed'),
+    f('Start Data Engineering', 'en', 'data', 'https://www.startdataengineering.com/index.xml'),
+    f('Medium 데이터엔지니어링', 'en', 'data', 'https://medium.com/feed/tag/data-engineering'),
+    f('dev.to', 'en', 'data', 'https://dev.to/feed/tag/dataengineering'),
+    f('Hacker News', 'en', 'data', 'https://hnrss.org/newest?points=60&count=50', DE_RE),
+    f('Reddit r/dataengineering', 'en', 'data', 'https://www.reddit.com/r/dataengineering/top/.rss?t=day'),
+    f('카카오 테크', 'ko', 'data', 'https://tech.kakao.com/feed/', DE_RE),
+    f('네이버 D2', 'ko', 'data', 'https://d2.naver.com/d2.atom', DE_RE),
+    f('토스 테크', 'ko', 'data', 'https://toss.tech/rss.xml', DE_RE),
+    f('당근 테크', 'ko', 'data', 'https://medium.com/feed/daangn', DE_RE),
+    f('올리브영 테크', 'ko', 'data', 'https://oliveyoung.tech/rss.xml', DE_RE),
+  ] },
   BUZZ: { name: '세상 이야기', flag: '🎲', feeds: [
     // 화제·가십·연예·게임·스포츠·과학·잡학. 접속이 안 되는 피드는 건너뛴다.
     f('연합뉴스', 'ko', 'entertainment', 'https://www.yna.co.kr/rss/entertainment.xml'),
@@ -215,7 +246,8 @@ async function collect() {
     const seen = new Set();
     await Promise.all(r.feeds.map(async (fd) => {
       try {
-        const got = parseFeed(await fetchText(fd.url), PER_FEED);
+        let got = parseFeed(await fetchText(fd.url), fd.grep ? 60 : PER_FEED);
+        if (fd.grep) got = got.filter((g) => fd.grep.test(`${g.title} ${g.description}`)).slice(0, PER_FEED);
         console.log(`${code} ${fd.source}/${fd.topic}: ${got.length}건`);
         return got.map((g) => ({ ...g, source: fd.source, lang: fd.lang, topic: fd.topic }));
       } catch (e) {

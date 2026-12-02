@@ -10,8 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EDITIONS_DIR, REGIONS, SLOT_NAME, TOPICS, slotOfKstHour, validateEdition } from './lib.mjs';
 
-const TOPIC_LABEL = { politics: '정치', economy: '경제', society: '사회', world: '국제', tech: 'IT·과학', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', entertainment: '연예', game: '게임', sports: '스포츠', science: '과학', trivia: '잡학', viral: '화제', career: '커리어', data: '데이터', money: '재테크', policy: '제도·정책', other: '기타' };
-const REGION_META = { KR: { name: '대한민국', flag: '🇰🇷' }, US: { name: '미국', flag: '🇺🇸' }, BUZZ: { name: '세상 이야기', flag: '🎲' }, PICK: { name: '나를 위한 정보', flag: '🎯' }, JP: { name: '일본', flag: '🇯🇵' }, GB: { name: '영국', flag: '🇬🇧' }, CN: { name: '중국·대만·홍콩', flag: '🇨🇳' } };
+const TOPIC_LABEL = { politics: '정치', economy: '경제', society: '사회', world: '국제', tech: 'IT·과학', security: '안보', energy: '에너지', climate: '기후', health: '보건', culture: '문화', entertainment: '연예', game: '게임', sports: '스포츠', science: '과학', trivia: '잡학', viral: '화제', career: '커리어', data: '데이터', money: '재테크', policy: '제도·정책', release: '신기능·버전', job: '채용', other: '기타' };
+const REGION_META = { KR: { name: '대한민국', flag: '🇰🇷' }, US: { name: '미국', flag: '🇺🇸' }, BUZZ: { name: '세상 이야기', flag: '🎲' }, PICK: { name: '나를 위한 정보', flag: '🎯' }, DE: { name: '데이터 엔지니어링', flag: '🛠️' }, JP: { name: '일본', flag: '🇯🇵' }, GB: { name: '영국', flag: '🇬🇧' }, CN: { name: '중국·대만·홍콩', flag: '🇨🇳' } };
 
 export function compose(cands, picks, now = new Date()) {
   const kst = new Date(now.getTime() + 9 * 3_600_000);

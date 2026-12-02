@@ -7,8 +7,8 @@ export const EDITIONS_DIR = path.join(ROOT, 'data', 'editions');
 export const RAW_DIR = path.join(ROOT, 'data', 'raw');
 export const INDEX_PATH = path.join(ROOT, 'data', 'index.json');
 
-export const REGIONS = ['PICK', 'KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
-export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'other'];
+export const REGIONS = ['PICK', 'DE', 'KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
+export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'release', 'job', 'other'];
 /** 한국 시각 → 회차 슬롯: 10시 전 am(아침), 15시 전 pm(오후), 이후 ev(저녁). 늦은 밤은 따로 돌리지 않는다 */
 export const slotOfKstHour = (h) => (h < 10 ? 'am' : h < 15 ? 'pm' : 'ev');
 export const SLOT_NAME = { am: '아침', pm: '오후', ev: '저녁' };

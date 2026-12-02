@@ -1,0 +1,37 @@
+name: Fetch tech
+# 데이터 엔지니어링 도구의 최신 버전·채용 동향을 모아 data/tech.json 에 올린다 (AI·API 비용 없음).
+# 하루 3회: 한국 시간 06:08, 12:08, 18:08 (UTC 21:08, 03:08, 09:08)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8 21 * * *'
+    - cron: '8 3 * * *'
+    - cron: '8 9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test scripts/tests/tech.test.mjs
+      - run: node scripts/fetch-tech.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then echo "변경 없음"; exit 0; fi
+          git config user.name "정회창"
+          git config user.email "81364742+hwet-j@users.noreply.github.com"
+          git add -A data
+          git commit -m "data: 도구 버전·채용 동향 갱신 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
