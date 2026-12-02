@@ -97,7 +97,7 @@ export default function Engineer() {
               ))}
             </View>
           ) : null}
-          <Txt size={12} color={t.faint}>{hasKr ? '※ 국내(원티드·점핏)와 해외·원격 공고를 함께 분석해요. 표본이 작아 경향 참고용이에요.' : '※ 해외·원격 공고 위주의 표본이라 국내 시장과 다를 수 있어요.'}</Txt>
+          <Txt size={12} color={t.faint}>{hasKr ? '※ 국내(점핏)와 해외·원격 공고를 함께 분석해요. 표본이 작아 경향 참고용이에요.' : '※ 해외·원격 공고 위주의 표본이라 국내 시장과 다를 수 있어요.'}</Txt>
         </View>
       ) : null}
     </Screen>

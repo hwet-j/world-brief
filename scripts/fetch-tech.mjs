@@ -102,7 +102,7 @@ async function collectPosts() {
   const tasks = [
     ['Remotive', async () => { const j = await getJson('https://remotive.com/api/remote-jobs?search=data%20engineer&limit=100'); for (const x of j.jobs ?? []) add('Remotive', x.title, x.company_name, x.url, clean(x.description), (x.publication_date ?? '').slice(0, 10)); }],
     ['RemoteOK', async () => { const j = await getJson('https://remoteok.com/api'); for (const x of j.slice?.(1) ?? []) add('RemoteOK', x.position ?? '', x.company ?? '', x.url, clean(`${x.description ?? ''} ${(x.tags ?? []).join(' ')}`), (x.date ?? '').slice(0, 10)); }],
-    // 국내 공고: 각 사이트의 공개 목록 화면이 쓰는 조회 주소를 가볍게(하루 3회, 소량) 읽는다. 형식이 바뀌면 건너뛴다.
+    // 국내 공고: 점핏의 공개 목록 조회 주소를 가볍게(하루 3회, 1건 요청) 읽는다. 형식이 바뀌면 건너뛴다. (원티드는 접근을 막아(403) 쓰지 않는다)
     ['점핏', async () => {
       const j = await getJson('https://jumpit-api.saramin.co.kr/api/positions?keyword=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4&sort=rsp_rate&page=1', krHead);
       const list = j?.result?.positions ?? [];
@@ -111,18 +111,6 @@ async function collectPosts() {
         const stacks = Array.isArray(x.techStacks) ? x.techStacks.join(' ') : '';
         const years = Number.isFinite(x.minCareer) ? x.minCareer : null;
         add('점핏', x.title ?? '', x.companyName ?? '', `https://jumpit.saramin.co.kr/position/${x.id}`, `${stacks} ${x.title ?? ''}`, (x.closedAt ?? '').slice(0, 10), { trusted: true, kr: true, years });
-      }
-    }],
-    ['원티드', async () => {
-      const h = { ...krHead, 'wanted-user-country': 'KR', 'wanted-user-language': 'ko' };
-      const j = await getJson('https://www.wanted.co.kr/api/v4/jobs?country=kr&tag_type_ids=655&job_sort=job.latest_order&locations=all&years=-1&limit=20&offset=0', h);
-      const list = j?.data ?? [];
-      if (!Array.isArray(list) || !list.length) throw new Error(`형식 확인 필요: ${Object.keys(j ?? {}).join(',')}`);
-      for (const x of list.slice(0, 20)) {
-        let text = '';
-        try { const d = await getJson(`https://www.wanted.co.kr/api/v4/jobs/${x.id}`, h); const dt = d?.job?.detail ?? {}; text = clean(`${dt.main_tasks ?? ''} ${dt.requirements ?? ''} ${dt.preferred_points ?? ''} ${dt.intro ?? ''}`); } catch { /* 상세를 못 받으면 제목만 */ }
-        add('원티드', x.position ?? '', x.company?.name ?? '', `https://www.wanted.co.kr/wd/${x.id}`, text, '', { trusted: true, kr: true });
-        await new Promise((r) => setTimeout(r, 400)); // 천천히
       }
     }],
     ['Arbeitnow', async () => { const j = await getJson('https://www.arbeitnow.com/api/job-board-api'); for (const x of j.data ?? []) add('Arbeitnow', x.title ?? '', x.company_name ?? '', x.url, clean(x.description), x.created_at ? new Date(x.created_at * 1000).toISOString().slice(0, 10) : ''); }],
