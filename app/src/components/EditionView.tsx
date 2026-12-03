@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { dateLabel, relative, slotLabel } from '../lib/time';
 import { orderRegions, sortItems, TOPIC_ICON, TOPIC_LABEL } from '../lib/group';
-import type { Edition, IndexEntry, Item, Region, Topic } from '../lib/types';
+import type { Edition, ExplainLevel, Explainer, IndexEntry, Item, Region, Topic } from '../lib/types';
 import { dateOnly } from '../lib/misc';
 import { useBrief } from '../store';
 import { ItemCard } from './ItemCard';
@@ -23,6 +23,57 @@ export function previousDays(index: { editions: IndexEntry[] } | null | undefine
   return [...byDate.values()].slice(0, days);
 }
 
+const LEVEL: Record<ExplainLevel, { label: string; tone: 'warn' | 'primary' | 'plain' }> = { must: { label: '꼭 알아두면 좋아요', tone: 'warn' }, good: { label: '알면 도움돼요', tone: 'primary' }, fyi: { label: '참고만 해요', tone: 'plain' } };
+
+/** 아주 쉬운 해설: 무슨 일이었는지 · 알아두면 좋은 것 · 어디에 영향을 주는지를 항목마다 풀어서 보여 준다 */
+function ExplainerCard({ ex, onShowItems }: { ex: Explainer; onShowItems: (ids: string[]) => void }) {
+  const { t } = useUi();
+  const [open, setOpen] = useState<string | null>(ex.sections[0]?.id ?? null);
+  return (
+    <View style={{ gap: 8 }}>
+      <SectionTitle>📖 {ex.title}</SectionTitle>
+      <Card style={{ gap: 6 }}>
+        <Txt>{ex.lead}</Txt>
+      </Card>
+      {ex.sections.map((s) => {
+        const isOpen = open === s.id;
+        const lv = LEVEL[s.level ?? 'good'];
+        return (
+          <Card key={s.id} style={{ gap: 10 }} onPress={() => setOpen(isOpen ? null : s.id)} label={`${s.heading} ${isOpen ? '접기' : '자세히 보기'}`}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Txt size={16} bold style={{ flex: 1 } as never}>{s.heading}</Txt>
+              <Badge label={lv.label} tone={lv.tone} />
+            </View>
+            {isOpen ? (
+              <View style={{ gap: 12 }}>
+                <View style={{ gap: 3 }}>
+                  <Txt size={13} bold color={t.primary}>🧩 무슨 일이에요?</Txt>
+                  <Txt>{s.happened}</Txt>
+                </View>
+                <View style={{ gap: 3 }}>
+                  <Txt size={13} bold color={t.primary}>💡 알아두면 좋아요</Txt>
+                  <Txt>{s.toKnow}</Txt>
+                </View>
+                <View style={{ gap: 5 }}>
+                  <Txt size={13} bold color={t.primary}>🎯 어디에 영향을 줄까요?</Txt>
+                  {s.impact.map((m, i) => (
+                    <View key={i} style={{ flexDirection: 'row', gap: 8 }}>
+                      <Txt size={14} bold style={{ width: 84 } as never}>{m.area}</Txt>
+                      <Txt size={14} color={t.sub} style={{ flex: 1 } as never}>{m.text}</Txt>
+                    </View>
+                  ))}
+                </View>
+                {s.items.length ? <Button title={`관련 소식 ${s.items.length}건 보기`} kind="soft" onPress={() => onShowItems(s.items)} /> : null}
+              </View>
+            ) : <Txt size={13} color={t.faint}>눌러서 풀이를 펼쳐 보세요</Txt>}
+          </Card>
+        );
+      })}
+      {ex.closing ? <Txt size={14} color={t.sub}>{ex.closing}</Txt> : null}
+    </View>
+  );
+}
+
 interface Row { item: Item; region: Pick<Region, 'code' | 'name' | 'flag'> }
 
 /** 한 회차의 화면: 오늘의 핵심 → 큰 흐름 → 어제와 이어서 → 소식 목록(분야·나라로 거르기) → 이번 주 주목 */
@@ -33,6 +84,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
   const [topic, setTopic] = useState<Topic | null>(null);
   const [all, setAll] = useState(false);
   const [themeIdx, setThemeIdx] = useState<number | null>(null);
+  const [focusIds, setFocusIds] = useState<string[] | null>(null);
   const regions = orderRegions(edition.regions, prefs);
   const rows: Row[] = useMemo(() => {
     const picked = regions.filter((r) => !region || r.code === region);
@@ -46,7 +98,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
     for (const r of rows) m.set(r.item.topic, (m.get(r.item.topic) ?? 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [rows]);
-  const themeIds = themeIdx !== null ? new Set(edition.themes[themeIdx]?.items ?? []) : null;
+  const themeIds = focusIds ? new Set(focusIds) : themeIdx !== null ? new Set(edition.themes[themeIdx]?.items ?? []) : null;
   const filtered = rows.filter((r) => (!topic || r.item.topic === topic) && (!themeIds || themeIds.has(r.item.id)));
   const shown = all ? filtered : filtered.slice(0, FIRST_PAGE);
   const upcoming = edition.watchlist.filter((w) => w.date >= dateOnly(edition.generatedAt, edition.date)).sort((a, b) => a.date.localeCompare(b.date));
@@ -73,11 +125,13 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
         </Card>
       ) : null}
 
+      {edition.explainer ? <ExplainerCard ex={edition.explainer} onShowItems={(ids) => { setFocusIds(ids); setThemeIdx(null); setTopic(null); setRegion(null); setAll(true); }} /> : null}
+
       {edition.themes.length ? (
         <View style={{ gap: 8 }}>
           <SectionTitle>오늘의 큰 흐름</SectionTitle>
           {edition.themes.map((th, i) => (
-            <Card key={th.title} style={{ gap: 6 }} onPress={() => { setThemeIdx(themeIdx === i ? null : i); setTopic(null); setRegion(null); setAll(true); }} label={`${th.title} 관련 소식 보기`}>
+            <Card key={th.title} style={{ gap: 6 }} onPress={() => { setFocusIds(null); setThemeIdx(themeIdx === i ? null : i); setTopic(null); setRegion(null); setAll(true); }} label={`${th.title} 관련 소식 보기`}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Txt size={16} bold style={{ flex: 1 } as never}>{th.title}</Txt>
                 <Badge label={themeIdx === i ? '보는 중' : `소식 ${th.items.length}건`} tone={themeIdx === i ? 'primary' : 'plain'} />
@@ -102,7 +156,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
       ) : null}
 
       <View style={{ gap: 8 }}>
-        <SectionTitle right={themeIdx !== null ? <Txt size={13} bold color={t.primary} onPress={() => setThemeIdx(null)}>흐름 보기 해제</Txt> : undefined}>{themeIdx !== null ? edition.themes[themeIdx]?.title : '오늘의 소식'}</SectionTitle>
+        <SectionTitle right={focusIds || themeIdx !== null ? <Txt size={13} bold color={t.primary} onPress={() => { setThemeIdx(null); setFocusIds(null); }}>모두 보기</Txt> : undefined}>{focusIds ? '해설과 관련된 소식' : themeIdx !== null ? edition.themes[themeIdx]?.title : '오늘의 소식'}</SectionTitle>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           <Chip label={`전체 ${rows.length}`} on={topic === null} onPress={() => { setTopic(null); setAll(false); }} />
           {topics.map(([tp, n]) => <Chip key={tp} icon={TOPIC_ICON[tp]} label={`${TOPIC_LABEL[tp]} ${n}`} on={topic === tp} onPress={() => { setTopic(topic === tp ? null : tp); setAll(false); }} />)}

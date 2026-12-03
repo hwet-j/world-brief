@@ -52,3 +52,17 @@ test('배경·큰 흐름(themes): key 로 항목을 묶고, 없는 key 는 오�
   p2.themes[0].keys.push('없음');
   assert.throws(() => compose(cands, p2, new Date('2026-11-28T10:00:00Z')), /없음/);
 });
+
+test('해설(explainer): keys 를 항목 id 로 바꿔 넣고 스키마 검증 통과', () => {
+  const raw = { id: '2026-11-28-am', regions: { KR: { items: [
+    { title: 'A', summary: '충분히 긴 요약 문장이에요 여기에 있어요.', link: 'https://e.com/1', source: 'S', lang: 'ko', topic: 'politics', description: 'x', publishedAt: '2026-11-28' },
+    { title: 'B', summary: '충분히 긴 요약 문장이에요 여기에 있어요.', link: 'https://e.com/2', source: 'S2', lang: 'ko', topic: 'economy', description: 'y', publishedAt: '2026-11-28' },
+  ] } } };
+  const cands = { id: raw.id, regions: { KR: raw.regions.KR.items } };
+  const picks = { headline: ['하나', '둘', '셋'], regions: { KR: { summary: '요약', items: [{ refs: ['KR0'], key: 'a', title: 'A', summary: '충분히 긴 요약 문장이에요 여기에 있어요.', importance: 2 }] } },
+    explainer: { title: '쉽게', lead: '정리', sections: [{ id: 's1', heading: 'H', happened: 'h', toKnow: 'k', impact: [{ area: '지갑', text: 't' }], keys: ['a'] }], closing: '끝' } };
+  const ed = compose(cands, picks, new Date('2026-11-28T00:00:00Z'));
+  assert.deepEqual(ed.explainer.sections[0].items, ['kr-1']);
+  assert.deepEqual(validateEdition(ed, ed.id), []);
+  assert.throws(() => compose(cands, { ...picks, explainer: { ...picks.explainer, sections: [{ ...picks.explainer.sections[0], keys: ['zz'] }] } }, new Date()), /key zz/);
+});

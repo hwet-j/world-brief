@@ -1,4 +1,4 @@
-import type { BriefIndex, Confidence, Edition, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch, WorldFlow } from './types';
+import type { BriefIndex, Confidence, Edition, ExplainImpact, ExplainSection, Explainer, IndexEntry, Item, Parsed, Region, Source, Term, Theme, Topic, Watch, WorldFlow } from './types';
 
 export const TOPICS: Topic[] = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'release', 'job', 'other'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
@@ -65,6 +65,24 @@ function parseThemes(raw: unknown, regions: Region[]): Theme[] {
   }).filter((t): t is Theme => !!t).slice(0, 6);
 }
 
+function parseExplainer(raw: unknown, regions: Region[]): Explainer | undefined {
+  if (!isObj(raw)) return undefined;
+  const ids = new Set(regions.flatMap((r) => r.items.map((i) => i.id)));
+  const sections = arr(raw.sections).map((s): ExplainSection | null => {
+    if (!isObj(s)) return null;
+    const heading = str(s.heading, 80);
+    const happened = str(s.happened, 800);
+    const toKnow = str(s.toKnow, 800);
+    const impact = arr(s.impact).flatMap((m): ExplainImpact[] => { if (!isObj(m)) return []; const area = str(m.area, 20); const text = str(m.text, 300); return area && text ? [{ area, text }] : []; }).slice(0, 4);
+    if (!heading || !happened || !toKnow || !impact.length) return null;
+    const level = s.level === 'must' || s.level === 'good' || s.level === 'fyi' ? s.level : undefined;
+    return { id: str(s.id, 40) ?? heading, heading, happened, toKnow, impact, level, items: arr(s.items).filter((x): x is string => typeof x === 'string' && ids.has(x)).slice(0, 8) };
+  }).filter((s): s is ExplainSection => !!s).slice(0, 8);
+  const title = str(raw.title, 60);
+  const lead = str(raw.lead, 500);
+  return title && lead && sections.length ? { title, lead, sections, closing: str(raw.closing, 400) } : undefined;
+}
+
 function parseFlow(raw: unknown, regions: Region[]): WorldFlow[] {
   const ids = new Set(regions.flatMap((r) => r.items.map((i) => i.id)));
   const seen = new Set<string>();
@@ -100,7 +118,7 @@ export function parseEdition(raw: unknown): Parsed<Edition> {
       slot: raw.slot === 'pm' || raw.slot === 'ev' ? raw.slot : 'am', generatedAt: str(raw.generatedAt, 40) ?? `${date}T00:00:00+09:00`,
       title: str(raw.title, 120) ?? `${date} 브리핑`,
       headline: arr(raw.headline).map((h) => str(h, 200)).filter((h): h is string => !!h).slice(0, 6),
-      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions), worldFlow: parseFlow(raw.worldFlow, regions),
+      regions, watchlist, notes: str(raw.notes, 600), recap: str(raw.recap, 600), themes: parseThemes(raw.themes, regions), worldFlow: parseFlow(raw.worldFlow, regions), explainer: parseExplainer(raw.explainer, regions),
     },
     warnings, futureSchema,
   };

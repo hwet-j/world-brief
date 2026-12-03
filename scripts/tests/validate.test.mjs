@@ -75,3 +75,15 @@ test('worldFlow: 정상·잘못된 값', () => {
   assert.match(validateEdition(edition({ worldFlow: [flow({ today: '<b>x</b>' })] })).join('\n'), /HTML/);
   assert.match(validateEdition(edition({ worldFlow: Array.from({ length: 9 }, (_, i) => flow({ id: `s-${i}` })) })).join('\n'), /최대 8개/);
 });
+
+const sec = (over = {}) => ({ id: 's1', heading: '예산', happened: '무슨 일', toKnow: '알아둘 것', impact: [{ area: '내 지갑', text: '세금이 달라져요' }], level: 'must', items: ['kr-1'], ...over });
+const explainer = (over = {}) => ({ title: '오늘 소식, 아주 쉽게', lead: '한눈에 보는 정리예요.', sections: [sec()], closing: '끝', ...over });
+
+test('해설(explainer): 정상은 통과, 구역·영향·항목 id 오류는 잡는다', () => {
+  assert.deepEqual(validateEdition(edition({ explainer: explainer() }), '2026-11-27-am'), []);
+  assert.match(validateEdition(edition({ explainer: explainer({ sections: [] }) })).join('\n'), /sections 는 1~8/);
+  assert.match(validateEdition(edition({ explainer: explainer({ sections: [sec({ impact: [] })] }) })).join('\n'), /impact 는 1~4/);
+  assert.match(validateEdition(edition({ explainer: explainer({ sections: [sec({ level: 'big' })] }) })).join('\n'), /level/);
+  assert.match(validateEdition(edition({ explainer: explainer({ sections: [sec({ items: ['nope'] })] }) })).join('\n'), /항목 id 에 없어요/);
+  assert.match(validateEdition(edition({ explainer: explainer({ lead: '<b>굵게</b>' }) })).join('\n'), /HTML/);
+});
