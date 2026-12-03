@@ -112,6 +112,31 @@ export function validateEdition(e, fileId) {
       for (const k of ['title', 'summary']) if (th && typeof th[k] === 'string' && HTML_RE.test(th[k])) err(`${tp}.${k} 에 HTML 이 들어 있어요`);
     });
   }
+  if (e.explainer != null) {
+    const x = e.explainer;
+    if (!x || typeof x !== 'object' || Array.isArray(x)) err('explainer 는 객체여야 해요');
+    else {
+      if (!isStr(x.title, 40)) err('explainer.title 은 1~40자');
+      if (!isStr(x.lead, 400)) err('explainer.lead 는 1~400자');
+      if (x.closing != null && !isStr(x.closing, 300)) err('explainer.closing 은 1~300자');
+      if (!Array.isArray(x.sections) || x.sections.length < 1 || x.sections.length > 8) err('explainer.sections 는 1~8개');
+      else x.sections.forEach((s, si) => {
+        const sp = `explainer.sections[${si}]`;
+        if (!s || !isStr(s.heading, 60)) err(`${sp}.heading 은 1~60자`);
+        if (!s || !isStr(s.happened, 600)) err(`${sp}.happened 는 1~600자`);
+        if (!s || !isStr(s.toKnow, 600)) err(`${sp}.toKnow 는 1~600자`);
+        if (s && s.level != null && !['must', 'good', 'fyi'].includes(s.level)) err(`${sp}.level 은 must|good|fyi`);
+        if (!s || !Array.isArray(s.impact) || s.impact.length < 1 || s.impact.length > 4) err(`${sp}.impact 는 1~4개`);
+        else s.impact.forEach((m, mi) => { if (!m || !isStr(m.area, 16) || !isStr(m.text, 240)) err(`${sp}.impact[${mi}] 는 area(1~16자)·text(1~240자)`); });
+        if (s && s.items != null) {
+          if (!Array.isArray(s.items) || s.items.length > 8) err(`${sp}.items 는 최대 8개`);
+          else s.items.forEach((id) => { if (!itemIds.has(id)) err(`${sp}.items 의 ${id} 가 항목 id 에 없어요`); });
+        }
+        for (const k of ['heading', 'happened', 'toKnow']) if (s && typeof s[k] === 'string' && HTML_RE.test(s[k])) err(`${sp}.${k} 에 HTML 이 들어 있어요`);
+      });
+      for (const k of ['title', 'lead', 'closing']) if (typeof x[k] === 'string' && HTML_RE.test(x[k])) err(`explainer.${k} 에 HTML 이 들어 있어요`);
+    }
+  }
   if (e.worldFlow != null) {
     if (!Array.isArray(e.worldFlow) || e.worldFlow.length > 8) err('worldFlow 는 최대 8개');
     else {

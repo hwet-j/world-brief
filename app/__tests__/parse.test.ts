@@ -108,3 +108,21 @@ describe('큰 흐름(themes)·배경', () => {
     expect(parseEdition({ ...base, regions: [reg] }).value!.themes).toEqual([]);
   });
 });
+
+test('해설(explainer): 올바른 구역만 남기고 없는 항목 id 는 걸러낸다', () => {
+  const base = raw('edition-a.json') as Record<string, unknown>;
+  const regions = base.regions as { items: { id: string }[] }[];
+  const goodId = regions[0].items[0].id;
+  const withEx = { ...base, explainer: { title: '오늘 소식, 아주 쉽게', lead: '한눈에 보는 정리예요.', closing: '끝', sections: [
+    { id: 'a', heading: '예산', happened: '무슨 일', toKnow: '알아둘 것', level: 'must', impact: [{ area: '내 지갑', text: '세금이 달라져요' }, { area: '', text: 'x' }], items: [goodId, 'nope-1'] },
+    { id: 'b', heading: '영향 없는 구역', happened: 'x', toKnow: 'y', impact: [] },
+    'bad',
+  ] } };
+  const p = parseEdition(withEx);
+  const ex = p.value?.explainer;
+  expect(ex?.sections).toHaveLength(1);
+  expect(ex?.sections[0].impact).toEqual([{ area: '내 지갑', text: '세금이 달라져요' }]);
+  expect(ex?.sections[0].items).toEqual([goodId]);
+  expect(ex?.sections[0].level).toBe('must');
+  expect(parseEdition({ ...base, explainer: { title: 't', lead: 'l', sections: [] } }).value?.explainer).toBeUndefined();
+});

@@ -26,7 +26,13 @@ export interface Edition {
   themes: Theme[];
   /** 세계 흐름: 이어지는 큰 이야기들 */
   worldFlow: WorldFlow[];
+  /** 아주 쉽게 풀어 쓴 해설(무슨 일 · 알아두면 좋은 것 · 어디에 영향) */
+  explainer?: Explainer;
 }
+export type ExplainLevel = 'must' | 'good' | 'fyi';
+export interface ExplainImpact { area: string; text: string }
+export interface ExplainSection { id: string; heading: string; happened: string; toKnow: string; impact: ExplainImpact[]; level?: ExplainLevel; items: string[] }
+export interface Explainer { title: string; lead: string; sections: ExplainSection[]; closing?: string }
 export type FlowStage = 'new' | 'ongoing' | 'cooling';
 /** 며칠에 걸쳐 이어지는 큰 이야기. 같은 id 를 회차마다 이어 쓰면 앱이 날짜별 타임라인으로 쌓는다 */
 export interface WorldFlow { id: string; title: string; stage: FlowStage; summary: string; today: string; items: string[] }
