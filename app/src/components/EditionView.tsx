@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { dateLabel, relative, slotLabel , cmpId } from '../lib/time';
@@ -8,6 +8,7 @@ import type { Edition, ExplainLevel, Explainer, IndexEntry, Item, Region, Topic 
 import { dateOnly } from '../lib/misc';
 import { useBrief } from '../store';
 import { ItemCard } from './ItemCard';
+import { useScrollToWindowY } from './Screen';
 import { Badge, Banner, Button, Card, Chip, SectionTitle, Txt, useUi } from './ui';
 
 const FIRST_PAGE = 10;
@@ -85,6 +86,9 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
   const [all, setAll] = useState(false);
   const [themeIdx, setThemeIdx] = useState<number | null>(null);
   const [focusIds, setFocusIds] = useState<string[] | null>(null);
+  const toWindowY = useScrollToWindowY();
+  const listRef = useRef<React.ComponentRef<typeof View>>(null);
+  const scrollToList = () => setTimeout(() => listRef.current?.measureInWindow((_x, y) => { if (toWindowY && Number.isFinite(y)) toWindowY(y); }), 80);
   const regions = orderRegions(edition.regions, prefs);
   const rows: Row[] = useMemo(() => {
     const picked = regions.filter((r) => !region || r.code === region);
@@ -125,13 +129,13 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
         </Card>
       ) : null}
 
-      {edition.explainer ? <ExplainerCard ex={edition.explainer} onShowItems={(ids) => { setFocusIds(ids); setThemeIdx(null); setTopic(null); setRegion(null); setAll(true); }} /> : null}
+      {edition.explainer ? <ExplainerCard ex={edition.explainer} onShowItems={(ids) => { setFocusIds(ids); setThemeIdx(null); setTopic(null); setRegion(null); setAll(true); scrollToList(); }} /> : null}
 
       {edition.themes.length ? (
         <View style={{ gap: 8 }}>
           <SectionTitle>오늘의 큰 흐름</SectionTitle>
           {edition.themes.map((th, i) => (
-            <Card key={th.title} style={{ gap: 6 }} onPress={() => { setFocusIds(null); setThemeIdx(themeIdx === i ? null : i); setTopic(null); setRegion(null); setAll(true); }} label={`${th.title} 관련 소식 보기`}>
+            <Card key={th.title} style={{ gap: 6 }} onPress={() => { setFocusIds(null); setThemeIdx(themeIdx === i ? null : i); setTopic(null); setRegion(null); setAll(true); scrollToList(); }} label={`${th.title} 관련 소식 보기`}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Txt size={16} bold style={{ flex: 1 } as never}>{th.title}</Txt>
                 <Badge label={themeIdx === i ? '보는 중' : `소식 ${th.items.length}건`} tone={themeIdx === i ? 'primary' : 'plain'} />
@@ -155,7 +159,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
         </Card>
       ) : null}
 
-      <View style={{ gap: 8 }}>
+      <View ref={listRef} collapsable={false} style={{ gap: 8 }}>
         <SectionTitle right={focusIds || themeIdx !== null ? <Txt size={13} bold color={t.primary} onPress={() => { setThemeIdx(null); setFocusIds(null); }}>모두 보기</Txt> : undefined}>{focusIds ? '해설과 관련된 소식' : themeIdx !== null ? edition.themes[themeIdx]?.title : '오늘의 소식'}</SectionTitle>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           <Chip label={`전체 ${rows.length}`} on={topic === null} onPress={() => { setTopic(null); setAll(false); }} />
