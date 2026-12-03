@@ -54,7 +54,7 @@ export default function Flow() {
                   <ItemCard key={item.id} edition={latest!} region={{ code: region.code, name: region.name, flag: region.flag }} item={item} compact />
                 ))}
               </View>
-            ) : <Txt size={12} color={t.faint}>눌러서 이어진 과정과 관련 소식 보기</Txt>}
+            ) : <Txt size={12} color={t.faint}>이어진 과정 보기 ›</Txt>}
           </Card>
         );
       })}

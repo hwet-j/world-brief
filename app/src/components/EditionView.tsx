@@ -66,7 +66,7 @@ function ExplainerCard({ ex, onShowItems }: { ex: Explainer; onShowItems: (ids: 
                 </View>
                 {s.items.length ? <Button title={`관련 소식 ${s.items.length}건 보기`} kind="soft" onPress={() => onShowItems(s.items)} /> : null}
               </View>
-            ) : <Txt size={13} color={t.faint}>눌러서 풀이를 펼쳐 보세요</Txt>}
+            ) : <Txt size={14} color={t.sub}>{s.happened.length > 70 ? `${s.happened.slice(0, 70)}…` : s.happened}</Txt>}
           </Card>
         );
       })}
