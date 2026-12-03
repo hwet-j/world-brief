@@ -1,12 +1,10 @@
 name: Fetch market
 # 환율(미국·일본)·주가(한국·미국) 시세를 모아 data/market.json 에 올린다 (AI·API 비용 없음).
-# 하루 3회: 한국 시간 06:05, 12:05, 18:05 (UTC 21:05, 03:05, 09:05)
+# 1시간마다(매시 5분). 파일이 작고(약 20KB) 토큰을 쓰지 않아요. 값이 안 바뀌면 커밋하지 않아요.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5 21 * * *'
-    - cron: '5 3 * * *'
-    - cron: '5 9 * * *'
+    - cron: '5 * * * *'
 
 permissions:
   contents: write
