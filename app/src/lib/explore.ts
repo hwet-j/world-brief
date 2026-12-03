@@ -1,3 +1,4 @@
+import { cmpId } from './time';
 import { sortItems } from './group';
 import type { Edition, Item, Slot, Topic } from './types';
 
@@ -35,7 +36,7 @@ export interface TimelineDay { date: string; refs: Ref[] }
 /** 태그가 달린 항목을 날짜순(오래된 → 최신) 타임라인으로. 같은 날 am/pm 에 같은 항목 id/제목이 반복되면 최신 회차 것만 */
 export function tagTimeline(editions: Edition[], tag: string): TimelineDay[] {
   const days = new Map<string, Ref[]>();
-  for (const x of walk([...editions].sort((a, b) => a.id.localeCompare(b.id)))) {
+  for (const x of walk([...editions].sort((a, b) => cmpId(a.id, b.id)))) {
     if (!x.item.tags.includes(tag)) continue;
     const list = days.get(x.editionDate) ?? [];
     const dup = list.findIndex((r) => r.regionCode === x.regionCode && (r.item.id === x.item.id || r.item.title === x.item.title));

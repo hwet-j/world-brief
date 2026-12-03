@@ -1,3 +1,4 @@
+import { cmpId } from './time';
 import { parseEdition, parseIndex } from './parse';
 import { fetchJson, type Src } from './source';
 import type { BriefIndex, Edition, IndexEntry } from './types';
@@ -82,7 +83,7 @@ export async function loadEdition(db: CacheDb, fetchFn: FetchFn, src: Src, entry
 
 /** 최근 keep 개만 남기고 오래된 회차 캐시를 지운다 (지운 id 목록 반환) */
 export async function pruneCache(db: CacheDb, keep: number): Promise<string[]> {
-  const all = (await db.listEditionIds()).sort((a, b) => b.id.localeCompare(a.id));
+  const all = (await db.listEditionIds()).sort((a, b) => cmpId(b.id, a.id));
   const drop = all.slice(Math.max(keep, 1)).map((e) => e.id);
   if (drop.length) await db.deleteEditions(drop);
   return drop;

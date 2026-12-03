@@ -1,3 +1,4 @@
+import { cmpId } from './time';
 import type { Edition, Item, Region } from './types';
 
 export interface Hit { editionId: string; editionDate: string; regionCode: string; regionName: string; flag: string; item: Item; score: number; field: 'title' | 'summary' | 'tag' | 'source' }
@@ -25,7 +26,7 @@ export function searchEditions(editions: Edition[], query: string, limit = 80): 
       }
     }
   }
-  return out.sort((a, b) => b.editionId.localeCompare(a.editionId) || b.score - a.score).slice(0, limit);
+  return out.sort((a, b) => cmpId(b.editionId, a.editionId) || b.score - a.score).slice(0, limit);
 }
 
 /** 본문에서 검색어가 나타나는 구간을 [시작, 끝) 로 돌려준다 (하이라이트용, 겹치면 합침) */

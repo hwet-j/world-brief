@@ -1,3 +1,4 @@
+import { cmpId } from './lib/time';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
@@ -140,7 +141,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
     return () => sub.remove();
   }, [refresh]);
 
-  const editions = useMemo(() => [...edMap.values()].sort((a, b) => b.id.localeCompare(a.id)), [edMap]);
+  const editions = useMemo(() => [...edMap.values()].sort((a, b) => cmpId(b.id, a.id)), [edMap]);
   const latest = useMemo(() => (index?.latest ? edMap.get(index.latest) ?? editions[0] ?? null : editions[0] ?? null), [index, edMap, editions]);
   const hasNew = !!index?.latest && index.latest !== seen;
 
