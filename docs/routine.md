@@ -40,3 +40,8 @@
 
 ## 실패했을 때
 원본이 없거나 검증이 끝내 실패하면 파일을 만들지 말고(깨진 데이터를 올리지 않는다) 원인을 보고하고 종료한다. 앱은 마지막 정상 회차를 계속 보여 준다.
+
+## 관심사 풀이 (`data/guides.json`)
+사용자가 궁금해한 주제를 쉬운 말로 풀어 쓴 글 모음(앱 홈 → 📘 관심사 풀이). 회차 요약과는 별개이고, 사용자가 새 주제를 요청할 때 글을 추가한다.
+- 형식: `{schemaVersion:1, updatedAt, guides:[{id, emoji, title, asOf(YYYY-MM-DD), lead, sections:[{heading, body, bullets?}], terms:[{term, easy}], sources:[{title, url(https)}]}]}`
+- 지식이 거의 없는 사람이 읽는다고 가정하고 비유로 설명하고, 확인한 사실만 쓰며, 시점이 중요한 내용은 `asOf` 와 "달라질 수 있어요"를 함께 쓴다. 출처 링크를 단다.
