@@ -9,13 +9,13 @@ export const INDEX_PATH = path.join(ROOT, 'data', 'index.json');
 
 export const REGIONS = ['PICK', 'DE', 'KR', 'US', 'JP', 'CN', 'EU', 'GB', 'RU', 'ME', 'IN', 'GLOBAL', 'BUZZ'];
 export const TOPICS = ['politics', 'economy', 'society', 'world', 'tech', 'security', 'energy', 'climate', 'health', 'culture', 'entertainment', 'game', 'sports', 'science', 'trivia', 'viral', 'career', 'data', 'money', 'policy', 'release', 'job', 'other'];
-/** 한국 시각 → 회차 슬롯: 10시 전 am(아침), 15시 전 pm(오후), 이후 ev(저녁). 늦은 밤은 따로 돌리지 않는다 */
-export const slotOfKstHour = (h) => (h < 10 ? 'am' : h < 15 ? 'pm' : 'ev');
-export const SLOT_NAME = { am: '아침', pm: '오후', ev: '저녁' };
+/** 한국 시각 → 회차 슬롯: 9시 전 am(아침), 13시 전 md(점심), 17시 전 pm(오후), 이후 ev(저녁). 늦은 밤은 따로 돌리지 않는다 */
+export const slotOfKstHour = (h) => (h < 9 ? 'am' : h < 13 ? 'md' : h < 17 ? 'pm' : 'ev');
+export const SLOT_NAME = { am: '아침', md: '점심', pm: '오후', ev: '저녁' };
 /** 슬롯이 시작하는 한국 시각(시): 이보다 일찍 만든 회차는 임시본 */
-export const SLOT_START_HOUR = { am: 5, pm: 11, ev: 17 };
+export const SLOT_START_HOUR = { am: 5, md: 9, pm: 13, ev: 17 };
 export const CONFIDENCE = ['high', 'medium', 'low'];
-const ID_RE = /^\d{4}-\d{2}-\d{2}-(am|pm|ev)$/;
+const ID_RE = /^\d{4}-\d{2}-\d{2}-(am|md|pm|ev)$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_ID_RE = /^[a-z0-9-]{1,24}$/;
 const HTML_RE = /<\/?[a-z][^>]*>/i;
@@ -33,11 +33,11 @@ export function validateEdition(e, fileId) {
   const err = (m) => errs.push(m);
   if (!e || typeof e !== 'object') return ['최상위가 객체가 아니에요'];
   if (e.schemaVersion !== 1) err('schemaVersion 은 1 이어야 해요');
-  if (typeof e.id !== 'string' || !ID_RE.test(e.id)) err('id 형식이 YYYY-MM-DD-am|pm|ev 가 아니에요');
+  if (typeof e.id !== 'string' || !ID_RE.test(e.id)) err('id 형식이 YYYY-MM-DD-am|md|pm|ev 가 아니에요');
   if (fileId && e.id !== fileId) err(`id(${e.id}) 가 파일 이름(${fileId}) 과 달라요`);
   if (!validDate(e.date)) err('date 가 올바른 YYYY-MM-DD 가 아니에요');
   if (typeof e.id === 'string' && validDate(e.date) && !e.id.startsWith(e.date)) err('id 가 date 로 시작해야 해요');
-  if (e.slot !== 'am' && e.slot !== 'pm' && e.slot !== 'ev') err('slot 은 am(아침)·pm(오후)·ev(저녁)');
+  if (e.slot !== 'am' && e.slot !== 'md' && e.slot !== 'pm' && e.slot !== 'ev') err('slot 은 am(아침)·md(점심)·pm(오후)·ev(저녁)');
   if (typeof e.id === 'string' && e.slot && !e.id.endsWith(`-${e.slot}`)) err('id 의 am/pm/ev 가 slot 과 달라요');
   if (typeof e.generatedAt !== 'string' || Number.isNaN(Date.parse(e.generatedAt))) err('generatedAt 이 ISO 시각이 아니에요');
   if (!isStr(e.title, 80)) err('title 은 1~80자');
@@ -175,7 +175,7 @@ export function loadEdition(file) {
 
 /** 회차 목록(index.json) 내용을 만든다. editions 는 검증된 회차 객체 배열 */
 export function buildIndex(editions, now = new Date()) {
-  const sorted = [...editions].sort((a, b) => { const k = (e) => `${e.id.slice(0, 10)}-${{ am: 0, pm: 1, ev: 2 }[e.id.slice(-2)] ?? 9}`; return k(b).localeCompare(k(a)); });
+  const sorted = [...editions].sort((a, b) => { const k = (e) => `${e.id.slice(0, 10)}-${{ am: 0, md: 1, pm: 2, ev: 3 }[e.id.slice(-2)] ?? 9}`; return k(b).localeCompare(k(a)); });
   return {
     schemaVersion: 1,
     updatedAt: now.toISOString(),

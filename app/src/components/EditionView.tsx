@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { dateLabel, relative, slotLabel } from '../lib/time';
+import { dateLabel, relative, slotLabel , cmpId } from '../lib/time';
 import { orderRegions, sortItems, TOPIC_ICON, TOPIC_LABEL } from '../lib/group';
 import type { Edition, ExplainLevel, Explainer, IndexEntry, Item, Region, Topic } from '../lib/types';
 import { dateOnly } from '../lib/misc';
@@ -16,7 +16,7 @@ const FIRST_PAGE = 10;
 export function previousDays(index: { editions: IndexEntry[] } | null | undefined, edition: { id: string; date: string }, days = 2): IndexEntry[] {
   if (!index) return [];
   const byDate = new Map<string, IndexEntry>();
-  for (const e of [...index.editions].sort((a, b) => b.id.localeCompare(a.id))) {
+  for (const e of [...index.editions].sort((a, b) => cmpId(b.id, a.id))) {
     if (e.date >= edition.date || byDate.has(e.date)) continue;
     byDate.set(e.date, e);
   }
