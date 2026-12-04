@@ -25,7 +25,6 @@ function Shell() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="edition/[id]" options={{ title: '브리핑' }} />
         <Stack.Screen name="region/[editionId]/[code]" options={{ title: '지역 브리핑' }} />
-        <Stack.Screen name="guides" options={{ title: '관심사 풀이' }} />
         <Stack.Screen name="tag/[tag]" options={{ title: '이슈 추적' }} />
       </Stack>
     </>

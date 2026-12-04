@@ -7,6 +7,7 @@ import { loadEdition, pruneCache, syncIndex } from './lib/cache';
 import { makeBookmark } from './lib/share';
 import { parseMarket, type Market } from './lib/market';
 import { RELEASES_API, hasNewer, latestApk, ownBuildNumber, type LatestApk } from './lib/update';
+import { parseDigest, type Digest } from './lib/digest';
 import { parseGuides, type Guide } from './lib/guides';
 import { parseTech, type Tech } from './lib/tech';
 import { parseEdition, parseIndex } from './lib/parse';
@@ -22,7 +23,7 @@ interface Ctx {
   index: BriefIndex | null;
   editions: Edition[]; latest: Edition | null; status: Status;
   hasNew: boolean; markSeen(): void;
-  market: Market | null; tech: Tech | null; guides: Guide[];
+  market: Market | null; tech: Tech | null; guides: Guide[]; digest: Digest | null;
   newerApk: LatestApk | null; checkUpdate(): Promise<LatestApk | null>;
   refresh(opts?: { force?: boolean }): Promise<void>;
   getEdition(id: string): Promise<Edition | null>;
@@ -47,6 +48,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
   const [market, setMarket] = useState<Market | null>(null);
   const [tech, setTech] = useState<Tech | null>(null);
   const [guides, setGuides] = useState<Guide[]>([]);
+  const [digest, setDigest] = useState<Digest | null>(null);
   const [newerApk, setNewerApk] = useState<LatestApk | null>(null);
   const checkUpdate = useCallback(async (): Promise<LatestApk | null> => {
     try {
@@ -83,6 +85,11 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
         if (m.status !== 'ok') return;
         const pt = parseTech(m.data);
         if (pt) { setTech(pt); await kvSet('tech', JSON.stringify(m.data)); }
+      }).catch(() => undefined);
+      fetchJson(fetchAdapter, src(), 'data/digest.json').then(async (m) => {
+        if (m.status !== 'ok') return;
+        const pd = parseDigest(m.data);
+        if (pd) { setDigest(pd); await kvSet('digest', JSON.stringify(m.data)); }
       }).catch(() => undefined);
       fetchJson(fetchAdapter, src(), 'data/guides.json').then(async (m) => {
         if (m.status !== 'ok') return;
@@ -127,6 +134,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
       setBookmarks(bms); setSeen(seenId);
       if (idxRaw) { try { const pi = parseIndex(JSON.parse(idxRaw)); if (pi.value) { setIndex(pi.value); indexRef.current = pi.value; } } catch { /* 캐시 손상: 새로 받음 */ } }
       try { const mk = await kvGet('market'); const pm = mk ? parseMarket(JSON.parse(mk)) : null; if (pm) setMarket(pm); } catch { /* 캐시 손상: 새로 받음 */ }
+      try { const dk = await kvGet('digest'); const pd = dk ? parseDigest(JSON.parse(dk)) : null; if (pd) setDigest(pd); } catch { /* 캐시 손상 */ }
       try { const gk = await kvGet('guides'); const pg = gk ? parseGuides(JSON.parse(gk)) : null; if (pg) setGuides(pg); } catch { /* 캐시 손상: 새로 받음 */ }
       try { const tk2 = await kvGet('tech'); const pt = tk2 ? parseTech(JSON.parse(tk2)) : null; if (pt) setTech(pt); } catch { /* 캐시 손상: 새로 받음 */ }
       const m = new Map<string, Edition>();
@@ -154,7 +162,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
   const hasNew = !!index?.latest && index.latest !== seen;
 
   const value = useMemo<Ctx>(() => ({
-    ready, prefs, hasToken: !!token, market, tech, guides, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks,
+    ready, prefs, hasToken: !!token, market, tech, guides, digest, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks,
     async setPrefs(p) { const n = { ...prefsRef.current, ...p }; setPrefsState(n); prefsRef.current = n; await savePrefs(n); },
     async setToken(t) { await storeToken(t); setTokenState(t.trim()); tokenRef.current = t.trim(); },
     async removeToken() { await clearToken(); setTokenState(null); tokenRef.current = null; },
@@ -184,7 +192,7 @@ export function BriefProvider({ children }: { children: React.ReactNode }) {
     async removeBookmark(key) { await deleteBookmark(key); setBookmarks((b) => b.filter((x) => x.key !== key)); },
     cache: cacheSize,
     async clearCache() { await clearEditionCache(); setEdMap(new Map()); setIndex(null); indexRef.current = null; setStatus((s) => ({ ...s, fetchedAt: null })); await refresh({ force: true }); },
-  }), [ready, prefs, token, market, tech, guides, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks, edMap, src]);
+  }), [ready, prefs, token, market, tech, guides, digest, newerApk, checkUpdate, index, editions, latest, status, hasNew, refresh, bookmarks, edMap, src]);
 
   return <C.Provider value={value}>{children}</C.Provider>;
 }

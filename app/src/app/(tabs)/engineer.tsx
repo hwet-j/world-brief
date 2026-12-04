@@ -53,6 +53,19 @@ export default function Engineer() {
         </View>
       ) : null}
 
+      {tech?.news?.length ? (
+        <View style={{ gap: 10 }}>
+          <SectionTitle>📰 블로그 새 글 · 커뮤니티 인기글</SectionTitle>
+          {tech.news.map((n) => (
+            <Card key={n.url} style={{ gap: 4 }} onPress={() => open(n.url)} label={n.title}>
+              <Txt size={12} color={t.faint}>{`${n.source}${n.date ? ` · ${Number(n.date.slice(5, 7))}월 ${Number(n.date.slice(8, 10))}일` : ''}`}</Txt>
+              <Txt bold>{n.title}</Txt>
+            </Card>
+          ))}
+          <Txt size={12} color={t.faint}>※ 각 글의 게시일 기준이며, 수집 시점 이후의 글은 다음 갱신에 반영돼요.</Txt>
+        </View>
+      ) : null}
+
       {releases.length ? (
         <View style={{ gap: 10 }}>
           <SectionTitle>📦 도구 최신 버전</SectionTitle>

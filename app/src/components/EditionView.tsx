@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import React, { useMemo, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { dateLabel, relative, slotLabel , cmpId } from '../lib/time';
+import { dateLabel, relative, slotLabel, cmpId, kstStamp } from '../lib/time';
 import { orderRegions, sortItems, TOPIC_ICON, TOPIC_LABEL } from '../lib/group';
 import type { Edition, ExplainLevel, Explainer, IndexEntry, Item, Region, Topic } from '../lib/types';
 import { dateOnly } from '../lib/misc';
@@ -24,9 +24,9 @@ export function previousDays(index: { editions: IndexEntry[] } | null | undefine
   return [...byDate.values()].slice(0, days);
 }
 
-const LEVEL: Record<ExplainLevel, { label: string; tone: 'warn' | 'primary' | 'plain' }> = { must: { label: '꼭 알아두면 좋아요', tone: 'warn' }, good: { label: '알면 도움돼요', tone: 'primary' }, fyi: { label: '참고만 해요', tone: 'plain' } };
+const LEVEL: Record<ExplainLevel, { label: string; tone: 'warn' | 'primary' | 'plain' }> = { must: { label: '주목', tone: 'warn' }, good: { label: '참고', tone: 'primary' }, fyi: { label: '배경 지식', tone: 'plain' } };
 
-/** 아주 쉬운 해설: 무슨 일이었는지 · 알아두면 좋은 것 · 어디에 영향을 주는지를 항목마다 풀어서 보여 준다 */
+/** 에디터 노트: 무슨 일이었는지 · 알아두면 좋은 것 · 어디에 영향을 주는지를 항목마다 풀어서 보여 준다 */
 function ExplainerCard({ ex, onShowItems }: { ex: Explainer; onShowItems: (ids: string[]) => void }) {
   const { t } = useUi();
   const [open, setOpen] = useState<string | null>(ex.sections[0]?.id ?? null);
@@ -48,15 +48,15 @@ function ExplainerCard({ ex, onShowItems }: { ex: Explainer; onShowItems: (ids: 
             {isOpen ? (
               <View style={{ gap: 12 }}>
                 <View style={{ gap: 3 }}>
-                  <Txt size={13} bold color={t.primary}>🧩 무슨 일이에요?</Txt>
+                  <Txt size={13} bold color={t.primary}>🧩 배경과 전개</Txt>
                   <Txt>{s.happened}</Txt>
                 </View>
                 <View style={{ gap: 3 }}>
-                  <Txt size={13} bold color={t.primary}>💡 알아두면 좋아요</Txt>
+                  <Txt size={13} bold color={t.primary}>💡 핵심 포인트</Txt>
                   <Txt>{s.toKnow}</Txt>
                 </View>
                 <View style={{ gap: 5 }}>
-                  <Txt size={13} bold color={t.primary}>🎯 어디에 영향을 줄까요?</Txt>
+                  <Txt size={13} bold color={t.primary}>🎯 파급 영향</Txt>
                   {s.impact.map((m, i) => (
                     <View key={i} style={{ flexDirection: 'row', gap: 8 }}>
                       <Txt size={14} bold style={{ width: 84 } as never}>{m.area}</Txt>
@@ -64,7 +64,7 @@ function ExplainerCard({ ex, onShowItems }: { ex: Explainer; onShowItems: (ids: 
                     </View>
                   ))}
                 </View>
-                {s.items.length ? <Button title={`관련 소식 ${s.items.length}건 보기`} kind="soft" onPress={() => onShowItems(s.items)} /> : null}
+                {s.items.length ? <Button title={`관련 기사 ${s.items.length}건 보기`} kind="soft" onPress={() => onShowItems(s.items)} /> : null}
               </View>
             ) : <Txt size={14} color={t.sub}>{s.happened.length > 70 ? `${s.happened.slice(0, 70)}…` : s.happened}</Txt>}
           </Card>
@@ -114,7 +114,7 @@ export function EditionView({ edition, showNew }: { edition: Edition; showNew?: 
           <Txt size={22} bold lines={2} style={{ flexShrink: 1 } as never}>{edition.title}</Txt>
           {showNew ? <Badge label="NEW" tone="primary" /> : null}
         </View>
-        <Txt size={13} color={t.sub}>{dateLabel(edition.date)} {slotLabel(edition.slot)} · {relative(edition.generatedAt)} 정리됨</Txt>
+        <Txt size={13} color={t.sub}>{dateLabel(edition.date)} {slotLabel(edition.slot)} 브리핑 · {kstStamp(edition.generatedAt)} 정리 (한국 시간) · {relative(edition.generatedAt)}</Txt>
       </View>
 
       {edition.headline.length ? (

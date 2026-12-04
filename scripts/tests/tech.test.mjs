@@ -38,3 +38,11 @@ test('태그에서 정식 최신 버전 고르기', () => {
   assert.equal(latestFromTags({ repo: 'apache/spark' }, tags).tag_name, 'v4.1.10');
   assert.equal(latestFromTags({ repo: 'a/b' }, []), null);
 });
+
+import { newsFrom } from '../fetch-tech.mjs';
+test('블로그·HN 새 글을 한 목록으로 합친다', () => {
+  const n = newsFrom([{ source: 'B', items: [{ title: '새 기능', link: 'https://b.example/1', publishedAt: '2026-12-03' }] }], [{ title: 'Show HN', url: 'http://x', objectID: '9', points: 120, created_at: '2026-12-03T01:00:00Z' }, { title: '', objectID: '1' }]);
+  assert.equal(n.length, 2);
+  assert.equal(n[1].url, 'https://news.ycombinator.com/item?id=9');
+  assert.equal(n[1].source, 'Hacker News ▲120');
+});

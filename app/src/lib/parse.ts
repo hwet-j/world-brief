@@ -72,16 +72,16 @@ function parseExplainer(raw: unknown, regions: Region[]): Explainer | undefined 
   const sections = arr(raw.sections).map((s): ExplainSection | null => {
     if (!isObj(s)) return null;
     const heading = str(s.heading, 80);
-    const happened = str(s.happened, 800);
-    const toKnow = str(s.toKnow, 800);
+    const happened = str(s.happened, 1200);
+    const toKnow = str(s.toKnow, 1200);
     const impact = arr(s.impact).flatMap((m): ExplainImpact[] => { if (!isObj(m)) return []; const area = str(m.area, 20); const text = str(m.text, 300); return area && text ? [{ area, text }] : []; }).slice(0, 4);
     if (!heading || !happened || !toKnow || !impact.length) return null;
     const level = s.level === 'must' || s.level === 'good' || s.level === 'fyi' ? s.level : undefined;
     return { id: str(s.id, 40) ?? heading, heading, happened, toKnow, impact, level, items: arr(s.items).filter((x): x is string => typeof x === 'string' && ids.has(x)).slice(0, 8) };
   }).filter((s): s is ExplainSection => !!s).slice(0, 8);
   const title = str(raw.title, 60);
-  const lead = str(raw.lead, 500);
-  return title && lead && sections.length ? { title, lead, sections, closing: str(raw.closing, 400) } : undefined;
+  const lead = str(raw.lead, 900);
+  return title && lead && sections.length ? { title, lead, sections, closing: str(raw.closing, 600) } : undefined;
 }
 
 function parseFlow(raw: unknown, regions: Region[]): WorldFlow[] {

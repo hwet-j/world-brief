@@ -2,9 +2,9 @@ import * as WebBrowser from 'expo-web-browser';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 
-import { Screen } from '../components/Screen';
-import { Card, Empty, Txt, useUi } from '../components/ui';
-import { useBrief } from '../store';
+import { Screen } from '../../components/Screen';
+import { Card, Empty, Txt, useUi } from '../../components/ui';
+import { useBrief } from '../../store';
 
 /** 관심사 풀이: 궁금했던 주제를 쉬운 말로 풀어 쓴 글 모음 */
 export default function GuidesScreen() {
@@ -12,7 +12,7 @@ export default function GuidesScreen() {
   const { guides } = useBrief();
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <Screen topInset={false} title="📘 관심사 풀이" subtitle="궁금했던 주제를 쉽게 풀어 정리했어요">
+    <Screen title="📘 관심사 풀이" subtitle="궁금했던 주제를 쉽게 풀어 정리했어요">
       {guides.length === 0 ? <Empty icon="book-outline" title="아직 글이 없어요" hint="새로고침하면 불러와요." /> : null}
       {guides.map((g) => {
         const isOpen = open === g.id;

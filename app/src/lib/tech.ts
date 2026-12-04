@@ -3,7 +3,8 @@ export interface Release { id: string; name: string; version: string; prevVersio
 export interface SkillStat { name: string; count: number; pct: number }
 export interface Posting { title: string; company: string; url: string; date: string | null; years: number | null; skills: string[]; source: string; kr: boolean }
 export interface Jobs { sample: number; midSample: number; krSample: number; krMidSample: number; skills: SkillStat[]; midSkills: SkillStat[]; krMidSkills: SkillStat[]; yearsDist: Record<string, number>; sources: string[]; postings: Posting[] }
-export interface Tech { updatedAt: string; releases: Release[]; jobs: Jobs | null }
+export interface NewsItem { source: string; title: string; url: string; date: string | null }
+export interface Tech { updatedAt: string; releases: Release[]; jobs: Jobs | null; news: NewsItem[] }
 
 const s = (v: unknown, max = 400): string | null => (typeof v === 'string' && v.length ? v.slice(0, max) : null);
 const n = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -34,5 +35,9 @@ export function parseTech(raw: unknown): Tech | null {
     jobs = { sample: n(j.sample) ?? 0, midSample: n(j.midSample) ?? 0, krSample: n(j.krSample) ?? 0, krMidSample: n(j.krMidSample) ?? 0, skills: skills(j.skills), midSkills: skills(j.midSkills), krMidSkills: skills(j.krMidSkills), yearsDist: dist, sources: Array.isArray(j.sources) ? (j.sources as unknown[]).filter((k): k is string => typeof k === 'string') : [], postings };
   }
   if (!releases.length && !jobs) return null;
-  return { updatedAt: s(r.updatedAt, 40) ?? '', releases, jobs };
+  const news: NewsItem[] = (Array.isArray(r.news) ? r.news : []).flatMap((x: Record<string, unknown>) => {
+    const title = s(x?.title, 160); const url = https(x?.url); const source = s(x?.source, 40);
+    return title && url && source ? [{ source, title, url, date: s(x.date, 10) }] : [];
+  }).slice(0, 30);
+  return { updatedAt: s(r.updatedAt, 40) ?? '', releases, jobs, news };
 }

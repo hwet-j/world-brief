@@ -44,6 +44,10 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+/** 기사(사건) 날짜 표시: 보도일이 있으면 보도일, 없으면 정리한 날 */
+const md = (d: string) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
+const stamp = (published: string | undefined, edition: string) => (published ? `📅 ${md(published)} 보도${published !== edition ? ` · ${md(edition)} 브리핑에 정리` : ''}` : `📅 ${md(edition)} 브리핑에 정리`);
+
 export function ItemCard({ edition, region, item, query, compact, collapsible }: { edition: { id: string; date: string }; region: Pick<Region, 'code' | 'name' | 'flag'>; item: Item; query?: string; compact?: boolean; collapsible?: boolean }) {
   const { t, fs } = useUi();
   // 접을 수 있는 카드(오늘 화면)는 핵심(중요도 3)만 펼쳐서 시작한다. 검색 결과 등은 늘 펼친다
@@ -69,6 +73,7 @@ export function ItemCard({ edition, region, item, query, compact, collapsible }:
         </Pressable>
       </View>
 
+      <Txt size={11} color={t.faint}>{stamp(item.publishedAt, edition.date)}</Txt>
       <Hl text={item.title} query={query} size={compact ? 16 : 18} bold />
       {item.easy ? <Txt size={15} color={t.sub}>{item.easy}</Txt> : null}
       {open || !collapsible

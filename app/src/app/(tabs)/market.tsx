@@ -38,15 +38,23 @@ function Row({ it, open, onPress }: { it: MarketItem; open: boolean; onPress: ()
         </View>
         <View style={{ alignItems: 'flex-end', width: 150 }}>
           <Txt size={20} bold>{fmtNum(it.price)}<Txt size={12} color={t.faint}>{it.unit ? ` ${it.unit}` : ''}</Txt></Txt>
-          {!open ? <View style={{ width: 90, marginTop: 4 }}><Spark values={st.values} color={col} height={24} /></View> : null}
         </View>
       </View>
+      {!open ? (
+        <View style={{ gap: 4 }}>
+          <Spark values={st.values} color={col} height={48} />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Txt size={11} color={t.faint}>{`최근 30일 · 최저 ${fmtNum(st.lo)}`}</Txt>
+            <Txt size={11} color={t.faint}>{`최고 ${fmtNum(st.hi)} · 눌러서 기간 바꾸기`}</Txt>
+          </View>
+        </View>
+      ) : null}
       {open ? (
         <View style={{ gap: 8 }}>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {RANGES.map((r) => <Chip key={r.days} label={r.label} on={days === r.days} onPress={() => setDays(r.days)} />)}
           </View>
-          <Spark values={st.values} color={col} height={80} />
+          <Spark values={st.values} color={col} height={110} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Txt size={12} color={t.faint}>{dayLabel(it.series[Math.max(0, it.series.length - st.values.length)].d)}</Txt>
             <Txt size={12} color={t.faint}>{dayLabel(it.series[it.series.length - 1].d)}</Txt>
