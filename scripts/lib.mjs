@@ -117,14 +117,14 @@ export function validateEdition(e, fileId) {
     if (!x || typeof x !== 'object' || Array.isArray(x)) err('explainer 는 객체여야 해요');
     else {
       if (!isStr(x.title, 40)) err('explainer.title 은 1~40자');
-      if (!isStr(x.lead, 400)) err('explainer.lead 는 1~400자');
-      if (x.closing != null && !isStr(x.closing, 300)) err('explainer.closing 은 1~300자');
+      if (!isStr(x.lead, 700)) err('explainer.lead 는 1~700자');
+      if (x.closing != null && !isStr(x.closing, 500)) err('explainer.closing 은 1~500자');
       if (!Array.isArray(x.sections) || x.sections.length < 1 || x.sections.length > 8) err('explainer.sections 는 1~8개');
       else x.sections.forEach((s, si) => {
         const sp = `explainer.sections[${si}]`;
         if (!s || !isStr(s.heading, 60)) err(`${sp}.heading 은 1~60자`);
-        if (!s || !isStr(s.happened, 600)) err(`${sp}.happened 는 1~600자`);
-        if (!s || !isStr(s.toKnow, 600)) err(`${sp}.toKnow 는 1~600자`);
+        if (!s || !isStr(s.happened, 1000)) err(`${sp}.happened 는 1~1000자`);
+        if (!s || !isStr(s.toKnow, 1000)) err(`${sp}.toKnow 는 1~1000자`);
         if (s && s.level != null && !['must', 'good', 'fyi'].includes(s.level)) err(`${sp}.level 은 must|good|fyi`);
         if (!s || !Array.isArray(s.impact) || s.impact.length < 1 || s.impact.length > 4) err(`${sp}.impact 는 1~4개`);
         else s.impact.forEach((m, mi) => { if (!m || !isStr(m.area, 16) || !isStr(m.text, 240)) err(`${sp}.impact[${mi}] 는 area(1~16자)·text(1~240자)`); });

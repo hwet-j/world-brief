@@ -3,16 +3,18 @@ import { View } from 'react-native';
 
 import { ItemCard } from '../../components/ItemCard';
 import { Screen } from '../../components/Screen';
-import { Badge, Card, Chip, Empty, Txt, useUi } from '../../components/ui';
-import { STAGE_LABEL, flowStories } from '../../lib/flow';
-import { slotLabel } from '../../lib/time';
+import { Badge, Card, Chip, Empty, SectionTitle, Txt, useUi } from '../../components/ui';
+import { STAGE_LABEL, flowStories, glossary } from '../../lib/flow';
+import { kstStamp, slotLabel } from '../../lib/time';
 import { useBrief } from '../../store';
 
 const dayLabel = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 
 export default function Flow() {
   const { t } = useUi();
-  const { editions, latest, status, refresh } = useBrief();
+  const { editions, latest, status, refresh, digest } = useBrief();
+  const words = useMemo(() => glossary(editions), [editions]);
+  const [showWords, setShowWords] = useState(false);
   const stories = useMemo(() => flowStories(editions), [editions]);
   const [showOld, setShowOld] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -20,7 +22,40 @@ export default function Flow() {
   const old = stories.filter((s) => !s.current);
 
   return (
-    <Screen title="세계 흐름" subtitle="지금 세상에서 이어지고 있는 큰 이야기들이에요" onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
+    <Screen title="세계 흐름" subtitle="최근 며칠을 종합한 리포트와, 이어지고 있는 큰 이야기" onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
+      {digest ? (
+        <View style={{ gap: 10 }}>
+          <SectionTitle>📰 최근 흐름 종합</SectionTitle>
+          <Card style={{ gap: 10, backgroundColor: t.primarySoft, borderWidth: 0 }}>
+            <Txt size={12} bold color={t.primary}>{`${dayLabel(digest.from)} – ${dayLabel(digest.to)} 브리핑을 종합했습니다${digest.updatedAt ? ` · ${kstStamp(digest.updatedAt)} 작성` : ''}`}</Txt>
+            <Txt size={18} bold>{digest.title}</Txt>
+            <Txt>{digest.lead}</Txt>
+          </Card>
+          {digest.sections.map((sec) => (
+            <Card key={sec.heading} style={{ gap: 8 }}>
+              <Txt size={16} bold>{sec.heading}</Txt>
+              <Txt>{sec.body}</Txt>
+              {sec.keyDates.length ? (
+                <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: t.line, paddingTop: 8 }}>
+                  {sec.keyDates.map((k) => (
+                    <View key={k.date + k.text} style={{ flexDirection: 'row', gap: 8 }}>
+                      <Txt size={12} color={t.faint} style={{ width: 40 }}>{dayLabel(k.date)}</Txt>
+                      <Txt size={13} color={t.sub} style={{ flex: 1 } as never}>{k.text}</Txt>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+            </Card>
+          ))}
+          {digest.outlook ? (
+            <Card style={{ gap: 4 }}>
+              <Txt size={13} bold color={t.primary}>앞으로의 관전 포인트</Txt>
+              <Txt color={t.sub}>{digest.outlook}</Txt>
+            </Card>
+          ) : null}
+        </View>
+      ) : null}
+      {stories.length ? <SectionTitle>🧵 이어지고 있는 이야기</SectionTitle> : null}
       {!latest || !stories.length ? <Empty title="아직 이어지는 이야기가 없어요" hint="브리핑이 쌓이면 같은 이야기가 며칠에 걸쳐 어떻게 이어졌는지 여기에 모여요." /> : null}
       {current.map((s) => {
         const expanded = open === s.id;
@@ -33,14 +68,14 @@ export default function Flow() {
             <Txt bold size={17}>{s.title}</Txt>
             <Txt color={t.sub}>{s.summary}</Txt>
             <View style={{ backgroundColor: t.primarySoft, borderRadius: 10, padding: 10, gap: 2 }}>
-              <Txt size={12} bold color={t.primary}>오늘 달라진 점</Txt>
+              <Txt size={12} bold color={t.primary}>최근 변화</Txt>
               <Txt>{s.today}</Txt>
             </View>
             {expanded ? (
               <View style={{ gap: 10 }}>
                 {s.timeline.length > 1 ? (
                   <View style={{ gap: 6 }}>
-                    <Txt size={12} bold color={t.sub}>이렇게 이어졌어요</Txt>
+                    <Txt size={12} bold color={t.sub}>전개 과정</Txt>
                     {[...s.timeline].reverse().map((p) => (
                       <View key={p.editionId} style={{ flexDirection: 'row', gap: 8 }}>
                         <Txt size={12} color={t.faint} style={{ width: 52 }}>{`${dayLabel(p.date)} ${slotLabel(p.slot)}`}</Txt>
@@ -66,6 +101,17 @@ export default function Flow() {
               <Txt bold>{s.title}</Txt>
               <Txt size={13} color={t.sub}>{s.timeline[s.timeline.length - 1]?.text}</Txt>
               <Txt size={12} color={t.faint}>{`마지막 언급 ${dayLabel(s.lastDate)}`}</Txt>
+            </Card>
+          )) : null}
+        </>
+      ) : null}
+      {words.length ? (
+        <>
+          <Chip label={showWords ? '용어 사전 접기' : `📚 용어 사전 ${words.length}개 보기`} onPress={() => setShowWords((v) => !v)} />
+          {showWords ? words.map((w) => (
+            <Card key={w.term} style={{ gap: 4 }}>
+              <Txt bold>{w.term}</Txt>
+              <Txt color={t.sub}>{w.meaning}</Txt>
             </Card>
           )) : null}
         </>

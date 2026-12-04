@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
+import { parseFeed } from './rss.mjs';
 
 export const TECH_PATH = path.join(ROOT, 'data', 'tech.json');
 export const TOOLS = [
@@ -22,7 +23,34 @@ export const TOOLS = [
   { id: 'polars', name: 'Polars', repo: 'pola-rs/polars' },
   { id: 'dbx-sdk', name: 'Databricks SDK (Python)', repo: 'databricks/databricks-sdk-py' },
   { id: 'terraform-dbx', name: 'Databricks Terraform', repo: 'databricks/terraform-provider-databricks' },
+  { id: 'unity-catalog', name: 'Unity Catalog (OSS)', repo: 'unitycatalog/unitycatalog' },
+  { id: 'mlflow', name: 'MLflow', repo: 'mlflow/mlflow' },
+  { id: 'airbyte', name: 'Airbyte', repo: 'airbytehq/airbyte' },
+  { id: 'dlt', name: 'dlt (data load tool)', repo: 'dlt-hub/dlt' },
+  { id: 'gx', name: 'Great Expectations', repo: 'great-expectations/great_expectations' },
+  { id: 'sqlmesh', name: 'SQLMesh', repo: 'TobikoData/sqlmesh' },
 ];
+
+/** 엔지니어링 블로그 새 글(RSS). 일부가 막혀도 나머지로 진행 */
+export const BLOG_FEEDS = [
+  { source: 'Databricks Blog', url: 'https://www.databricks.com/feed' },
+  { source: 'AWS Big Data Blog', url: 'https://aws.amazon.com/blogs/big-data/feed/' },
+  { source: 'Data Engineering Weekly', url: 'https://www.dataengineeringweekly.com/feed' },
+];
+/** 커뮤니티(Hacker News) 인기글 검색어 */
+export const HN_QUERY = 'databricks OR spark OR dbt OR iceberg OR airflow OR kafka OR "data engineering" OR duckdb';
+
+/** 블로그 새 글 + HN 인기글을 {source,title,url,date} 목록으로 */
+export function newsFrom(blogs, hnHits) {
+  const out = [];
+  for (const b of blogs) for (const it of b.items) out.push({ source: b.source, title: it.title.slice(0, 140), url: it.link, date: it.publishedAt });
+  for (const h of hnHits ?? []) {
+    const url = typeof h.url === 'string' && /^https:\/\//.test(h.url) ? h.url : `https://news.ycombinator.com/item?id=${h.objectID}`;
+    if (!h.title) continue;
+    out.push({ source: `Hacker News ▲${h.points ?? 0}`, title: String(h.title).slice(0, 140), url, date: typeof h.created_at === 'string' ? h.created_at.slice(0, 10) : null });
+  }
+  return out;
+}
 const NEW_DAYS = 7;
 const strip = (s) => String(s ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/[#*>`_\[\]]/g, '').replace(/\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 
@@ -156,9 +184,20 @@ async function main() {
     const mids = [...posts.filter((p) => p.kr && fitsMid(p.years)).slice(0, 10), ...posts.filter((p) => !p.kr && fitsMid(p.years)).sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).slice(0, 8)];
     jobs = { ...a, sources: used, postings: mids.map((p) => ({ title: p.title, company: p.company, url: p.url, date: p.date, years: p.years, skills: p.skills.slice(0, 8), source: p.source, kr: p.kr })) };
   } else console.warn(`채용 공고가 ${posts.length}건뿐이라 이전 분석을 유지해요`);
+  let news = prev.news ?? [];
+  try {
+    const blogs = (await Promise.all(BLOG_FEEDS.map(async (f) => {
+      try { const r = await fetch(f.url, { headers: { 'User-Agent': 'world-brief-bot' }, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return { source: f.source, items: parseFeed(await r.text(), 4) }; }
+      catch (e) { console.warn(`블로그 ${f.source}: 건너뜀 (${e.message})`); return { source: f.source, items: [] }; }
+    })));
+    let hn = [];
+    try { hn = (await getJson(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(HN_QUERY)}&tags=story&numericFilters=${encodeURIComponent(`created_at_i>${Math.floor(Date.now() / 1000) - 7 * 86400},points>=40`)}&hitsPerPage=8`)).hits ?? []; } catch (e) { console.warn(`HN: 건너뜀 (${e.message})`); }
+    const fresh = newsFrom(blogs, hn);
+    if (fresh.length >= 3) news = fresh; else console.warn(`새 글이 ${fresh.length}건뿐이라 이전 목록을 유지해요`);
+  } catch (e) { console.warn(`새 글 수집 실패: ${e.message}`); }
   if (releases.length < 3 && !jobs) { console.error('수집된 것이 너무 적어요. 저장하지 않아요.'); process.exit(1); }
   fs.mkdirSync(path.dirname(TECH_PATH), { recursive: true });
-  fs.writeFileSync(TECH_PATH, `${JSON.stringify({ schemaVersion: 1, updatedAt: new Date().toISOString(), releases, jobs })}\n`);
+  fs.writeFileSync(TECH_PATH, `${JSON.stringify({ schemaVersion: 1, updatedAt: new Date().toISOString(), releases, jobs, news })}\n`);
   console.log(`저장: 버전 ${releases.length}개, 채용 표본 ${jobs?.sample ?? 0}건`);
 }
 

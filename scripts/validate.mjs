@@ -42,3 +42,13 @@ if (bad) {
   process.exit(1);
 }
 console.log(`\n검증 통과: 회차 ${editions.length}개`);
+
+// data/digest.json(최근 흐름 종합)이 있으면 필수 필드를 확인한다
+const DIGEST = new URL('../data/digest.json', import.meta.url);
+if (fs.existsSync(DIGEST)) {
+  const d = JSON.parse(fs.readFileSync(DIGEST, 'utf8'));
+  const ok = d.schemaVersion === 1 && typeof d.title === 'string' && typeof d.lead === 'string' && Array.isArray(d.sections) && d.sections.length > 0
+    && d.sections.every((s) => typeof s.heading === 'string' && typeof s.body === 'string');
+  if (!ok) { console.error('✗ data/digest.json 형식이 틀렸어요'); process.exit(1); }
+  console.log('✓ data/digest.json');
+}

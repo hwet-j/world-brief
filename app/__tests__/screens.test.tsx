@@ -24,6 +24,7 @@ const mockStore = {
   toggleBookmark: jest.fn(async () => true), setNote: jest.fn(), removeBookmark: jest.fn(),
   market: null as import('../src/lib/market').Market | null,
   tech: null as import('../src/lib/tech').Tech | null,
+  guides: [] as never[], digest: null as never,
   newerApk: null as import('../src/lib/update').LatestApk | null, checkUpdate: jest.fn(async () => ({ n: 20, tag: 'apk-20', apkUrl: 'https://github.com/hwet-j/world-brief/releases/download/apk-20/world-brief-20.apk', page: 'https://github.com/hwet-j/world-brief/releases/tag/apk-20', publishedAt: null })),
   cache: jest.fn(async () => ({ editions: 3, bytes: 20_000 })), clearCache: jest.fn(async () => {}),
 };
@@ -103,16 +104,20 @@ test('보관함: 날짜별 목록과 검색(결과·없음)', async () => {
   expect(text(r)).toContain('검색 결과가 없어요');
 });
 
-test('모아보기: 주제별·이슈 추적·지역 비교', async () => {
-  const Explore = require('../src/app/(tabs)/explore').default;
-  const r = await render(<Explore />);
-  expect(text(r)).toContain('주제별');
-  await press(r, '이슈 추적');
-  expect(text(r)).toContain('#반도체');
-  await press(r, '지역 비교');
-  expect(text(r)).toContain('vs');
-  mockStore.latest = null as never;
-  expect(text(await render(<Explore />))).toContain('아직 볼 브리핑이 없어요');
+test('관심사 탭: 글 목록을 펼쳐 본다 / 흐름 탭: 종합 리포트와 용어 사전', async () => {
+  const Guides = require('../src/app/(tabs)/guides').default;
+  mockStore.guides = [{ id: 'g', emoji: '🔐', title: '테스트 글', asOf: '2026-12-03', lead: '리드 문장', sections: [{ heading: '소제목', body: '본문 내용', bullets: [] }], terms: [], sources: [] }] as never;
+  const r = await render(<Guides />);
+  expect(text(r)).toContain('테스트 글');
+  await press(r, '테스트 글');
+  expect(text(r)).toContain('본문 내용');
+  mockStore.guides = [] as never;
+  expect(text(await render(<Guides />))).toContain('아직 글이 없어요');
+  const Flow = require('../src/app/(tabs)/flow').default;
+  mockStore.digest = { updatedAt: '2026-12-04T19:00:00+09:00', from: '2026-12-02', to: '2026-12-04', title: '종합 제목', lead: '종합 리드', sections: [{ heading: '섹션', body: '섹션 본문', keyDates: [{ date: '2026-12-03', text: '사건' }] }], outlook: '전망' } as never;
+  const f = text(await render(<Flow />));
+  expect(f).toContain('종합 제목');
+  expect(f).toContain('앞으로의 관전 포인트');
 });
 
 test('저장·설정·회차·지역·태그 화면', async () => {
@@ -150,9 +155,9 @@ test('세계 흐름: 이어지는 이야기와 타임라인', async () => {
   expect(t).toContain('세계 흐름');
   expect(t).toContain('반도체 경쟁');
   expect(t).toContain('관세 갈등');
-  expect(t).toContain('오늘 달라진 점');
+  expect(t).toContain('최근 변화');
   await press(r, '관세 갈등');
-  expect(text(r)).toContain('이렇게 이어졌어요');
+  expect(text(r)).toContain('전개 과정');
   await press(r, '지난 이야기');
   expect(text(r)).toContain('잠잠해졌어요');
 });
@@ -185,13 +190,14 @@ test('엔지니어: 없으면 안내, 있으면 버전·공고 동향(3년차 �
   mockStore.tech = null;
   let r = await render(<Engineer />);
   expect(text(r)).toContain('아직 엔지니어 정보가 없어요');
-  mockStore.tech = { updatedAt: '2026-12-02T02:00:00Z', releases: [
+  mockStore.tech = { updatedAt: '2026-12-02T02:00:00Z', news: [{ source: 'Databricks Blog', title: '새 블로그 글', url: 'https://b.example/1', date: '2026-12-03' }], releases: [
     { id: 'spark', name: 'Apache Spark', version: 'v4.1.1', prevVersion: 'v4.1.0', publishedAt: '2026-12-01', url: 'https://github.com/apache/spark/releases/tag/v4.1.1', notes: '버그 수정', isNew: true, stale: false },
   ], jobs: { sample: 40, midSample: 28, krSample: 0, krMidSample: 0, krMidSkills: [], skills: [{ name: 'SQL', count: 38, pct: 95 }], midSkills: [{ name: 'Spark', count: 20, pct: 71 }], yearsDist: { '3': 10 }, sources: ['Remotive', 'HN'],
     postings: [{ title: 'Data Engineer', company: 'Acme', url: 'https://a.com/1', date: '2026-12-01', years: 3, skills: ['Spark', 'SQL'], source: 'HN', kr: false }] } };
   r = await render(<Engineer />);
   const t = text(r);
   expect(t).toContain('도구 최신 버전');
+  expect(text(await render(React.createElement(require('../src/app/(tabs)/engineer').default)))).toContain('새 블로그 글');
   expect(t).toContain('v4.1.1');
   expect(t).toContain('NEW');
   expect(t).toContain('Spark');
