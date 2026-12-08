@@ -1,8 +1,10 @@
 import * as WebBrowser from 'expo-web-browser';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { Screen } from '../../components/Screen';
+import { SearchBar } from '../../components/SearchBar';
+import { textMatch } from '../../lib/search';
 import { Card, Empty, Txt, useUi } from '../../components/ui';
 import { useBrief } from '../../store';
 
@@ -11,11 +13,15 @@ export default function GuidesScreen() {
   const { t } = useUi();
   const { guides } = useBrief();
   const [open, setOpen] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const shown = useMemo(() => guides.filter((g) => textMatch(q, g.title, g.lead, ...g.sections.flatMap((s) => [s.heading, s.body, ...s.bullets]), ...g.terms.flatMap((x) => [x.term, x.easy]))), [guides, q]);
   return (
     <Screen title="📘 관심사 풀이" subtitle="궁금했던 주제를 쉽게 풀어 정리했어요">
+      {guides.length ? <SearchBar value={q} onChange={setQ} placeholder="관심사 글 검색 (예: 엘니뇨)" label="관심사 검색" /> : null}
+      {guides.length && !shown.length ? <Empty icon="search-outline" title="찾는 글이 없어요" hint="다른 낱말로 찾아보세요." /> : null}
       {guides.length === 0 ? <Empty icon="book-outline" title="아직 글이 없어요" hint="새로고침하면 불러와요." /> : null}
-      {guides.map((g) => {
-        const isOpen = open === g.id;
+      {shown.map((g) => {
+        const isOpen = open === g.id || (!!q.trim() && shown.length <= 2);
         return (
           <Card key={g.id} style={{ gap: 12 }} onPress={() => setOpen(isOpen ? null : g.id)} label={`${g.title} ${isOpen ? '접기' : '펼치기'}`}>
             <Txt size={18} bold>{`${g.emoji} ${g.title}`}</Txt>

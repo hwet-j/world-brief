@@ -2,9 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { ItemCard } from '../../components/ItemCard';
+import { router } from 'expo-router';
 import { Screen } from '../../components/Screen';
-import { Badge, Card, Chip, Empty, SectionTitle, Txt, useUi } from '../../components/ui';
-import { STAGE_LABEL, flowStories, glossary } from '../../lib/flow';
+import { SearchBar } from '../../components/SearchBar';
+import { Badge, Button, Card, Chip, Empty, SectionTitle, Txt, useUi } from '../../components/ui';
+import { STAGE_LABEL, flowStories } from '../../lib/flow';
+import { textMatch } from '../../lib/search';
 import { kstStamp, slotLabel } from '../../lib/time';
 import { useBrief } from '../../store';
 
@@ -13,9 +16,9 @@ const dayLabel = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10
 export default function Flow() {
   const { t } = useUi();
   const { editions, latest, status, refresh, digest } = useBrief();
-  const words = useMemo(() => glossary(editions), [editions]);
-  const [showWords, setShowWords] = useState(false);
-  const stories = useMemo(() => flowStories(editions), [editions]);
+  const [q, setQ] = useState('');
+  const allStories = useMemo(() => flowStories(editions), [editions]);
+  const stories = useMemo(() => allStories.filter((s) => textMatch(q, s.title, s.summary, s.today, ...s.timeline.map((p) => p.text), ...s.items.map((x) => x.item.title))), [allStories, q]);
   const [showOld, setShowOld] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const current = stories.filter((s) => s.current);
@@ -23,7 +26,8 @@ export default function Flow() {
 
   return (
     <Screen title="세계 흐름" subtitle="최근 며칠을 종합한 리포트와, 이어지고 있는 큰 이야기" onRefresh={() => refresh({ force: true })} refreshing={status.refreshing}>
-      {digest ? (
+      <SearchBar value={q} onChange={setQ} placeholder="이야기·흐름 검색 (예: 관세)" label="흐름 검색" />
+      {digest && !q.trim() ? (
         <View style={{ gap: 10 }}>
           <SectionTitle>📰 최근 흐름 종합</SectionTitle>
           <Card style={{ gap: 10, backgroundColor: t.primarySoft, borderWidth: 0 }}>
@@ -56,7 +60,8 @@ export default function Flow() {
         </View>
       ) : null}
       {stories.length ? <SectionTitle>🧵 이어지고 있는 이야기</SectionTitle> : null}
-      {!latest || !stories.length ? <Empty title="아직 이어지는 이야기가 없어요" hint="브리핑이 쌓이면 같은 이야기가 며칠에 걸쳐 어떻게 이어졌는지 여기에 모여요." /> : null}
+      {q.trim() && !stories.length ? <Empty icon="search-outline" title="찾는 이야기가 없어요" hint="다른 낱말로 찾아보세요." /> : null}
+      {!q.trim() && (!latest || !stories.length) ? <Empty title="아직 이어지는 이야기가 없어요" hint="브리핑이 쌓이면 같은 이야기가 며칠에 걸쳐 어떻게 이어졌는지 여기에 모여요." /> : null}
       {current.map((s) => {
         const expanded = open === s.id;
         return (
@@ -105,17 +110,7 @@ export default function Flow() {
           )) : null}
         </>
       ) : null}
-      {words.length ? (
-        <>
-          <Chip label={showWords ? '용어 사전 접기' : `📚 용어 사전 ${words.length}개 보기`} onPress={() => setShowWords((v) => !v)} />
-          {showWords ? words.map((w) => (
-            <Card key={w.term} style={{ gap: 4 }}>
-              <Txt bold>{w.term}</Txt>
-              <Txt color={t.sub}>{w.meaning}</Txt>
-            </Card>
-          )) : null}
-        </>
-      ) : null}
+      <Button title="📚 용어 사전 열기" kind="soft" onPress={() => router.push('/glossary')} />
     </Screen>
   );
 }

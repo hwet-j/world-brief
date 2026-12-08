@@ -4,7 +4,8 @@ export type Topic = 'politics' | 'economy' | 'society' | 'world' | 'tech' | 'sec
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface Source { name: string; url: string; lang?: string }
-export interface Term { term: string; meaning: string }
+/** meaning = 이 소식에서의 뜻, general = 주제와 무관한 일반적인 뜻(선택). 같은 낱말이 분야마다 다르게 쓰이므로 둘을 나눠 적는다 */
+export interface Term { term: string; meaning: string; general?: string }
 export interface Item {
   id: string; topic: Topic; title: string; summary: string; whyItMatters?: string;
   /** (예전 회차) 한두 문장 풀이 — 이제는 요약에 포함. 있으면 요약 위에 그대로 보여 준다 */

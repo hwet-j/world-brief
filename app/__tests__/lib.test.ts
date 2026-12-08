@@ -17,7 +17,7 @@ test('검색: 한글 부분일치, 여러 낱말 AND, 태그·출처명, 최신 
   expect(searchEditions(eds, '복지')[0].field).toBe('tag');
   expect(searchEditions(eds, '없는낱말')).toEqual([]);
   expect(searchEditions(eds, '   ')).toEqual([]);
-  expect(searchEditions(eds, '반도체', 2)).toHaveLength(2);
+  expect(searchEditions(eds, '반도체', { limit: 2 })).toHaveLength(2);
   expect(searchEditions(eds, '미국')[0]).toBeUndefined(); // 지역 이름은 검색 대상이 아님
 });
 

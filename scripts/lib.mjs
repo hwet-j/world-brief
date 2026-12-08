@@ -75,7 +75,7 @@ export function validateEdition(e, fileId) {
       if (it.background != null && !isStr(it.background, 600)) err(`${ip}.background 는 1~600자`);
       if (it.terms != null) {
         if (!Array.isArray(it.terms) || it.terms.length > 5) err(`${ip}.terms 는 최대 5개`);
-        else it.terms.forEach((x, xi) => { if (!x || !isStr(x.term, 40) || !isStr(x.meaning, 300)) err(`${ip}.terms[${xi}] 형식(term 1~40자, meaning 1~300자)`); });
+        else it.terms.forEach((x, xi) => { if (!x || !isStr(x.term, 40) || !isStr(x.meaning, 300) || (x.general != null && !isStr(x.general, 200))) err(`${ip}.terms[${xi}] 형식(term 1~40자, meaning 1~300자, general 선택 1~200자)`); });
       }
       if (it.isUpdate != null && typeof it.isUpdate !== 'boolean') err(`${ip}.isUpdate 는 boolean`);
       if (it.tags != null && (!Array.isArray(it.tags) || it.tags.length > 5 || !it.tags.every((t) => isStr(t, 24)))) err(`${ip}.tags 는 최대 5개, 각 1~24자`);

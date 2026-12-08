@@ -1,4 +1,4 @@
-import { flowStories, glossary } from '../src/lib/flow';
+import { flowStories } from '../src/lib/flow';
 import { parseEdition } from '../src/lib/parse';
 import { allEditions, edition, raw } from './helpers';
 
@@ -35,10 +35,3 @@ test('이야기별 타임라인: 같은 id 를 날짜순으로 잇고, 같은 �
   expect(old.current).toBe(false);
 });
 
-test('용어사전: 같은 용어는 최신 설명, 가나다순, 등장 횟수', () => {
-  const g = glossary(allEditions());
-  expect(g.map((x) => x.term)).toEqual(['GDP', '관세'].sort((a, b) => a.localeCompare(b, 'ko')));
-  const tariff = g.find((x) => x.term === '관세')!;
-  expect(tariff.meaning).toBe('수입품에 붙는 세금(최신 설명).');
-  expect(tariff.count).toBe(2);
-});

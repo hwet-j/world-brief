@@ -87,3 +87,10 @@ test('해설(explainer): 정상은 통과, 구역·영향·항목 id 오류는 �
   assert.match(validateEdition(edition({ explainer: explainer({ sections: [sec({ items: ['nope'] })] }) })).join('\n'), /항목 id 에 없어요/);
   assert.match(validateEdition(edition({ explainer: explainer({ lead: '<b>굵게</b>' }) })).join('\n'), /HTML/);
 });
+
+test('용어: general(일반 뜻)은 선택이고 200자 이하', () => {
+  const withTerms = (terms) => edition({ regions: [region('KR', [item('kr-1', { terms })]), region('US', [item('us-1')]), region('JP', [item('jp-1')])] });
+  assert.deepEqual(validateEdition(withTerms([{ term: '모델', meaning: '이 소식에서의 뜻', general: '일반적인 뜻' }]), '2026-11-27-am'), []);
+  assert.deepEqual(validateEdition(withTerms([{ term: '모델', meaning: '이 소식에서의 뜻' }]), '2026-11-27-am'), []);
+  assert.match(validateEdition(withTerms([{ term: '모델', meaning: 'x', general: 'ㄱ'.repeat(201) }]), '2026-11-27-am').join('\n'), /general/);
+});
