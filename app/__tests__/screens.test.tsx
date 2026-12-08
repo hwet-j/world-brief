@@ -97,7 +97,7 @@ test('보관함: 날짜별 목록과 검색(결과·없음)', async () => {
   const r = await render(<Archive />);
   expect(text(r)).toContain('11월 27일 (금)');
   expect(text(r)).toContain('저녁');
-  const input = r.root.findByProps({ accessibilityLabel: '브리핑 검색' });
+  const input = r.root.findByProps({ accessibilityLabel: '소식 검색' });
   await act(async () => { input.props.onChangeText('반도체'); });
   expect(text(r)).toContain('3건');
   await act(async () => { input.props.onChangeText('zzzz없음'); });
@@ -118,6 +118,33 @@ test('관심사 탭: 글 목록을 펼쳐 본다 / 흐름 탭: 종합 리포트�
   const f = text(await render(<Flow />));
   expect(f).toContain('종합 제목');
   expect(f).toContain('앞으로의 관전 포인트');
+});
+
+test('용어 탭: 일반 뜻과 소식별 쓰임, 검색', async () => {
+  const Glossary = require('../src/app/(tabs)/glossary').default;
+  const ed = structuredClone(mockStore.editions[0]) as typeof mockStore.editions[0];
+  ed.regions[0].items[0].topic = 'tech';
+  ed.regions[0].items[0].terms = [{ term: '모델', meaning: 'AI가 학습한 결과물.', general: '단순하게 나타낸 틀이나 본보기.' }];
+  const prev = mockStore.editions; mockStore.editions = [ed] as never;
+  const r = await render(<Glossary />);
+  expect(text(r)).toContain('모델');
+  expect(text(r)).toContain('일반적인 뜻');
+  expect(text(r)).toContain('단순하게 나타낸 틀이나 본보기.');
+  const input = r.root.findByProps({ accessibilityLabel: '용어 검색' });
+  await act(async () => { input.props.onChangeText('zzzz없음'); });
+  expect(text(r)).toContain('찾는 용어가 없어요');
+  await act(async () => { input.props.onChangeText('학습한'); });
+  expect(text(r)).toContain('모델');
+  mockStore.editions = prev;
+});
+
+test('오늘 탭: 검색 입력줄이 검색 화면으로 이동', async () => {
+  const Today = require('../src/app/(tabs)/index').default;
+  const r = await render(<Today />);
+  const bar = r.root.findByProps({ accessibilityLabel: '소식 검색 열기' });
+  await act(async () => { bar.props.onPress(); });
+  const { router } = require('expo-router');
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/archive', params: { focus: '1' } });
 });
 
 test('저장·설정·회차·지역·태그 화면', async () => {

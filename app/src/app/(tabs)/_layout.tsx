@@ -25,6 +25,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="flow" options={tab('흐름', 'trending-up', 'trending-up-outline')} />
       <Tabs.Screen name="archive" options={{ href: null }} />
       <Tabs.Screen name="guides" options={tab('관심사', 'book', 'book-outline')} />
+      <Tabs.Screen name="glossary" options={tab('용어', 'library', 'library-outline')} />
       <Tabs.Screen name="saved" options={{ href: null }} />
       <Tabs.Screen name="settings" options={tab('설정', 'settings', 'settings-outline')} />
     </Tabs>

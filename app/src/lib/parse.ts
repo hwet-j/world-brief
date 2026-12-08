@@ -24,7 +24,9 @@ function parseTerm(raw: unknown): Term | null {
   if (!isObj(raw)) return null;
   const term = str(raw.term, 40);
   const meaning = str(raw.meaning, 300);
-  return term && meaning ? { term, meaning } : null;
+  if (!term || !meaning) return null;
+  const general = str(raw.general, 200);
+  return general ? { term, meaning, general } : { term, meaning };
 }
 
 function parseItem(raw: unknown, where: string, warnings: string[]): Item | null {

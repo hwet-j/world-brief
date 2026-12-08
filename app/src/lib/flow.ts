@@ -1,5 +1,5 @@
 import { cmpId } from './time';
-import type { Edition, FlowStage, Item, Region, Slot, Term } from './types';
+import type { Edition, FlowStage, Item, Region, Slot } from './types';
 
 export interface FlowPoint { date: string; slot: Slot; editionId: string; text: string }
 export interface FlowStory {
@@ -40,19 +40,4 @@ export function flowStories(editions: Edition[]): FlowStory[] {
   const rank = (s: FlowStory) => (s.current ? 0 : 1);
   const stageRank: Record<FlowStage, number> = { new: 0, ongoing: 1, cooling: 2 };
   return [...map.values()].sort((a, b) => rank(a) - rank(b) || b.lastDate.localeCompare(a.lastDate) || stageRank[a.stage] - stageRank[b.stage] || b.timeline.length - a.timeline.length);
-}
-
-export interface GlossaryEntry extends Term { count: number; lastDate: string }
-
-/** 모든 회차의 용어 풀이를 한곳에 (같은 용어는 최신 설명, 가나다순) */
-export function glossary(editions: Edition[]): GlossaryEntry[] {
-  const map = new Map<string, GlossaryEntry>();
-  for (const e of [...editions].sort((a, b) => cmpId(a.id, b.id))) {
-    for (const r of e.regions) for (const it of r.items) for (const t of it.terms) {
-      const key = t.term.trim().toLowerCase();
-      const cur = map.get(key);
-      map.set(key, { term: t.term, meaning: t.meaning, count: (cur?.count ?? 0) + 1, lastDate: e.date });
-    }
-  }
-  return [...map.values()].sort((a, b) => a.term.localeCompare(b.term, 'ko'));
 }
