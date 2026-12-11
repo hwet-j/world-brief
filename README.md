@@ -11,8 +11,8 @@ Claude Code 예약 작업 ──(수집·요약·검증)──▶ data/editions/
 
 ## 구조
 - `data/editions/YYYY-MM-DD-am|md|pm|ev.json` — 한 번의 브리핑(회차). 스키마: [`docs/schema.md`](docs/schema.md)
-- `data/market.json` — 환율(달러/원·엔/원·달러/엔)·주가(코스피·코스닥·삼성전자·SK하이닉스, S&P500·나스닥·다우·엔비디아·애플·마이크로소프트)와 최근 3개월 추이. `scripts/fetch-market.mjs` 가 하루 3회 갱신
-- `data/tech.json` — 데이터 엔지니어링 도구(Spark·Delta·Iceberg·Airflow·dbt·Kafka·Flink 등) 최신 버전과 데이터 엔지니어 공고의 요구 기술 통계(3년차 기준). `scripts/fetch-tech.mjs` 가 하루 3회 갱신
+- `data/market.json` — 환율(달러/원·엔/원·달러/엔)·주가(코스피·코스닥·삼성전자·SK하이닉스, S&P500·나스닥·다우·엔비디아·애플·마이크로소프트)와 최근 3개월 추이. `scripts/fetch-market.mjs` 가 갱신(깃허브 액션, 15분 간격 예약·실제 실행은 깃허브 사정에 따라 드물 수 있음)
+- `data/tech.json` — 데이터 엔지니어링 도구(Spark·Delta·Iceberg·Airflow·dbt·Kafka·Flink 등) 최신 버전과 데이터 엔지니어 공고의 요구 기술 통계(3년차 기준). `scripts/fetch-tech.mjs` 가 갱신(깃허브 액션, 15분 간격 예약·실제 실행은 깃허브 사정에 따라 드물 수 있음)
 - 회차의 `explainer` — 매 업데이트마다 '무슨 일 · 알아두면 좋은 것 · 어디에 영향'을 아주 쉽게 풀어 쓴 해설. 앱 오늘 화면 맨 위 '📖 오늘 소식, 아주 쉽게'
 - `data/index.json` — 회차 목록(최신순). `scripts/build-index.mjs` 가 자동 생성
 - `scripts/validate.mjs` — 회차 파일 검증 (스키마·출처 URL·길이·중복)
