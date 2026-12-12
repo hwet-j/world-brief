@@ -1,0 +1,1831 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-12-pm",
+  "date": "2026-12-12",
+  "slot": "pm",
+  "generatedAt": "2026-12-12T14:55:24+09:00",
+  "title": "12월 12일 오후 브리핑",
+  "headline": [
+    "🇰🇷 국민의힘이 울산까지 이어 가며 조희대 대법원장 탄핵 규탄 장외 여론전을 계속하고, 헌재는 주심을 정해 첫 대법원장 탄핵심판 검토에 들어갔습니다",
+    "🇰🇷 석유 최고가격이 12일부터 ℓ당 60원 내려가고, 이재명 대통령 국정 지지율은 35%로 출범 이후 최저를 기록했습니다",
+    "🇺🇸 미 상원이 내년 3월 19일까지 정부 자금을 잇는 임시 예산안을 통과시켜 셧다운을 막았습니다",
+    "🇺🇸 트럼프 대통령이 푸틴과 연말연초 두 차례 휴전, 대규모 포로 교환에 합의했다고 밝혔고, 엔비디아 황 CEO는 정보위 비공개 청문에 다시 출석했습니다",
+    "🎲 안세영의 57연승이 끝났고 GTA 6가 게임 어워드를 휩쓸었으며, 쌍둥이자리 유성우가 13~14일 극대기를 맞습니다"
+  ],
+  "regions": [
+    {
+      "code": "PICK",
+      "name": "나를 위한 정보",
+      "flag": "🎯",
+      "summary": "나스닥 야간거래, 다음 주 일정, AI 해킹, 디지털자산 제도 소식과 데이터 도구 이야기를 골랐습니다.",
+      "items": [
+        {
+          "id": "pick-1",
+          "topic": "money",
+          "title": "미국 증시 야간거래 첫 주 53조 원…반도체 레버리지 ETF에 몰려",
+          "summary": "미국 증시의 야간 세션이 6일 시작됐고 6~10일 다섯 번의 거래대금이 403억 달러(약 53조 원)에 달했습니다. 체결은 1100만 건이었고 반도체 레버리지 ETF에 거래가 몰렸습니다. 투자 권유가 아니라 시장 동향 소개입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "재테크",
+            "미국증시",
+            "야간거래"
+          ],
+          "sources": [
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/stock/12232543",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "한국에서 낮 시간 대신 야간에도 해외 주식을 거래하는 환경이 넓어졌습니다.",
+          "easy": "밤에도 미국 주식을 사고팔 수 있게 됐고, 첫 주에 약 53조 원이 거래됐습니다.",
+          "terms": [
+            {
+              "term": "레버리지 ETF",
+              "general": "기초지수 수익률의 배수를 추종하는 상장지수펀드",
+              "meaning": "반도체 지수 등 변동의 몇 배로 움직이도록 설계돼 손실도 커질 수 있는 상품입니다"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "pick-2",
+          "topic": "money",
+          "title": "다음 주 변수: 미중 정상 만남, 오라클·마이크론 실적, 일본은행 금리 결정",
+          "summary": "한국경제는 다음 주 국내 증시가 오라클·마이크론 실적과 미·중 정상회담, 일본은행(BOJ)의 기준금리 결정 영향을 받을 전망이라고 정리했습니다. 이코노미스트 54명 중 53명은 BOJ가 18일 0.25%포인트 인상할 것으로 예상했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "재테크",
+            "증시",
+            "일정"
+          ],
+          "sources": [
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/202612125758i",
+              "lang": "ko"
+            },
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/11/economy/boj-rate-hikes-december-march/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "외국인 매수세 복귀 여부가 환율과 코스피 방향에 영향을 줄 수 있습니다.",
+          "easy": "다음 주 증시와 환율을 흔들 일정이 몰려 있습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "pick-3",
+          "topic": "policy",
+          "title": "디지털자산기본법 앞두고 핀테크·은행·증권사 가상자산 시장 진출 채비",
+          "summary": "연합뉴스는 디지털자산기본법 제도화를 앞두고 핀테크·은행·증권사가 가상자산 시장에 진출한다고 전했습니다. 또 고수익과 상장을 내세운 '코인 다단계'가 처벌 사각지대인지, 이 법이 메울 수 있을지 짚었습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "제도·정책",
+            "가상자산",
+            "제도"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261211175700002",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261211174900002",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "가상자산 투자자 보호 장치와 제도권 편입 속도에 영향을 줍니다.",
+          "easy": "코인 거래 관련 법이 만들어지면 금융회사들이 본격적으로 뛰어들 준비를 하고 있습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "pick-4",
+          "topic": "policy",
+          "title": "다음 주 경제: 11월 고용 지표 발표, 물가지수 개편",
+          "summary": "연합뉴스는 다음 주 11월 고용 성적표가 나오고 물가지수가 개편된다고 소개했습니다. 세부 수치는 발표 후 확인이 필요합니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "제도·정책",
+            "고용",
+            "물가"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212017300002",
+              "lang": "ko"
+            }
+          ],
+          "easy": "취업자 수와 물가 통계 발표가 예정돼 있고, 물가지수 기준이 개편됩니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "pick-5",
+          "topic": "data",
+          "title": "Databricks, 기업 데이터용 에이전트 검색 모델 ‘Instructed-Retriever-2’ 공개",
+          "summary": "Databricks는 여러 유형의 기업 데이터를 위한 단일 에이전트 검색 모델 Instructed-Retriever-2를 소개했습니다. 프런티어급 검색 품질을 내세웠고 세부 성능 수치는 원문에서 확인해야 합니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "Databricks",
+            "검색"
+          ],
+          "sources": [
+            {
+              "name": "Databricks",
+              "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "사내 문서·테이블 검색(RAG) 설계에 참고할 만한 방향입니다.",
+          "easy": "회사 안의 여러 종류 데이터를 한 모델로 찾아 주는 AI 검색 기능입니다.",
+          "terms": [
+            {
+              "term": "RAG",
+              "general": "AI가 답하기 전에 외부 자료를 검색해 참고하는 방식",
+              "meaning": "기업 데이터를 검색해 모델 답변의 근거로 쓰는 구조입니다"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "pick-6",
+          "topic": "data",
+          "title": "네이버 D2, JuiceFS P2P 워밍업…GPU 노드끼리 캐시를 나눠 채운다",
+          "summary": "네이버 D2는 AI 모델 학습·서빙 때 가중치와 데이터를 공유 파일 시스템에 올려 쓰는 구조에서, GPU 노드들이 캐시를 서로 나눠 채우는 JuiceFS P2P 워밍업을 소개했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "GPU",
+            "네이버"
+          ],
+          "sources": [
+            {
+              "name": "네이버 D2",
+              "url": "https://d2.naver.com/helloworld/9583491",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "대용량 데이터 로딩 병목을 줄이는 아이디어로 참고할 수 있습니다.",
+          "easy": "AI 학습 서버들이 서로 데이터를 나눠 가져와 준비 시간을 줄이는 방법입니다.",
+          "publishedAt": "2026-12-10"
+        },
+        {
+          "id": "pick-7",
+          "topic": "data",
+          "title": "카카오 if(kakao)26 발표를 숏츠로 자동화하며 배운 AI 편집과 검토의 경계",
+          "summary": "카카오 테크는 if(kakao)26 기술 세션을 숏츠로 옮기는 과정에서 구간 선택과 화면 구성 등에 AI를 쓰며 배운 점을 공유했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "AI",
+            "카카오"
+          ],
+          "sources": [
+            {
+              "name": "카카오 테크",
+              "url": "https://tech.kakao.com/posts/852",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "AI 자동화에서 사람 검토 지점을 정하는 실무 사례입니다.",
+          "easy": "기술 발표 영상을 AI로 짧게 만들 때 사람이 꼭 확인해야 할 부분이 어디인지 정리한 글입니다.",
+          "publishedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "데이터 엔지니어링",
+      "flag": "🛠️",
+      "summary": "Databricks의 로컬 코딩 에이전트 정식 출시와 Delta Lake 4.5.0, AWS의 Iceberg·벡터 검색 기능이 새로 나왔습니다.",
+      "items": [
+        {
+          "id": "de-1",
+          "topic": "release",
+          "title": "Databricks Genie Code CLI 정식 출시(GA)",
+          "summary": "Databricks는 Genie Code CLI가 정식 출시됐고 모든 사용자가 쓸 수 있다고 밝혔습니다. 로컬 프로젝트와 Databricks 모두에서 Databricks가 만든 스킬과 비즈니스 맥락을 활용해 별도 설정 없이 동작한다고 합니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Databricks",
+            "Genie"
+          ],
+          "sources": [
+            {
+              "name": "Databricks",
+              "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "파이프라인·노트북 작업을 로컬에서 에이전트에게 맡기는 방식을 시험해 볼 수 있습니다.",
+          "easy": "내 컴퓨터 터미널에서 데이터·AI 작업을 도와주는 코딩 에이전트를 누구나 쓸 수 있게 됐습니다.",
+          "background": "코딩 에이전트가 IDE나 터미널 안으로 들어오는 흐름이 데이터 플랫폼에도 확산되고 있습니다.",
+          "terms": [
+            {
+              "term": "GA(정식 출시)",
+              "meaning": "베타를 지나 모든 사용자에게 공식 제공되는 상태입니다"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "de-2",
+          "topic": "release",
+          "title": "Delta Lake 4.5.0 릴리스",
+          "summary": "GitHub에 Delta Lake 4.5.0이 최신 릴리스로 올라왔습니다. 수집된 본문에는 변경 목록이 없어, 어떤 기능이 추가됐는지는 릴리스 노트에서 직접 확인해야 합니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "DeltaLake"
+          ],
+          "sources": [
+            {
+              "name": "GitHub delta",
+              "url": "https://github.com/delta-io/delta/releases/tag/v4.5.0",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "사용 중인 Spark·Databricks 런타임과의 호환 여부를 먼저 점검하세요.",
+          "easy": "레이크하우스 저장 포맷 Delta Lake의 새 버전이 나왔습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "de-3",
+          "topic": "data",
+          "title": "Redshift, Iceberg v3 테이블을 레이크 안에서 직접 변환",
+          "summary": "AWS 빅데이터 블로그는 Amazon Redshift와 Apache Iceberg v3를 함께 써서 컬럼 추가나 변경 추적 같은 작업을 별도 도구 없이 데이터 레이크 안에서 처리하는 방법을 소개했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "데이터",
+            "Redshift",
+            "Iceberg"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/transform-data-lakes-in-place-with-amazon-redshift-and-apache-iceberg-v3/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "Iceberg를 공통 포맷으로 쓰는 조직에서 중복 파이프라인을 줄일 수 있습니다.",
+          "easy": "데이터를 밖으로 옮기지 않고 Iceberg 테이블 안에서 바로 고치고 변경 내역도 추적하는 방법입니다.",
+          "terms": [
+            {
+              "term": "Apache Iceberg",
+              "meaning": "여러 엔진이 같은 데이터를 안전하게 공유하게 해 주는 오픈 테이블 포맷입니다"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "de-4",
+          "topic": "release",
+          "title": "Redshift에서 Iceberg 테이블 타임트래블(AS OF TIMESTAMP)",
+          "summary": "Amazon Redshift가 AS OF TIMESTAMP 절로 Iceberg 테이블의 과거 데이터를 조회할 수 있게 됐습니다. 지표가 최근 몇 주 동안 어떻게 변했는지 분석할 때 쓸 수 있습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Redshift",
+            "Iceberg"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/time-travel-for-apache-iceberg-tables-in-amazon-redshift/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "데이터 정정·재처리 후 이전 결과를 비교하거나 감사 재현할 때 유용합니다.",
+          "easy": "과거 시점의 데이터를 SQL 한 줄로 그대로 조회할 수 있습니다.",
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "de-5",
+          "topic": "release",
+          "title": "OpenSearch Service, 조 단위 벡터 검색 지원",
+          "summary": "Amazon OpenSearch Service가 한 도메인에서 조 단위 벡터를 저장·검색할 수 있게 됐습니다. OpenSearch 3.9 이상에서 자주 쓰는 데이터 기준 p90 지연 25ms 미만, 재현율 90% 초과를 제시하고, 비용 최적화 저장으로 기본 설정보다 벡터당 비용이 40배 이상 낮다고 설명했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "OpenSearch",
+            "벡터"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/performant-low-cost-trillion-vector-search-on-amazon-opensearch-service/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "대규모 RAG·추천 시스템의 인프라 비용을 다시 계산해 볼 수 있습니다.",
+          "easy": "AI 검색용 벡터를 아주 많이, 싸게 저장하고 빠르게 찾을 수 있게 됐습니다.",
+          "terms": [
+            {
+              "term": "p90 지연",
+              "meaning": "요청의 90%가 이 시간 안에 응답한다는 의미입니다"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "de-6",
+          "topic": "release",
+          "title": "Databricks, 리전·클라우드 간 공유 데이터 복제(OpenSharing Global Distribution, 베타)",
+          "summary": "Databricks 12월 릴리스 노트에 공유 데이터를 리전과 클라우드를 넘어 복제하는 OpenSharing Global Distribution(베타)이 올라왔습니다. 릴리스는 단계적으로 적용됩니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Databricks"
+          ],
+          "sources": [
+            {
+              "name": "Databricks 릴리스 노트",
+              "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#replicate-shared-data-across-regions-and-clouds-with-opensharing-global-distribution-beta",
+              "lang": "en"
+            }
+          ],
+          "easy": "공유한 데이터를 다른 지역·클라우드로 복제해 전달하는 베타 기능입니다.",
+          "publishedAt": "2026-12-14"
+        },
+        {
+          "id": "de-7",
+          "topic": "release",
+          "title": "Fabric SQL 분석 엔드포인트 새 메타데이터 동기화 GA·기존 엔드포인트 업그레이드 API(프리뷰)",
+          "summary": "Microsoft Fabric이 SQL 분석 엔드포인트의 새 메타데이터 동기화를 GA로 내놨고, 기존 엔드포인트를 올리는 업그레이드 API는 프리뷰로 제공합니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "Fabric"
+          ],
+          "sources": [
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/New-metadata-sync-on-SQL-analytics-endpoint-Generally-Available/ba-p/5446933",
+              "lang": "en"
+            },
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Upgrade-existing-SQL-analytics-endpoints-with-the-new-metadata/ba-p/5446936",
+              "lang": "en"
+            }
+          ],
+          "easy": "레이크하우스 테이블이 바뀌면 SQL 쪽에도 더 빨리 반영되는 기능이 정식 출시됐습니다.",
+          "publishedAt": "2026-12-04"
+        },
+        {
+          "id": "de-8",
+          "topic": "release",
+          "title": "OneLake 온디맨드 과금: 쓴 만큼만 지불",
+          "summary": "Microsoft OneLake가 온디맨드 과금을 소개했습니다. OneLake나 여러 클라우드에 있는 데이터를 하나의 개방형 레이크로 묶는 서비스입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전",
+            "OneLake"
+          ],
+          "sources": [
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/On-Demand-Billing-for-OneLake-Pay-Only-for-What-You-Use/ba-p/5428932",
+              "lang": "en"
+            }
+          ],
+          "easy": "저장소 비용을 쓴 만큼만 내는 방식이 도입됩니다.",
+          "publishedAt": "2026-12-01"
+        },
+        {
+          "id": "de-9",
+          "topic": "data",
+          "title": "“DuckDB가 PySpark를 추월했다”…AWS·Databricks 행보로 본 2026 데이터 엔지니어링",
+          "summary": "Medium 글은 12월 한 주 동안 AWS가 DuckDB와 제로 ETL Iceberg 중심으로 데이터 스택을 재편했다고 주장합니다. Data Engineering Weekly는 2026년을 AI 에이전트가 데이터 스택의 '관대하지 않은 소비자'로 등장한 해로 정리했습니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "데이터",
+            "DuckDB",
+            "트렌드"
+          ],
+          "sources": [
+            {
+              "name": "Medium 데이터엔지니어링",
+              "url": "https://medium.com/@bvsarathc06/duckdb-just-passed-pyspark-aws-went-all-in-and-the-wall-between-oltp-and-olap-just-broke-0aecc7240a8b?source=rss------data_engineering-5",
+              "lang": "en"
+            },
+            {
+              "name": "Data Engineering Weekly",
+              "url": "https://www.dataengineeringweekly.com/p/the-unforgiving-consumer-what-actually",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "엔진 선택과 아키텍처 단순화를 점검할 때 참고할 수 있는 관점입니다.",
+          "easy": "소규모·단일 머신 분석 엔진이 빠르게 커지고 있다는 업계 글입니다. 주장이므로 참고용입니다.",
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "대한민국",
+      "flag": "🇰🇷",
+      "summary": "탄핵 정국이 장외 여론전과 헌재 심판 준비로 번졌고, 지지율 하락과 기름값 인하가 함께 나온 하루였습니다.",
+      "items": [
+        {
+          "id": "kr-1",
+          "topic": "politics",
+          "title": "국민의힘, 대법원장 탄핵 규탄 장외 여론전 울산까지",
+          "summary": "국민의힘은 11일 헌법재판소 앞 의원총회와 서울 열린송현녹지광장 범국민대회를 연 데 이어 12일에는 울산에서 규탄대회를 열었습니다. 장동혁 대표는 탄핵안을 만든 쪽을 '역사의 죄인'이라고 강하게 비판했고, 당은 헌재가 신속히 각하·기각해야 한다는 입장입니다. 12일 논평에서는 '민주 독재의 서막'이라며 국제기구의 우려가 나왔다고 주장했습니다. 더불어민주당은 외신 여론전에 앞서 12·3 비상계엄부터 사과하라고 맞받았습니다. 국민의힘이 국회 일정 불참 방침까지 밝혀 연말 정국은 강 대 강 대치가 이어질 전망입니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "탄핵",
+            "국민의힘"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612111646001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612111710001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261212/135188094/1",
+              "lang": "ko"
+            },
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612121114001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "여야 대립이 길어지면 연말 국회 일정과 민생 법안 처리가 늦어질 수 있습니다.",
+          "easy": "대법원장을 탄핵하자 야당이 거리로 나가 '부당하다'고 알리는 중이고, 여당은 '독재는 계엄이었다'고 맞서는 상황입니다.",
+          "background": "조희대 대법원장 탄핵소추안이 10일 국회에서 처리돼 헌정사상 첫 대법원장 탄핵심판이 헌법재판소로 넘어갔습니다.",
+          "terms": [
+            {
+              "term": "탄핵소추",
+              "general": "고위 공직자의 위법 행위를 이유로 파면을 요구하는 절차",
+              "meaning": "국회가 대법원장 파면을 요구해 가결한 상태로, 최종 판단은 헌법재판소가 합니다"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "kr-2",
+          "topic": "society",
+          "title": "헌재, 첫 대법원장 탄핵심판 검토 착수…소추위원단 구성·법관대표회의 예고",
+          "summary": "헌법재판소는 무작위 배당으로 주심 재판관을 지정했고 전원재판부가 사건 검토에 착수했다고 밝혔습니다. '신속·공정한 재판'을 내세웠습니다. 더불어민주당은 탄핵심판에서 국회를 대리할 소추위원단 구성에 들어갔지만, 당내에서는 민생과 탄핵을 함께 챙기기 어렵다는 우려가 남아 있습니다. 전국법관대표들은 21일 임시회의를 열어 탄핵소추에 대한 유감을 표명할 것으로 전해졌습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "사회",
+            "헌법재판소",
+            "탄핵심판"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889835&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612111755001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "한겨레",
+              "url": "https://www.hani.co.kr/arti/society/society_general/1291684.html",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "심판 결과와 일정에 따라 사법부 운영과 정국 전체가 흔들릴 수 있습니다.",
+          "easy": "헌재가 사건을 맡을 재판관(주심)을 정하고 본격 검토를 시작했고, 민주당은 국회 쪽 검사 역할을 할 위원단을 꾸리는 중입니다.",
+          "terms": [
+            {
+              "term": "소추위원단",
+              "meaning": "탄핵심판에서 국회를 대표해 탄핵 사유를 주장하는 국회의원 모임입니다"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-3",
+          "topic": "politics",
+          "title": "이재명 대통령 국정 지지율 35%, 출범 이후 최저",
+          "summary": "한국갤럽이 8~10일 조사한 결과 이재명 대통령의 국정 지지율이 35%로 정부 출범 이후 가장 낮았습니다. 동아일보는 더불어민주당의 대법원장 탄핵소추안 처리와 허위 이력 의혹이 제기된 한준호 행정안전부 장관 후보자 논란이 영향을 미친 것으로 풀이했습니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "정치",
+            "지지율",
+            "한국갤럽"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261211/135187351/2",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "지지율은 연말 국회 협상력과 정책 추진 속도에 영향을 줍니다.",
+          "easy": "대통령을 잘하고 있다고 보는 사람이 세 명 중 한 명 남짓으로 줄어 정부 출범 후 가장 낮아졌다는 뜻입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-4",
+          "topic": "economy",
+          "title": "석유 최고가격 6개월 만에 인하…휘발유·경유·등유 ℓ당 60원",
+          "summary": "산업통상부는 12일부터 적용되는 13차 석유 최고가격을 직전보다 ℓ당 60원씩 내린다고 11일 발표했습니다. 정유사 공급가 상한은 휘발유 1724원, 경유 1713원, 등유 1320원으로 낮아져 3월 제도 시행 당시 수준으로 돌아갑니다. 국제유가와 원·달러 환율 하락이 반영됐고, 2주 뒤 추가 조정도 검토된다고 알려졌습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "기름값",
+            "석유최고가격제"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612111800001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889345&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "출퇴근 차량 기름값과 난방비 부담이 다소 줄 수 있습니다.",
+          "easy": "정유사가 주유소에 넘기는 기름값의 상한선이 낮아져, 주유소 가격도 내려갈 여지가 생겼습니다.",
+          "terms": [
+            {
+              "term": "석유 최고가격제",
+              "general": "물가 안정을 위해 상품 가격의 상한을 정하는 제도",
+              "meaning": "정유사가 판매할 수 있는 석유제품 공급가의 상한을 정부가 정하는 제도입니다"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "kr-5",
+          "topic": "economy",
+          "title": "“서울 아파트값 하락 전환은 일시 조정”…전문가 진단",
+          "summary": "한 전문가는 서울 아파트값의 하락 전환을 대세 하락이 아니라 계절적 요인에 따른 일시 조정으로 봐야 한다고 진단했습니다. 대세 하락이라면 외곽부터 시작해 퍼졌을 것이라는 논리이고, 상승 사이클은 이제 절반 도달했다고 평가했습니다. 한 사람의 전망이므로 참고용으로 보시기 바랍니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "부동산",
+            "서울"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261212/135187887/1",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "내 집 마련·갈아타기 판단에 쓰기 전에 여러 전망을 함께 비교할 필요가 있습니다.",
+          "easy": "집값이 잠깐 내려도 큰 하락의 시작은 아니라는 한 전문가의 해석입니다. 다른 의견도 있을 수 있습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-6",
+          "topic": "economy",
+          "title": "이재용 회장 장녀 이원주 씨, 구글 본사 입사",
+          "summary": "이재용 삼성전자 회장의 장녀 이원주 씨가 이번 주부터 미국 실리콘밸리 구글 본사에서 근무를 시작했습니다. 동아일보는 데이터 사이언티스트 직무로 입사했다고 전했고, 전자신문은 삼성에 경쟁자이자 고객사인 곳을 택했다는 점에 주목했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "구글",
+            "삼성"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261212/135188040/1",
+              "lang": "ko"
+            },
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612121133001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261212141355",
+              "lang": "ko"
+            },
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261212000031",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "재계 자녀의 첫 커리어 선택이 이례적이라 관심이 몰렸습니다.",
+          "easy": "삼성 총수 가족이 계열사가 아닌 미국 빅테크에서 직장 생활을 시작했다는 소식입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-7",
+          "topic": "society",
+          "title": "금호타이어 1년차 직원, 사내에서 쓰러진 채 발견…하루 만에 숨져",
+          "summary": "금호타이어 소속 30대 직원이 회사 건물 화장실에서 쓰러진 채 발견돼 하루 만에 숨졌습니다. 조선일보는 생전에 직장 내 괴롭힘을 호소했다고 전했습니다. 사망 원인과 괴롭힘의 관련성은 확인되지 않았으므로 추후 조사 결과를 지켜봐야 합니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "사회",
+            "직장내괴롭힘",
+            "금호타이어"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212026300004",
+              "lang": "ko"
+            },
+            {
+              "name": "조선일보",
+              "url": "https://www.chosun.com/economy/industry-company/2026/12/12/GMYTQNTFMY2WIMDCHE3GCZRSGQ/",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "직장 내 괴롭힘 신고와 보호 장치가 제대로 작동하는지 다시 묻게 하는 사건입니다.",
+          "easy": "신입 직원이 회사 화장실에서 쓰러진 뒤 숨졌고, 생전에 직장 내 괴롭힘을 호소했다고 조선일보가 전했습니다. 원인은 확인 전입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-8",
+          "topic": "society",
+          "title": "내란특수본, ‘YTN 민영화 부당 개입’ 의혹 강경성 전 차관 조사",
+          "summary": "내란특수본이 YTN 민영화 부당 개입 의혹과 관련해 강경성 전 차관(현 코트라 사장)을 조사했습니다. 혐의는 수사 중이며 확정된 사실이 아닙니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회",
+            "내란특검"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212031300004",
+              "lang": "ko"
+            }
+          ],
+          "easy": "과거 정부 인사가 방송사 민영화 과정에 부당하게 관여했는지 수사 기관이 묻고 있다는 뜻입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-9",
+          "topic": "politics",
+          "title": "조국 “법원행정처 폐지해야…제2·제3의 조희대 막아야”",
+          "summary": "조국 조국혁신당 혁신정책연구원장이 대법원장 탄핵소추 이후 사법 시스템의 근본적 개혁을 촉구하며 법원행정처 폐지를 주장했습니다. 이 사안은 정치권에서 찬반이 갈리는 주제입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "정치",
+            "사법개혁"
+          ],
+          "sources": [
+            {
+              "name": "조선일보",
+              "url": "https://www.chosun.com/economy/economy_general/2026/12/12/GU4DONZWGJRTGZRTMRSDGZLFGE/",
+              "lang": "ko"
+            }
+          ],
+          "easy": "탄핵 이후 법원 행정 조직을 없애자는 개혁 주장이 나왔습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-10",
+          "topic": "society",
+          "title": "대구과학고 총학생회, 고교 단위 첫 대법원장 탄핵 시국선언",
+          "summary": "대구과학고 총학생회가 조희대 대법원장 탄핵과 관련한 시국선언문을 냈습니다. 연합뉴스는 고교 단위로는 처음이라고 전했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회",
+            "시국선언"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212031600053",
+              "lang": "ko"
+            }
+          ],
+          "easy": "고등학생 학생회까지 탄핵 문제에 공개 입장을 낸 첫 사례로 전해졌습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-11",
+          "topic": "society",
+          "title": "장세일 영광군수, 직권남용 혐의 송치 예정",
+          "summary": "수의계약 체결 과정과 관련해 장세일 영광군수가 직권남용 혐의로 송치될 예정입니다. 장 군수는 혐의를 부인하고 있으며 최종 판단은 수사·재판에서 가려집니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회",
+            "직권남용"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261211113951054",
+              "lang": "ko"
+            }
+          ],
+          "easy": "지자체장이 계약 과정에서 권한을 남용했는지 검찰에 넘겨지는 단계입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "kr-12",
+          "topic": "world",
+          "title": "미국 밀워키 모스크 앞 총기 난사로 2명 사상…증오범죄 추정",
+          "summary": "11일(현지시간) 미국 위스콘신주 밀워키의 한 모스크 앞에서 총기 난사로 2명이 사상했습니다. 연합뉴스는 증오범죄로 추정된다고 전했으며 수사 결과를 지켜봐야 합니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제",
+            "총기",
+            "미국"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212033600009",
+              "lang": "ko"
+            }
+          ],
+          "easy": "미국 위스콘신주의 이슬람 사원 앞에서 총격이 일어나 두 명이 피해를 입었고 혐오 범죄 가능성이 제기됐습니다.",
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "name": "미국",
+      "flag": "🇺🇸",
+      "summary": "셧다운이 가까스로 피해졌고, 우크라이나 휴전 발표와 엔비디아 청문 파장, 연준 압박이 한꺼번에 이어졌습니다.",
+      "items": [
+        {
+          "id": "us-1",
+          "topic": "politics",
+          "title": "미 상원, 임시 예산안 통과…정부 셧다운 모면",
+          "summary": "미 상원은 11일 밤(현지시간) 자금 시한을 몇 시간 앞두고 임시예산안(CR)을 통과시켰습니다. 연합뉴스는 표결을 찬성 82, 반대 14로 전했습니다. 대부분의 연방기관 예산은 내년 3월 19일까지 현 수준으로 유지되고, 일부 항목은 다른 기간으로 처리됩니다. 이미 하원을 통과했으므로 트럼프 대통령의 서명만 남았습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "셧다운",
+            "예산"
+          ],
+          "sources": [
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/homenews/senate/6272839-senate-approves-stopgap-funding/",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/11/government-shutdown-senate.html",
+              "lang": "en"
+            },
+            {
+              "name": "Axios",
+              "url": "https://www.axios.com/2026/12/11/government-shutdown-senate-congress-midnight-deadline",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "연방 공무원 급여와 각종 정부 서비스 중단 위험이 3월로 미뤄졌습니다.",
+          "easy": "정부 예산이 떨어지기 몇 시간 전에 내년 3월 19일까지 쓸 임시 돈줄을 마련했습니다.",
+          "background": "연방정부는 예산이 끊기면 필수 인력을 빼고 업무가 멈추는 '셧다운'에 들어갑니다. 이번 안은 법안을 최소한으로 줄인 임시 처방입니다.",
+          "terms": [
+            {
+              "term": "임시예산안(CR)",
+              "general": "새 예산이 확정되기 전까지 지출을 임시로 허용하는 법안",
+              "meaning": "새 회계연도 예산 없이 기존 수준으로 정부를 계속 운영하게 하는 미국 의회의 조치입니다"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-2",
+          "topic": "world",
+          "title": "트럼프 “푸틴, 연말연초 두 차례 휴전·대규모 포로 교환 합의”",
+          "summary": "트럼프 대통령은 푸틴 대통령이 우크라이나에서 두 차례의 연휴 휴전에 합의했고 다음 주 수천 명 규모의 러시아·우크라이나 포로 교환 준비를 마쳤다고 밝혔습니다. 크렘린도 임시 휴전과 포로 교환 내용을 함께 발표한 것으로 전해졌습니다. 다만 휴전 기간과 이행 조건은 앞으로 확인이 필요합니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "우크라이나",
+            "휴전"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "에너지 가격과 유럽 안보, 종전 협상 흐름에 영향을 줄 수 있는 변수입니다.",
+          "easy": "러시아와 우크라이나가 명절 기간 동안 싸움을 잠시 멈추고 포로도 맞바꾸기로 했다고 미국 대통령이 발표했습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-3",
+          "topic": "tech",
+          "title": "엔비디아 황 CEO, 정보위 비공개 청문 다시 출석…“보안 판단 잘못” 사과",
+          "summary": "젠슨 황 엔비디아 CEO는 10일(현지시간) 하원 정보위원회 비공개 면담에서 보안에 대해 '잘못된 판단'을 했다고 사과했습니다. 일부 의원은 청문 후 '방첩 차원의 재앙'이라고 비판했습니다. 황 CEO는 칩 밀수를 막기 위해 사업 구조를 바꾸겠다고 밝혔고, 엔비디아는 보수를 1달러로 줄였습니다. SCMP는 차세대 시스템 베라 루빈을 판매 대신 임대하고, 지역 클라우드 사업자에게 최종 사용자 공개와 점검을 요구한다고 전했습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "IT·과학",
+            "엔비디아",
+            "AI반도체",
+            "중국"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/jensen-huang-returns-to-capitol-hill-as-probes-deepen-into-ai-chip-sales",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
+              "lang": "en"
+            },
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "AI 반도체 수출 통제 방식이 바뀌면 한국 반도체·AI 인프라 투자 전략에도 영향이 갑니다.",
+          "easy": "AI 칩이 중국으로 흘러간 경위를 두고 의회가 엔비디아 대표를 거듭 불러 추궁하고 있고, 회사는 판매 방식을 바꾸겠다고 약속했습니다.",
+          "background": "엔비디아의 최첨단 칩이 중국으로 넘어간 경로를 의회가 조사 중이며, 트럼프 대통령과의 관련 여부까지 거론되는 상황입니다.",
+          "terms": [
+            {
+              "term": "방첩",
+              "meaning": "외국의 정보 활동이나 기술 유출을 막는 활동입니다"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "us-4",
+          "topic": "economy",
+          "title": "연준, 금리 0.25%p 인상…백악관 압박 속 “내년 추가 인상” 전망",
+          "summary": "연방준비제도(연준)는 만장일치로 기준금리를 0.25%포인트 올렸습니다. 올해 두 번째 인상이고 금리는 4%를 넘었습니다. 백악관의 인하 압박이 거셌지만 케빈 워시 의장은 내년 추가 인상을 예고했습니다. CNBC 칼럼은 증시가 흔들려도 필요하면 올릴 수 있다고 짚었습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "경제",
+            "연준",
+            "금리"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/show/why-the-fed-raised-interest-rates-despite-white-house-pressure",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "미국 금리가 높게 유지되면 환율과 국내 대출 금리, 주식시장에 부담이 될 수 있습니다.",
+          "easy": "미국 중앙은행이 대출 금리를 한 번 더 올렸고, 정치권이 반대해도 계속 올릴 수 있다는 뜻을 비쳤습니다.",
+          "terms": [
+            {
+              "term": "기준금리",
+              "general": "중앙은행이 정하는 금리의 기준",
+              "meaning": "연준이 정하는 미국 정책금리로 대출·예금·채권 금리의 바탕이 됩니다"
+            }
+          ],
+          "publishedAt": "2026-12-10"
+        },
+        {
+          "id": "us-5",
+          "topic": "politics",
+          "title": "연준 쿡 이사 “백악관 청문은 매복”…불참 선언",
+          "summary": "리사 쿡 연준 이사의 변호인단은 백악관이 다음 주 여는 '조사위원회' 청문이 형사 기소의 기반을 닦을 수 있는 매복이라며 참석하지 않겠다고 밝혔습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "정치",
+            "연준",
+            "백악관"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/federal-reserves-lisa-cook-says-white-house-hearing-is-an-ambush-that-she-wont-attend",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "중앙은행의 독립성 논란으로 이어질 수 있습니다.",
+          "easy": "백악관이 연준 위원을 조사하겠다고 나서자 위원 쪽이 '함정'이라며 응하지 않기로 했습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-6",
+          "topic": "politics",
+          "title": "연방대법원, 트럼프의 ‘대행 연방검사’ 임명 권한 심리",
+          "summary": "연방대법원은 트럼프 행정부가 상원 승인 없이 임명한 뉴욕·네바다 연방검사를 둘러싼 분쟁을 심리하기로 했습니다. 전국 93개 연방검사 사무소의 통제권이 걸려 있다는 평가입니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치",
+            "연방대법원"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/politics/supreme-court-to-weigh-trumps-bid-to-keep-u-s-attorneys-in-power-without-senate-approval",
+              "lang": "en"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/11/supreme-court-trump-prosecutors-doj-new-york-nevada.html",
+              "lang": "en"
+            },
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/news/2026/12/12/world/politics/supreme-court-trump-us-attorneys/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "행정부의 인사 권한 범위를 가를 판결이 될 수 있습니다.",
+          "easy": "상원 승인 없이 대통령이 검사장을 대행으로 앉혀 둘 수 있는지 대법원이 판단합니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-7",
+          "topic": "security",
+          "title": "한 연구원, 6개국 국경 시스템 침투…각국 정상·유명 인사 여권 정보 노출",
+          "summary": "뉴욕타임스는 한 연구원이 6개국의 국경 관리 시스템을 뚫고 마크롱·모디·해리 왕자·빌 게이츠 등의 여권 정보에 접근했다고 전했습니다. BBC에 따르면 그는 접근이 '그리 어렵지 않았다'고 말했습니다. 각국 정부의 공식 확인과 피해 범위는 더 확인해야 합니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "안보",
+            "해킹",
+            "여권"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/11/world/africa/border-control-hack-passports-harry-meghan-bill-gates.html",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c6gm3dmwye4yo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "공공 시스템의 보안 허점이 개인정보 유출로 이어질 수 있음을 보여 줍니다.",
+          "easy": "해커가 여러 나라의 출입국 시스템에 들어가 유명 인물들의 여권 정보를 빼냈다고 주장했습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-8",
+          "topic": "world",
+          "title": "이스라엘 새 정부, 정착민 폭력 억제 위한 ‘행정구금’ 부활 공언",
+          "summary": "이스라엘의 새 정부는 국방장관을 통해 극단주의 정착민에 대한 군의 행정구금 권한을 복원하겠다고 밝혔습니다. 위키백과에 따르면 가디 아이젠코트가 10일부터 총리를 맡고 있습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "이스라엘"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/11/world/middleeast/israel-eisenkot-cabinet-meeting-netanyahu.html",
+              "lang": "en"
+            },
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Gadi_Eisenkot",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "중동 정세 변화를 가늠할 첫 신호입니다.",
+          "easy": "새로 출범한 이스라엘 정부가 과격 정착민을 재판 없이 구금하는 수단을 되살리겠다고 했습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-9",
+          "topic": "world",
+          "title": "트럼프·시진핑, 올해 네 번째 만남 예정…칩 밀수 기소 속 압박과 달래기 사이",
+          "summary": "PBS는 트럼프 대통령과 시진핑 주석이 올해 네 번째 만난다고 전했습니다. 미국이 엔비디아 칩 밀수와 관련해 중국인들을 기소한 직후라 압박인지 달래기인지 해석이 갈립니다. 한국경제는 다음 주 증시 변수로 미·중 정상회담을 꼽았습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "국제",
+            "미중"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/video/compass-points/2026/12/is-trump-pressuring-or-placating-china",
+              "lang": "en"
+            },
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/202612125758i",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "미중 관계는 한국 수출과 환율에 큰 영향을 줍니다.",
+          "easy": "두 정상이 올해만 네 번째 만나는데 한편으로는 엔비디아 칩 밀수 혐의로 중국인을 기소한 상황입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-10",
+          "topic": "security",
+          "title": "빌 게이츠 “AI 확산으로 사이버 공격 매주 벌어질 것”",
+          "summary": "빌 게이츠는 내년에 AI를 활용한 해커들 때문에 사이버 공격이 매주 일어날 것으로 내다봤습니다. 매일경제는 MS가 정기 보안 업데이트 이틀 만에 긴급 패치를 내놨고 AI 해킹이 5개월 새 100배 늘었다는 보도를 전했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "안보",
+            "AI해킹"
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
+              "lang": "en"
+            },
+            {
+              "name": "매일경제",
+              "url": "https://www.mk.co.kr/news/it/12232446",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "서비스 운영자와 개발자 모두 보안 점검 주기를 앞당겨야 할 수 있습니다.",
+          "easy": "AI를 쓰는 해커가 늘어 큰 사이버 공격이 일상이 된다는 경고입니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "us-11",
+          "topic": "society",
+          "title": "미국 연방 대마 유래 THC 음료·젤리 금지 발효…업계 “치명적”",
+          "summary": "연방정부의 향정신성 대마 제품 금지가 발효됩니다. 업계는 온라인 재고 처분과 소송으로 대응하고 있으며 막판 유예 기대도 낮아졌다고 AP가 전했습니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "사회",
+            "대마",
+            "규제"
+          ],
+          "sources": [
+            {
+              "name": "Wired",
+              "url": "https://www.wired.com/story/the-federal-government-just-banned-your-favorite-hemp-based-thc-drinks-and-gummies/",
+              "lang": "en"
+            },
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/economy/hemp-industry-calls-ban-thats-taking-effect-devastating-as-hope-dims-for-a-last-minute-deal",
+              "lang": "en"
+            }
+          ],
+          "easy": "대마에서 뽑은 취하게 하는 성분이 든 음료와 젤리 판매가 연방 차원에서 막힙니다.",
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "us-12",
+          "topic": "tech",
+          "title": "FCC의 TV 방송사 소유 상한 폐지, 법원 효력정지 신청 기각으로 발효",
+          "summary": "FCC가 8월 폐지한 방송사 소유 상한(전국 시청자 39% 제한)이 법원의 효력정지 신청 기각으로 발효됩니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "FCC"
+          ],
+          "sources": [
+            {
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/12/trump-fcc-repeal-of-tv-ownership-cap-to-take-effect-as-court-denies-stay-request/",
+              "lang": "en"
+            }
+          ],
+          "easy": "한 회사가 보유할 수 있는 지역 방송국 범위를 막던 규칙이 풀립니다.",
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "일본",
+      "flag": "🇯🇵",
+      "summary": "일본은행 인상 기대와 엔화 약세, 방위 계획이 눈에 띕니다.",
+      "items": [
+        {
+          "id": "jp-1",
+          "topic": "economy",
+          "title": "일본은행 12월 18일 금리 인상 예상…이코노미스트 54명 중 53명",
+          "summary": "설문에 응한 이코노미스트 54명 중 한 명을 뺀 전원이 BOJ가 18일 기준금리를 0.25%포인트 올릴 것으로 내다봤습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "일본은행"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/11/economy/boj-rate-hikes-december-march/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "jp-2",
+          "topic": "economy",
+          "title": "엔화, 개입 우려 거론되는 수준 근처에서 등락",
+          "summary": "엔화는 이번 주 0.4% 하락해 뉴욕 금요일 낮 달러당 161.39엔에서 거래됐습니다. 전략가들이 개입 가능성을 거론하는 수준 근처입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "엔화"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/12/markets/yen-levels-intervention-risk/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "jp-3",
+          "topic": "security",
+          "title": "일본, 방위 계획 4100억 달러 편성…이전보다 54%↑",
+          "summary": "일본이 약 4100억 달러 규모 방위 계획을 정했습니다. 이전 계획보다 54% 늘었지만 미국이 동맹에 요구하는 GDP 대비 3.5%에는 못 미칩니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "안보",
+            "방위"
+          ],
+          "sources": [
+            {
+              "name": "CNA",
+              "url": "https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "중국·대만·홍콩",
+      "flag": "🇨🇳",
+      "summary": "미국의 오픈 모델 규제안, OpenAI의 중국 법인 설립, 시진핑의 AI 일자리 위험 언급이 나왔습니다.",
+      "items": [
+        {
+          "id": "cn-1",
+          "topic": "tech",
+          "title": "미국 오픈모델 ‘고객확인’ 제안에 중국 AI업계 반발",
+          "summary": "중국 모델을 호스팅하는 플랫폼에 이용자 확인을 요구하는 미국 제안에 대해 중국 AI업계는 연구자와 기업만 피해를 본다며 반발했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "AI규제"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/tech/policy/article/3377739/us-know-your-customer-proposal-open-models-spurs-backlash-chinas-ai-sector",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "cn-2",
+          "topic": "tech",
+          "title": "OpenAI, 상하이에 첫 중국 본토 법인 설립",
+          "summary": "OpenAI가 10월 상하이에 법인 아오롄(Aolian)을 등록 자본 50만 위안으로 세웠습니다. 하드웨어·공급망에 초점을 맞춘 것으로 전해집니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "OpenAI"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/tech/tech-trends/article/3377772/openai-sets-first-mainland-china-subsidiary-focused-hardware-and-supply-chains",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "cn-3",
+          "topic": "economy",
+          "title": "시진핑, AI의 일자리 위험을 처음 경제 의제에 올려",
+          "summary": "시 주석이 AI로 인한 일자리 위험을 처음 경제 의제에 포함했습니다. 기술 변화에 따른 위험을 폭넓게 재평가하는 흐름입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제",
+            "AI",
+            "일자리"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/12/economy/xi-ai-job-risks-china/",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "영국",
+      "flag": "🇬🇧",
+      "summary": "항공사 개인정보 유출, 영국 의료 지침 변경, 앤트로픽 CEO의 타임 선정이 있었습니다.",
+      "items": [
+        {
+          "id": "gb-1",
+          "topic": "security",
+          "title": "라이언에어 등 데이터 유출…승객 50만 명 영향",
+          "summary": "라이언에어, 검트리, 위즈에어가 개인정보 유출 피해를 입었습니다. BBC는 라이언에어 승객 약 50만 명이 영향을 받았다고 보도했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "안보",
+            "유출"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "gb-2",
+          "topic": "health",
+          "title": "영국 NHS, 수술 전 ‘무조건 물 금지’ 지침 폐지",
+          "summary": "NHS가 잉글랜드 수술 환자에 대한 자동 '물 금지' 규칙을 없앱니다. 소량의 물은 안전하다는 근거에 따른 것입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "보건",
+            "NHS"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "gb-3",
+          "topic": "tech",
+          "title": "타임 올해의 인물에 다리오 아모데이",
+          "summary": "타임이 올해의 인물로 앤트로픽 CEO 다리오 아모데이를 선정했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학",
+            "Anthropic"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "code": "BUZZ",
+      "name": "세상 이야기",
+      "flag": "🎲",
+      "summary": "별세 소식과 스포츠·게임 화제, 쌍둥이자리 유성우 소식입니다.",
+      "items": [
+        {
+          "id": "buzz-1",
+          "topic": "viral",
+          "title": "‘American Pie’ 돈 맥클린 81세로 별세",
+          "summary": "1971년 히트곡 'American Pie'로 유명한 싱어송라이터 돈 맥클린이 81세로 세상을 떠났습니다. 위키백과 조회가 하루 19만 회를 넘었습니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "화제",
+            "음악"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/11/nx-s1-6073012/don-mclean-dies-at-81",
+              "lang": "en"
+            },
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Don_McLean",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "한 시대의 대표곡을 남긴 가수여서 추모가 이어집니다.",
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "buzz-2",
+          "topic": "entertainment",
+          "title": "영국 방송인 에이먼 홈스 별세…조회 49만 회",
+          "summary": "북아일랜드 출신 방송인 에이먼 홈스가 12월 10일 세상을 떠났습니다. 글로리아 헌니포드는 가족을 잃은 것 같다고 말했습니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "연예",
+            "방송인"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmn0d778rdxro?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            },
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Eamonn_Holmes",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "오랜 아침 방송 진행자라 영국에서 관심이 컸습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "buzz-3",
+          "topic": "sports",
+          "title": "안세영, 57연승 마감…BWF 월드투어 파이널스 조별리그 탈락",
+          "summary": "안세영이 왕즈이(중국)에게 져 월드투어 파이널스 조별리그에서 탈락했고 57연승이 멈췄습니다. 단일 시즌 단식 최다 우승 목표도 이루지 못했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "스포츠",
+            "배드민턴"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261212/135187306/2",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "연승 행진이 끝난 순간이라 화제가 됐습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "buzz-4",
+          "topic": "sports",
+          "title": "보스턴, NBA컵 첫 우승…샌안토니오에 94-84",
+          "summary": "보스턴 셀틱스가 NBA컵 결승에서 샌안토니오 스퍼스를 94-84로 이겼습니다. 정규시즌 성적에는 반영되지 않지만 선수들은 1인당 60만 달러를 받습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "스포츠",
+            "NBA"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261212031900007",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "시즌 중 대회의 첫 우승팀이 가려졌습니다.",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "buzz-5",
+          "topic": "game",
+          "title": "GTA 6, 2026 게임 어워드 올해의 게임…레이디 가가 깜짝 등장",
+          "summary": "BBC에 따르면 GTA 6가 어워드를 휩쓸며 올해의 게임으로 뽑혔고 주인공 루시아 역 배우가 연기상을 받았습니다. 레이디 가가도 깜짝 등장했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "게임",
+            "GTA6"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cwz0k2rrz3g3o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "게임 업계 최대 기대작이 평가에서도 인정받았습니다.",
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "buzz-6",
+          "topic": "science",
+          "title": "올해 가장 강한 쌍둥이자리 유성우, 13~14일 극대",
+          "summary": "쌍둥이자리 유성우는 4~20일 관측되고 13~14일 밤에 정점을 맞습니다. 시간당 최대 50개가량 볼 수 있어 올해 가장 강한 유성우로 꼽힙니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "과학",
+            "유성우"
+          ],
+          "sources": [
+            {
+              "name": "Space.com",
+              "url": "https://www.space.com/stargazing/meteor-showers/watch-the-geminid-meteor-shower-peak-online-with-these-free-livestreams",
+              "lang": "en"
+            },
+            {
+              "name": "ScienceDaily",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261210215139.htm",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "맨눈으로 보기 쉬운 우주쇼라 주말 나들이 소재가 됩니다.",
+          "publishedAt": "2026-12-12"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "title": "탄핵 정국의 장기화",
+      "summary": "국민의힘 장외 여론전과 헌재 심판, 지지율 하락이 겹쳤습니다.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3"
+      ]
+    },
+    {
+      "title": "엔비디아와 AI 칩 통제",
+      "summary": "의회 압박 속에 판매 방식 개편과 미중 정상 만남이 겹칩니다.",
+      "items": [
+        "us-3",
+        "us-9"
+      ]
+    },
+    {
+      "title": "금리·예산·유가",
+      "summary": "연준 인상, 셧다운 모면, 기름값 인하가 가계와 시장에 동시에 영향을 줍니다.",
+      "items": [
+        "us-4",
+        "us-1",
+        "kr-4"
+      ]
+    },
+    {
+      "title": "보안 구멍과 AI 해킹",
+      "summary": "여권 정보 노출과 AI 해킹 경고가 이어졌습니다.",
+      "items": [
+        "us-7",
+        "us-10"
+      ]
+    }
+  ],
+  "explainer": {
+    "title": "오늘의 브리핑 노트: 탄핵 대치, 임시 예산, 엔비디아 청문",
+    "lead": "오후 업데이트에서 가장 큰 소식은 세 가지입니다. 첫째는 대법원장 탄핵을 둘러싼 국내 정치 대치가 장외 여론전과 헌재 심판 준비 단계로 넘어갔다는 점입니다. 둘째는 미국 상원이 임시 예산안을 통과시켜 연방정부 셧다운을 피했고, 그 직전 연준이 금리를 다시 올렸다는 점입니다. 셋째는 엔비디아 황 CEO가 정보위원회에 재출석해 AI 칩의 중국 유출 문제가 기업 지배구조와 외교 문제로 번졌다는 점입니다. 여기에 트럼프 대통령의 우크라이나 휴전 발표와 대규모 해킹 보도가 겹치면서 시장과 안보 변수가 한꺼번에 늘었습니다. 아래 구역은 영향이 큰 순서대로 정리했습니다.",
+    "sections": [
+      {
+        "id": "justice",
+        "heading": "탄핵심판이 시작됐고 여야 대치는 거리로 번졌습니다",
+        "happened": "국민의힘은 11일 헌법재판소 앞에서 의원총회를 열고 서울 열린송현녹지광장에서 범국민대회를 개최했으며, 12일에는 울산으로 장소를 옮겨 규탄대회를 이어 갔습니다. 장동혁 대표는 탄핵안을 만든 쪽을 강하게 비판했고 당은 헌재가 신속히 각하·기각해야 한다고 주장했습니다. 더불어민주당은 12·3 비상계엄에 대한 사과가 먼저라고 맞섰습니다. 한편 헌재는 무작위 배당으로 주심을 지정하고 전원재판부가 검토에 들어갔다고 밝혔습니다.",
+        "toKnow": "탄핵소추는 국회가 파면을 요구하는 단계이고, 실제 파면 여부는 헌법재판소의 심판으로 결정됩니다. 민주당은 국회를 대리할 소추위원단 구성에 착수했지만 당내에는 민생과 탄핵을 함께 챙기기 어렵다는 우려가 있습니다. 전국법관대표들은 21일 임시회의에서 유감을 표명할 것으로 전해졌습니다. 국민의힘은 국회 일정 불참 방침까지 밝혀 연말 국회 운영의 불확실성이 커졌습니다. 한국갤럽 조사에서 대통령 지지율은 35%로 출범 이후 최저였습니다.",
+        "impact": [
+          {
+            "area": "정국·입법",
+            "text": "국회 일정 불참이 이어지면 연말 법안과 예산 협의가 늦어질 수 있습니다."
+          },
+          {
+            "area": "업무 방식",
+            "text": "정치 이슈가 커질수록 규제·정책 일정의 불확실성도 커질 수 있습니다."
+          }
+        ],
+        "level": "must",
+        "items": [
+          "kr-1",
+          "kr-2",
+          "kr-3"
+        ]
+      },
+      {
+        "id": "usbudget",
+        "heading": "미국 정부 셧다운은 피했지만 3월에 다시 시험대가 옵니다",
+        "happened": "미 상원은 자금 시한을 몇 시간 앞두고 임시예산안을 통과시켰고 법안은 하원을 이미 통과해 트럼프 대통령 서명만 남았습니다. 연합뉴스 보도 기준 표결은 찬성 82표, 반대 14표였고 대부분의 연방기관 예산은 내년 3월 19일까지 현 수준으로 유지됩니다. 같은 주 연준은 만장일치로 기준금리를 0.25%포인트 올려 4%를 넘겼고, 워시 의장은 내년 추가 인상을 예고했습니다. 백악관은 인하를 압박해 왔고, 리사 쿡 이사 변호인단은 백악관 청문을 매복이라 부르며 불참 방침을 밝혔습니다.",
+        "toKnow": "임시예산안(CR)은 새 예산이 합의되지 않았을 때 지출을 기존 수준으로 이어 가게 하는 임시 장치입니다. 셧다운이 미뤄졌을 뿐 근본 협상은 3월로 넘어갔다는 뜻입니다. 기준금리는 미국 대출·채권 금리의 바탕이어서 추가 인상 전망은 달러 강세와 위험자산 변동성으로 이어질 수 있습니다. 중앙은행이 정치 압박을 받는 사안은 독립성 논란과도 연결됩니다.",
+        "impact": [
+          {
+            "area": "주식·환율",
+            "text": "미국 금리 인상 기조는 원·달러 환율과 성장주 변동성에 부담이 될 수 있습니다."
+          },
+          {
+            "area": "내 대출",
+            "text": "미국 금리가 높게 유지되면 국내 시장금리에도 간접적 영향이 있을 수 있습니다."
+          }
+        ],
+        "level": "must",
+        "items": [
+          "us-1",
+          "us-4",
+          "us-5"
+        ]
+      },
+      {
+        "id": "nvidia",
+        "heading": "엔비디아 청문이 AI 칩 수출·판매 방식의 변화로 이어지고 있습니다",
+        "happened": "젠슨 황 CEO는 목요일 하원 정보위원회의 비공개 면담에 나가 보안에 관한 판단이 부적절했다고 사과했습니다. 일부 의원은 '방첩 차원의 재앙'이라고 비판했고 고트하이머 의원은 '국가보다 현금'이라는 취지로 비판했습니다. 황 CEO는 칩 밀수를 막기 위해 사업을 개편하겠다고 밝혔으며, 엔비디아는 그의 보수를 1달러로 낮췄습니다. SCMP는 베라 루빈 시스템을 판매 대신 임대하고 지역 클라우드 사업자에게 최종 사용자 공개와 점검을 요구한다고 전했습니다. 트럼프 대통령과 시진핑 주석의 올해 네 번째 만남도 예정돼 있습니다.",
+        "toKnow": "수출 통제는 첨단 반도체가 군사·감시 목적으로 쓰이지 않도록 판매 대상을 제한하는 제도입니다. 이번 쟁점은 규정 자체보다 '실제로 누가 최종 사용자인가'를 어떻게 확인하느냐입니다. 임대 방식은 기기를 판매하지 않아 사용처 통제가 쉽다는 장점이 있지만 고객의 비용 구조를 바꿀 수 있습니다. 중국 측에서는 미국이 오픈 모델 호스팅 플랫폼에 이용자 확인을 요구하는 제안에 반발하고 있습니다.",
+        "impact": [
+          {
+            "area": "주식",
+            "text": "AI 반도체 공급망 규제 변화는 한국 반도체·서버 관련 기업 실적 전망에 영향을 줄 수 있습니다."
+          },
+          {
+            "area": "이직·이력",
+            "text": "AI 인프라 비용 구조가 바뀌면 클라우드·데이터 인프라 직무의 수요도 달라질 수 있습니다."
+          }
+        ],
+        "level": "must",
+        "items": [
+          "us-3",
+          "us-9"
+        ]
+      },
+      {
+        "id": "wallet",
+        "heading": "기름값 상한 인하와 집값 논쟁은 가계와 직결됩니다",
+        "happened": "산업통상부는 12일부터 적용되는 13차 석유 최고가격을 ℓ당 60원 내렸다고 발표했습니다. 정유사 공급가 상한은 휘발유 1724원, 경유 1713원, 등유 1320원이고 3월 제도 시행 당시 가격으로 돌아간 셈입니다. 국제유가와 원·달러 환율 하락이 반영됐고 2주 뒤 추가 조정이 검토됩니다. 한편 서울 아파트값 하락을 놓고 한 전문가는 일시 조정이라는 진단을 내놨습니다.",
+        "toKnow": "석유 최고가격제는 정유사가 팔 수 있는 가격의 상한을 정하는 제도이며, 주유소 판매가는 별개로 결정됩니다. 따라서 정유사 공급가가 내려도 주유소 가격 반영에는 시차가 있을 수 있습니다. 집값 전망은 전문가마다 크게 다르므로 하나의 의견만 보고 판단하기보다 여러 지표를 함께 비교하는 것이 안전합니다.",
+        "impact": [
+          {
+            "area": "내 지갑",
+            "text": "차량 연료비와 난방용 등유 부담이 소폭 줄 수 있습니다."
+          },
+          {
+            "area": "집",
+            "text": "금리 전망과 집값 논쟁이 함께 움직여 매수·매도 시점 판단이 어려워질 수 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "kr-4",
+          "kr-5"
+        ]
+      },
+      {
+        "id": "security",
+        "heading": "여권 정보 노출과 AI 해킹 경고는 개인과 기업 모두의 문제입니다",
+        "happened": "뉴욕타임스와 BBC는 한 연구원이 6개국의 국경 관리 시스템에 접근해 정상과 유명 인사의 여권 정보를 확인했다고 전했습니다. 그는 접근이 어렵지 않았다고 말했습니다. 빌 게이츠는 AI 확산으로 사이버 공격이 매주 벌어질 것이라고 경고했고, 매일경제는 MS가 정기 업데이트 이틀 만에 긴급 패치를 냈다고 전했습니다. 영국에서는 라이언에어 등에서 개인정보 유출이 보고됐습니다.",
+        "toKnow": "이번 사건의 핵심은 개별 계정이 아니라 공공 시스템의 구조적 허점입니다. 공식 피해 범위는 아직 확인되지 않았으므로 연구원의 주장과 각국 정부의 확인을 구분해서 볼 필요가 있습니다. AI는 취약점을 찾는 시간을 줄이므로 패치와 접근 통제의 속도가 중요해집니다.",
+        "impact": [
+          {
+            "area": "업무 방식",
+            "text": "계정 권한 점검과 패치 주기 단축이 더 중요해질 수 있습니다."
+          },
+          {
+            "area": "내 정보",
+            "text": "항공·여행 서비스 이용 시 유출 공지에 따라 비밀번호를 점검할 필요가 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "us-7",
+          "us-10"
+        ]
+      },
+      {
+        "id": "de",
+        "heading": "데이터 엔지니어링: 로컬 에이전트와 Iceberg·벡터 검색 기능이 나왔습니다",
+        "happened": "Databricks는 Genie Code CLI를 정식 출시했습니다. AWS는 Redshift에서 Iceberg 테이블의 과거 시점을 AS OF TIMESTAMP로 조회하는 기능과 Iceberg v3 변환 방법을 소개했고, OpenSearch Service는 조 단위 벡터 검색을 지원한다고 밝혔습니다. Delta Lake 4.5.0도 공개됐으나 수집된 본문에는 변경 목록이 없었습니다.",
+        "toKnow": "Iceberg는 여러 엔진이 같은 데이터를 공유하게 해 주는 오픈 테이블 포맷이며, 타임트래블은 과거 스냅샷을 그대로 조회하는 기능입니다. OpenSearch의 수치는 주로 자주 쓰는 데이터와 OpenSearch 3.9 이상 조건에서 제시된 값이므로 실제 워크로드로 검증이 필요합니다. 코딩 에이전트는 반복적인 파이프라인 작성에 도움이 되지만 결과 검토는 여전히 사람의 몫입니다.",
+        "impact": [
+          {
+            "area": "업무 방식",
+            "text": "로컬 코딩 에이전트와 Iceberg 기반 분석이 일상 업무 흐름에 들어올 수 있습니다."
+          },
+          {
+            "area": "이력",
+            "text": "Iceberg·벡터 검색 경험은 이직 시 강점이 될 수 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "de-1",
+          "de-2",
+          "de-4",
+          "de-5"
+        ]
+      },
+      {
+        "id": "ukraine",
+        "heading": "우크라이나 휴전 발표는 확인할 부분이 남아 있습니다",
+        "happened": "트럼프 대통령은 푸틴 대통령이 연말연초 두 차례 휴전에 합의했고 다음 주 수천 명 규모의 포로 교환 준비를 마쳤다고 밝혔습니다. 크렘린도 임시 휴전과 포로 교환 내용을 함께 발표한 것으로 전해졌습니다. 다만 휴전의 정확한 기간과 이행 조건은 보도에서 충분히 드러나지 않았습니다. 같은 날 이스라엘 새 정부는 정착민 폭력 억제를 위해 행정구금 부활을 공언했습니다.",
+        "toKnow": "휴전은 전쟁을 끝내는 종전과 달리 일정 기간 전투를 멈추는 임시 조치입니다. 과거에도 휴전 이후 위반 공방이 이어진 사례가 있어 실제 이행이 중요합니다. 포로 교환은 신뢰를 쌓는 조치로 해석되지만 협상 전체의 진전을 뜻하는 것은 아닙니다.",
+        "impact": [
+          {
+            "area": "안보",
+            "text": "휴전이 이행되면 유럽 안보 긴장이 일시적으로 완화될 수 있습니다."
+          },
+          {
+            "area": "에너지·물가",
+            "text": "협상 기대가 커지면 에너지 가격 전망에도 영향을 줄 수 있습니다."
+          }
+        ],
+        "level": "fyi",
+        "items": [
+          "us-2",
+          "us-8"
+        ]
+      }
+    ],
+    "closing": "오늘 가장 중요한 것은 정치 대치가 길어질 가능성, 미국 금리와 정부 자금의 불확실성, AI 칩 규제의 변화 세 가지입니다. 개별 수치는 발표 직후라 달라질 수 있으니 다음 회차에서 후속 보도를 확인하시기 바랍니다."
+  },
+  "worldFlow": [
+    {
+      "id": "korea-justice",
+      "title": "한국 인사·사법 대치",
+      "stage": "ongoing",
+      "summary": "국회가 조희대 대법원장 탄핵소추안을 처리했고 헌재가 심판합니다. 여야는 장외 여론전으로 맞서고 대통령 지지율은 35%로 낮아졌습니다.",
+      "today": "헌재가 주심을 지정해 검토에 들어갔고 국민의힘은 울산까지 규탄대회를 이어 갔습니다.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3"
+      ]
+    },
+    {
+      "id": "ai-chips",
+      "title": "AI 반도체 패권과 엔비디아",
+      "stage": "ongoing",
+      "summary": "엔비디아 황 CEO가 의회 조사를 받는 가운데 칩의 중국 유출 방지책이 쟁점입니다.",
+      "today": "황 CEO가 정보위 비공개 면담에서 사과하고 보수를 1달러로 줄이며 판매 구조 개편을 약속했습니다.",
+      "items": [
+        "us-3"
+      ]
+    },
+    {
+      "id": "us-fed-budget",
+      "title": "미국 금리·예산",
+      "stage": "ongoing",
+      "summary": "연준은 금리를 올리며 백악관 압박과 충돌합니다. 정부 자금 법안도 처리 중이었습니다.",
+      "today": "상원이 임시예산안을 통과시켜 셧다운을 막았고 쿡 이사는 백악관 청문 불참을 선언했습니다.",
+      "items": [
+        "us-1",
+        "us-4",
+        "us-5"
+      ]
+    },
+    {
+      "id": "korea-semi-boom",
+      "title": "한국 반도체 호황과 투자",
+      "stage": "cooling",
+      "summary": "한국 증시는 AI 투자 불안에 흔들렸습니다.",
+      "today": "큰 변화 없음. 다음 주 오라클·마이크론 실적과 BOJ 결정이 변수로 꼽힙니다.",
+      "items": [
+        "pick-2"
+      ]
+    },
+    {
+      "id": "mideast-israel",
+      "title": "중동 정세·이스라엘 정권 교체",
+      "stage": "ongoing",
+      "summary": "이스라엘에 새 정부가 출범했습니다.",
+      "today": "새 정부가 정착민 폭력을 억제하기 위한 행정구금 부활을 공언했습니다.",
+      "items": [
+        "us-8"
+      ]
+    },
+    {
+      "id": "g20-miami",
+      "title": "마이애미 G20와 미중 외교",
+      "stage": "ongoing",
+      "summary": "미중 정상이 올해 네 번째로 만날 예정입니다.",
+      "today": "칩 밀수 기소와 오픈모델 규제안이 겹쳐 미국의 의도를 둘러싼 해석이 갈립니다.",
+      "items": [
+        "us-9"
+      ]
+    },
+    {
+      "id": "ukraine-ceasefire",
+      "title": "우크라이나 연말연초 휴전",
+      "stage": "ongoing",
+      "summary": "푸틴이 연말연초 두 차례 휴전을 제안했습니다.",
+      "today": "트럼프가 푸틴의 휴전 합의와 다음 주 대규모 포로 교환 준비 완료를 발표했습니다.",
+      "items": [
+        "us-2"
+      ]
+    },
+    {
+      "id": "ai-security",
+      "title": "AI 해킹과 사이버 안보",
+      "stage": "ongoing",
+      "summary": "AI를 동원한 해킹이 늘고 있습니다.",
+      "today": "6개국 국경 시스템에서 정상·유명 인사 여권 정보가 노출됐다는 보도와 게이츠의 경고가 나왔습니다.",
+      "items": [
+        "us-7",
+        "us-10"
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "date": "2026-12-13",
+      "title": "쌍둥이자리 유성우 극대기(13~14일 밤)",
+      "region": "BUZZ"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "일본은행 금리 결정 — 0.25%포인트 인상 예상",
+      "region": "JP"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "전국법관대표 임시회의 — 대법원장 탄핵소추 관련 입장 표명 예상",
+      "region": "KR"
+    },
+    {
+      "date": "2027-03-19",
+      "title": "미국 임시예산안 만료 — 정부 자금 시한",
+      "region": "US"
+    }
+  ],
+  "notes": "원본 기사 소개문 범위의 사실만 요약했고 일부 항목은 제목 위주라 세부는 원문 확인이 필요합니다.",
+  "recap": "점심 브리핑에서는 코스피 급락 이후 기름값 상한 인하와 우크라이나 휴전 합의 발표를 다뤘고, 이번에는 대법원장 탄핵심판 착수와 국민의힘 울산 규탄대회, 미 상원의 임시예산안 통과, 엔비디아 황 CEO의 재청문이 새로 들어왔습니다."
+}
