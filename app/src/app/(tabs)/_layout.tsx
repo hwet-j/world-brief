@@ -20,11 +20,12 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: t.primary, tabBarInactiveTintColor: t.faint, tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line }, tabBarLabelStyle: { fontWeight: '700', fontSize: 11 } }}>
       <Tabs.Screen name="index" options={tab('오늘', 'globe', 'globe-outline', hasNew)} />
+      <Tabs.Screen name="interests" options={tab('관심사', 'star', 'star-outline')} />
       <Tabs.Screen name="market" options={tab('시세', 'stats-chart', 'stats-chart-outline')} />
       <Tabs.Screen name="engineer" options={tab('엔지니어', 'construct', 'construct-outline')} />
       <Tabs.Screen name="flow" options={tab('흐름', 'trending-up', 'trending-up-outline')} />
       <Tabs.Screen name="archive" options={{ href: null }} />
-      <Tabs.Screen name="guides" options={tab('관심사', 'book', 'book-outline')} />
+      <Tabs.Screen name="guides" options={tab('풀이', 'book', 'book-outline')} />
       <Tabs.Screen name="glossary" options={tab('용어', 'library', 'library-outline')} />
       <Tabs.Screen name="saved" options={{ href: null }} />
       <Tabs.Screen name="settings" options={tab('설정', 'settings', 'settings-outline')} />
