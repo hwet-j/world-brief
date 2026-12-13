@@ -104,7 +104,7 @@ test('보관함: 날짜별 목록과 검색(결과·없음)', async () => {
   expect(text(r)).toContain('검색 결과가 없어요');
 });
 
-test('관심사 탭: 글 목록을 펼쳐 본다 / 흐름 탭: 종합 리포트와 용어 사전', async () => {
+test('풀이 탭: 글 목록을 펼쳐 본다 / 흐름 탭: 종합 리포트와 용어 사전', async () => {
   const Guides = require('../src/app/(tabs)/guides').default;
   mockStore.guides = [{ id: 'g', emoji: '🔐', title: '테스트 글', asOf: '2026-12-03', lead: '리드 문장', sections: [{ heading: '소제목', body: '본문 내용', bullets: [] }], terms: [], sources: [] }] as never;
   const r = await render(<Guides />);
@@ -118,6 +118,17 @@ test('관심사 탭: 글 목록을 펼쳐 본다 / 흐름 탭: 종합 리포트�
   const f = text(await render(<Flow />));
   expect(f).toContain('종합 제목');
   expect(f).toContain('앞으로의 관전 포인트');
+});
+
+test('내 관심사 탭: 비었을 때 안내, 키워드가 있으면 소식 묶음', async () => {
+  const Interests = require('../src/app/(tabs)/interests').default;
+  mockStore.prefs = { ...DEFAULT_PREFS, interests: [] };
+  expect(text(await render(<Interests />))).toContain('아직 관심사가 없어요');
+  mockStore.prefs = { ...DEFAULT_PREFS, interests: ['__없는말__'] };
+  const out = text(await render(<Interests />));
+  expect(out).toContain('__없는말__');
+  expect(out).toContain('0건');
+  mockStore.prefs = DEFAULT_PREFS;
 });
 
 test('용어 탭: 일반 뜻과 소식별 쓰임, 검색', async () => {

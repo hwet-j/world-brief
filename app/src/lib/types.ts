@@ -54,12 +54,14 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 export interface Prefs {
   owner: string; repo: string; branch: string;
   hiddenRegions: string[]; regionOrder: string[];
+  /** 내가 직접 정한 관심사 키워드 (기기에만 저장) */
+  interests: string[];
   fontScale: FontScale; theme: ThemeMode;
   refreshMinutes: number; keepEditions: number;
   notify: boolean; notifyHour: number; notifyMinute: number;
 }
 export const DEFAULT_PREFS: Prefs = {
   owner: 'hwet-j', repo: 'world-brief', branch: 'main',
-  hiddenRegions: [], regionOrder: [], fontScale: 'normal', theme: 'system',
+  hiddenRegions: [], regionOrder: [], interests: [], fontScale: 'normal', theme: 'system',
   refreshMinutes: 30, keepEditions: 90, notify: false, notifyHour: 7, notifyMinute: 40,
 };
