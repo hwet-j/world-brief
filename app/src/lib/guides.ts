@@ -23,3 +23,8 @@ export function parseGuides(raw: unknown): Guide[] | null {
   }
   return out.length ? out : null;
 }
+
+/** 기준일(asOf) 최신순. 기준일이 같으면 파일에서 뒤에 있는(나중에 추가한) 글이 먼저. 기준일이 없는 글은 맨 아래 */
+export function sortGuides(list: Guide[]): Guide[] {
+  return list.map((g, i) => ({ g, i })).sort((a, b) => (b.g.asOf || '').localeCompare(a.g.asOf || '') || b.i - a.i).map((x) => x.g);
+}

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Screen } from '../../components/Screen';
 import { SearchBar } from '../../components/SearchBar';
+import { sortGuides } from '../../lib/guides';
 import { textMatch } from '../../lib/search';
 import { Card, Empty, Txt, useUi } from '../../components/ui';
 import { useBrief } from '../../store';
@@ -14,16 +15,17 @@ export default function GuidesScreen() {
   const { guides } = useBrief();
   const [open, setOpen] = useState<string | null>(null);
   const [q, setQ] = useState('');
-  const shown = useMemo(() => guides.filter((g) => textMatch(q, g.title, g.lead, ...g.sections.flatMap((s) => [s.heading, s.body, ...s.bullets]), ...g.terms.flatMap((x) => [x.term, x.easy]))), [guides, q]);
+  const shown = useMemo(() => sortGuides(guides).filter((g) => textMatch(q, g.asOf, g.title, g.lead, ...g.sections.flatMap((s) => [s.heading, s.body, ...s.bullets]), ...g.terms.flatMap((x) => [x.term, x.easy]))), [guides, q]);
   return (
-    <Screen title="📘 관심사 풀이" subtitle="궁금했던 주제를 쉽게 풀어 정리했어요">
-      {guides.length ? <SearchBar value={q} onChange={setQ} placeholder="관심사 글 검색 (예: 엘니뇨)" label="관심사 검색" /> : null}
+    <Screen title="📘 관심사 풀이" subtitle="기준일이 최신인 글부터 보여 줘요">
+      {guides.length ? <SearchBar value={q} onChange={setQ} placeholder="주제·낱말·날짜 검색 (예: 엘니뇨, 2026-12)" label="관심사 검색" /> : null}
       {guides.length && !shown.length ? <Empty icon="search-outline" title="찾는 글이 없어요" hint="다른 낱말로 찾아보세요." /> : null}
       {guides.length === 0 ? <Empty icon="book-outline" title="아직 글이 없어요" hint="새로고침하면 불러와요." /> : null}
       {shown.map((g) => {
         const isOpen = open === g.id || (!!q.trim() && shown.length <= 2);
         return (
           <Card key={g.id} style={{ gap: 12 }} onPress={() => setOpen(isOpen ? null : g.id)} label={`${g.title} ${isOpen ? '접기' : '펼치기'}`}>
+            <Txt size={12} bold color={t.primary}>{g.asOf ? `📅 ${g.asOf} 기준 정보` : '📅 기준일 미표기'}</Txt>
             <Txt size={18} bold>{`${g.emoji} ${g.title}`}</Txt>
             <Txt color={t.sub}>{g.lead}</Txt>
             {isOpen ? (
