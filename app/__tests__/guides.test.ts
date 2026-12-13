@@ -6,7 +6,7 @@ import { parseGuides, sortGuides } from '../src/lib/guides';
 test('실제 data/guides.json 이 앱 파서를 통과한다', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/guides.json'), 'utf8'));
   const g = parseGuides(raw)!;
-  expect(g.map((x) => x.id)).toEqual(['rsa-bitcoin', 'warm-winter']);
+  expect(g.map((x) => x.id)).toEqual(['rsa-bitcoin', 'warm-winter', 'ai-models-2026-12']);
   expect(g[0].sections.length).toBeGreaterThan(3);
   expect(g.every((x) => x.sources.every((s) => s.url.startsWith('https://')))).toBe(true);
 });
