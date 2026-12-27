@@ -1,0 +1,1794 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-27-ev",
+  "date": "2026-12-27",
+  "slot": "ev",
+  "generatedAt": "2026-12-27T18:55:06+09:00",
+  "title": "12월 27일 저녁 브리핑",
+  "headline": [
+    "🇰🇷 국회 앞 교복행진에 2000명 넘게…당내에서도 \"탄핵소추 취소\" 공개 요구",
+    "🇰🇷 삼성 협력사 해킹으로 임직원 연락처 1625건 유출, 개보위 조사",
+    "🇰🇷 SK하이닉스 HBM4E 양산 착수 발표…삼성과 7세대 AI 메모리 경쟁",
+    "🇺🇸 쿠바 인근 미 해군 함정 목격…배넌 \"지지층은 전쟁을 충분히 봤다\"",
+    "🌐 이스라엘 반정부 시위 폭력 사태, 친이란 무장단체는 바그다드 미 대사관 인근 대피 경고"
+  ],
+  "regions": [
+    {
+      "code": "PICK",
+      "name": "나를 위한 정보",
+      "flag": "🎯",
+      "summary": "보안 사고와 주거·금리, 업무 도구 변화에 눈길이 갑니다.",
+      "items": [
+        {
+          "id": "pick-1",
+          "topic": "career",
+          "title": "중국 결제업체 50여 곳, AI 활용 해킹 피해 보도",
+          "summary": "중국 금융 매체 차이신에 따르면 결제업체 50곳 넘게 AI를 이용한 해킹을 당했습니다. 9월 말 시작된 AI 지원 금융 공격 증가 이후 중국 본토 첫 사례라고 CNA가 전했습니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "커리어"
+          ],
+          "sources": [
+            {
+              "name": "CNA",
+              "url": "https://www.channelnewsasia.com/east-asia/ai-hack-50-chinese-payment-firms-6738096",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "업무에서 다루는 접속 권한과 로그 점검의 우선순위를 높일 이유가 됩니다.",
+          "easy": "AI를 도구로 쓴 공격이 결제 회사까지 번졌다는 보도입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "pick-2",
+          "topic": "tech",
+          "title": "AI 해킹 에이전트 가동 IP 7650개…한국은 7번째",
+          "summary": "추적 플랫폼 오펜시브에이전시에 따르면 20~26일 AI 해킹 에이전트가 가동된 IP가 7650개 포착됐습니다. 미국이 1934개로 가장 많고 홍콩, 중국이 뒤를 이었으며 한국은 262개였습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학"
+          ],
+          "sources": [
+            {
+              "name": "전자신문",
+              "url": "https://www.etnews.com/20261227000054",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "외부에 열린 시스템을 가진 조직은 방어 자동화를 검토할 때입니다.",
+          "easy": "사람 대신 AI가 약점을 찾아다니는 공격 거점이 늘고 있습니다.",
+          "terms": [
+            {
+              "term": "에이전트",
+              "meaning": "목표를 주면 스스로 여러 단계를 실행하는 AI 프로그램"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "pick-3",
+          "topic": "policy",
+          "title": "전세대출 보증금 기준 완화해도 서울 신규계약 4건 중 1건만 해당",
+          "summary": "정부가 버팀목 전세대출 대상 주택의 보증금 기준을 1억원 높이기로 했지만 서울 아파트 신규 전세계약 중 완화 기준에 맞는 것은 4건 중 1건이라고 한국경제가 전했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "제도·정책"
+          ],
+          "sources": [
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/2026122739087",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "전세대출 계획이라면 대상 주택 요건부터 확인해야 합니다.",
+          "easy": "기준을 올려도 전셋값이 더 올라 혜택 받는 집은 많지 않습니다.",
+          "terms": [
+            {
+              "term": "버팀목 전세대출",
+              "meaning": "정부 기금으로 무주택 서민에게 전세금을 빌려주는 상품"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "pick-4",
+          "topic": "money",
+          "title": "원·달러 1330원대 안정, 국고채 금리 8개월 최저",
+          "summary": "달러 강세 속에도 원·달러 환율이 1330원대에서 안정적이라고 한국경제가 전했습니다. 이번 주 SK하이닉스 대규모 분기 배당의 환율 영향은 제한적일 것으로 전망됐고 국고채 금리는 8개월 만에 최저입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "재테크"
+          ],
+          "sources": [
+            {
+              "name": "한국경제",
+              "url": "https://www.hankyung.com/article/2026122741311",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "대출·예금 금리와 해외 송금 비용을 살필 때 참고가 됩니다.",
+          "easy": "환율은 잠잠하고 나라 빚 금리는 내려갔습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "pick-5",
+          "topic": "career",
+          "title": "공공기관 이전 예고에 금융권, 한은·예보 인재 영입 눈독",
+          "summary": "한은과 예금보험공사의 세종 이전 발표 뒤 금융회사들이 이들 기관 인재 영입을 검토하고 있습니다. 예보에서는 합격자 15%가 입사를 포기했고, 한 은행 관계자는 거시경제·외환·스테이블코인·디지털 분야 수요를 언급했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "커리어"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271410001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "이직 시장에서 지역과 직무 수요를 함께 봐야 하는 사례입니다.",
+          "easy": "근무지가 바뀌자 인력이 민간으로 옮겨 갈 수 있습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "pick-6",
+          "topic": "data",
+          "title": "AWS Glue 카탈로그의 업무 맥락 정보 정식 출시, Atlan과 양방향 동기화",
+          "summary": "AWS Glue Data Catalog에서 용어집·설명·메타데이터 양식·참조 링크를 붙이는 업무 맥락 기능이 정식 출시됐습니다. 교차 계정 IAM 역할로 Atlan과 양방향 동기화할 수 있습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "데이터"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/keep-business-context-and-reference-links-in-sync-across-the-aws-glue-data-catalog-and-atlan/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "지표 정의를 코드 밖 문서에 흩어 두던 업무를 줄일 수 있습니다.",
+          "easy": "데이터 옆에 '이 숫자가 무슨 뜻인지'를 함께 적어 두는 기능입니다.",
+          "publishedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "데이터 엔지니어링",
+      "flag": "🛠️",
+      "summary": "Redshift·EMR·카탈로그 영역의 새 기능과 거버넌스 소식을 골랐습니다.",
+      "items": [
+        {
+          "id": "de-1",
+          "topic": "release",
+          "title": "Redshift, Iceberg 테이블 과거 시점 조회(AS OF) 지원",
+          "summary": "Amazon Redshift가 AS OF TIMESTAMP 구문으로 Iceberg 테이블의 과거 스냅샷을 조회할 수 있게 됐습니다. 주간 추이 분석, 잘못된 쓰기 복구, 변경분 동기화, AI 에이전트 변경 감사에 쓸 수 있다고 AWS는 소개했습니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/time-travel-for-apache-iceberg-tables-in-amazon-redshift/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "적재 사고를 확인하거나 재현할 때 별도 백업 조회를 줄일 수 있습니다.",
+          "easy": "테이블을 과거 어느 순간의 모습으로 되돌려 읽는 기능입니다.",
+          "terms": [
+            {
+              "term": "Iceberg",
+              "meaning": "대용량 데이터를 테이블처럼 관리하는 공개 형식"
+            },
+            {
+              "term": "스냅샷",
+              "meaning": "특정 시점의 테이블 상태 기록"
+            }
+          ],
+          "publishedAt": "2026-12-11"
+        },
+        {
+          "id": "de-2",
+          "topic": "release",
+          "title": "Amazon EMR 8.2.0, TPC-H 유래 벤치마크서 오픈소스 Spark보다 3.4배 빨라",
+          "summary": "AWS는 3TB 벤치마크에서 EMR 8.2.0이 Spark 4.1.3 작업을 오픈소스보다 3.4배 빠르게, 비용은 5분의 1로, EMR 8.1.0보다 1.28배 빠르게 처리했다고 밝혔습니다. 코드 변경 없이 Spark 4.1 애플리케이션이 실행됩니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/tpc-h-workloads-run-3-4-times-faster-on-amazon-emr-8-2-than-apache-spark/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "자사 측정치이므로 실제 작업으로 비교한 뒤 전환을 판단해야 합니다.",
+          "easy": "같은 Spark 작업을 더 빨리 돌리는 AWS의 새 실행 환경입니다.",
+          "publishedAt": "2026-12-16"
+        },
+        {
+          "id": "de-3",
+          "topic": "release",
+          "title": "Microsoft OneLake, 카탈로그 연합 설계 공개",
+          "summary": "Microsoft Fabric 팀이 AWS Glue 등 여러 카탈로그에 흩어진 테이블을 데이터 복사 대신 카탈로그 연합으로 연결하는 OneLake 설계를 설명했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "복제 ETL을 줄이는 대안인지 검토할 수 있습니다.",
+          "easy": "데이터는 그 자리에 두고 목록만 연결해 쓰는 방식입니다.",
+          "terms": [
+            {
+              "term": "카탈로그 연합",
+              "meaning": "여러 데이터 목록을 옮기지 않고 한곳에서 조회하는 방식"
+            }
+          ],
+          "publishedAt": "2026-12-16"
+        },
+        {
+          "id": "de-4",
+          "topic": "release",
+          "title": "BigQuery, Iceberg 테이블 행·열 단위 접근제어 정식 출시",
+          "summary": "Google Cloud는 Lakehouse 런타임 카탈로그가 관리하는 Iceberg 테이블에 행·열 보안과 동적 마스킹을 포함한 세밀한 접근제어를 정식 출시했습니다. 외부 엔진의 원본 파일 우회 접근도 제한합니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "Google Cloud Data",
+              "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "민감정보 복제본을 따로 만들 필요를 줄일 수 있습니다.",
+          "easy": "같은 표라도 사람에 따라 보이는 행과 열을 다르게 하는 기능입니다.",
+          "publishedAt": "2026-12-17"
+        },
+        {
+          "id": "de-5",
+          "topic": "release",
+          "title": "OpenSearch Service, 단일 도메인서 1조 개 벡터 검색 지원",
+          "summary": "Amazon OpenSearch Service가 한 도메인에서 조 단위 벡터를 저장·검색합니다. OpenSearch 3.9 이상에서 핫 데이터 p90 지연 25ms 미만, 재현율 90% 이상이라고 AWS는 밝혔습니다. 수치는 출시 전 빌드 벤치마크 기준입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/performant-low-cost-trillion-vector-search-on-amazon-opensearch-service/",
+              "lang": "en"
+            }
+          ],
+          "easy": "뜻이 비슷한 자료를 찾는 검색을 훨씬 큰 규모로 할 수 있습니다.",
+          "terms": [
+            {
+              "term": "벡터",
+              "meaning": "글·이미지의 의미를 숫자 배열로 바꾼 것"
+            }
+          ],
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "id": "de-6",
+          "topic": "data",
+          "title": "OpenSearch 최적화 엔진, Parquet와 Lucene 함께 사용",
+          "summary": "7월 도입된 OpenSearch Service의 최적화 엔진은 로그를 열 방식으로 저장합니다. 같은 Parquet 데이터를 핫·웜 노드와 S3 Tables의 Iceberg 테이블에서 쓸 수 있다고 AWS가 설명했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "데이터"
+          ],
+          "sources": [
+            {
+              "name": "AWS Big Data",
+              "url": "https://aws.amazon.com/blogs/big-data/inside-the-amazon-opensearch-service-optimized-engine/",
+              "lang": "en"
+            }
+          ],
+          "easy": "로그를 분석에 유리한 형태로 저장하는 새 엔진입니다.",
+          "publishedAt": "2026-12-18"
+        },
+        {
+          "id": "de-7",
+          "topic": "release",
+          "title": "Databricks Decisions API 정식 출시",
+          "summary": "Databricks가 규칙 코드를 AI 판단으로 바꾸는 Decisions API와 새 멀티모달 지원을 정식 출시했습니다. 회사는 타사 소형 모델 대비 속도 28배, 비용 10분의 1이라고 주장합니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "Databricks",
+              "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "파이프라인의 분류 로직을 대체할 후보지만 수치는 자체 검증이 필요합니다.",
+          "easy": "'이건 사기인가' 같은 판정을 AI에 맡기는 API입니다.",
+          "publishedAt": "2026-12-18"
+        },
+        {
+          "id": "de-8",
+          "topic": "release",
+          "title": "Fabric 정책 미리보기로 거버넌스 설계",
+          "summary": "Microsoft Fabric의 정책 기능(미리보기)은 어떤 기능과 작업을 누가 어디서 쓸지 정하고, 테스트 용량에서 검증한 뒤 배포를 자동화할 수 있게 합니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "신기능·버전"
+          ],
+          "sources": [
+            {
+              "name": "Microsoft Fabric",
+              "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448",
+              "lang": "en"
+            }
+          ],
+          "easy": "회사 안에서 누가 무엇을 만들 수 있는지 규칙으로 정합니다.",
+          "publishedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "대한민국",
+      "flag": "🇰🇷",
+      "summary": "탄핵소추 반대가 청소년 행진으로 이어진 가운데 여당 안에서도 이견이 나왔습니다. 반도체 경쟁, 정보유출, 주택 공급, 한파 소식이 더해졌습니다.",
+      "items": [
+        {
+          "id": "kr-1",
+          "topic": "society",
+          "title": "중고생 국회 앞 '교복행진' 2000명 넘게 참가",
+          "summary": "조희대 대법원장 탄핵소추에 반대하는 중고등학생들이 27일 오후 국회 앞에서 집회를 연 뒤 국민의힘 당사를 거쳐 더불어민주당 당사까지 행진했습니다. 참가 인원은 주최 측 추산 2000명 이상이며 영하의 날씨였습니다. 행진을 주도한 이들 가운데 극우 성향 청소년단체 운영자가 포함된 것으로 알려지면서 주최 측 정치 성향을 둘러싼 논란도 일었습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "사회"
+          ],
+          "sources": [
+            {
+              "name": "한겨레",
+              "url": "https://www.hani.co.kr/arti/society/society_general/1293834.html",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911338&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261227/135271447/1",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227038300011",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "반발이 대학을 넘어 청소년까지 넓어지며 정치권의 부담이 커졌습니다.",
+          "easy": "국회가 대법원장을 탄핵하려는 데 반대하는 학생들이 거리로 나왔고, 누가 주도했는지를 두고도 말이 나옵니다.",
+          "background": "탄핵소추안은 국회를 통과해 헌법재판소 심판이 진행 중이며, 대학가에서 먼저 반대 움직임이 시작됐습니다.",
+          "terms": [
+            {
+              "term": "탄핵소추",
+              "meaning": "국회가 대법원장을 파면해 달라고 헌법재판소에 넘긴 절차"
+            },
+            {
+              "term": "삼권분립",
+              "meaning": "법원이 국회·정부와 독립해야 한다는 원칙",
+              "general": "국가 권력을 입법·행정·사법으로 나눠 서로 견제하게 하는 원리"
+            }
+          ],
+          "isUpdate": true
+        },
+        {
+          "id": "kr-2",
+          "topic": "politics",
+          "title": "민주당 곽상언 \"지금이라도 대법원장 탄핵소추 취소해야\"",
+          "summary": "곽상언 더불어민주당 의원이 27일 기자회견에서 당 지도부에 대법원장 탄핵소추 취소를 적극 추진해 달라고 요구했습니다. 곽 의원은 국민과 싸우지 말고 민의에 따라 달라고 말했습니다. 연합뉴스에 따르면 당에서 취소를 공개 요구한 것은 이언주 의원에 이어 두 번째입니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271718001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227049500001",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "여당 내부의 이견은 소추 방침이 유지될지를 가늠하는 신호입니다.",
+          "easy": "여당 안에서도 '되돌리자'는 목소리가 공개적으로 나왔습니다.",
+          "background": "당은 당론으로 소추를 추진해 국회에서 의결했습니다.",
+          "terms": [
+            {
+              "term": "당론",
+              "meaning": "당이 공식으로 정해 소속 의원이 따르기로 한 입장"
+            }
+          ],
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "kr-3",
+          "topic": "politics",
+          "title": "김민석 대표 \"탄핵소추는 시대적 책무\"…당내는 엇갈려",
+          "summary": "김민석 더불어민주당 대표는 27일 당원 메시지에서 탄핵소추를 내란 청산과 사법 정의 회복을 위한 시대적 책무라고 밝히며 단일대오를 강조했습니다. 대학생 목소리는 경청하자고 했지만 당내에서는 취소 요구와 대학생 집회에 대한 유감 표명이 함께 나왔습니다. 경향신문은 여론은 반대가 우세하나 여권 지지층은 찬성이 많아 대응이 정리되지 않는 모습이라고 전했습니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271624001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "29일 변론준비기일을 앞두고 여당의 입장이 정국의 핵심 변수입니다.",
+          "easy": "여당 지도부는 물러서지 않겠다고 했지만 당 안의 생각은 하나가 아닙니다.",
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "kr-4",
+          "topic": "politics",
+          "title": "오세훈 1인 시위, 장동혁 \"국민 손으로 끌어내리는 수밖에\"",
+          "summary": "오세훈 서울시장은 27일 광화문광장에서 1인 시위를 하며 탄핵 문제에 침묵하는 이재명 대통령의 입장 표명을 촉구했습니다. 장동혁 국민의힘 대표는 안양 집회에서 학생들이 헌정질서를 지키겠다고 나섰다며 나머지는 어른들의 몫이라고 말했습니다. 동아일보 제목에 따르면 장 대표는 대통령과 민주당이 바뀌지 않으면 국민 손으로 끌어내리는 수밖에 없다고 했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261227/135271345/1",
+              "lang": "ko"
+            },
+            {
+              "name": "오마이뉴스",
+              "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003297785",
+              "lang": "ko"
+            },
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261227/135271447/1",
+              "lang": "ko"
+            }
+          ],
+          "easy": "야당은 대통령에게 답을 요구하며 거리에서 압박 수위를 높이고 있습니다.",
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "kr-5",
+          "topic": "politics",
+          "title": "이 대통령 \"2030년대 중반까지 핵잠 건조 서둘러야\"",
+          "summary": "이재명 대통령이 27일 X에 핵추진잠수함 확보와 자력방위를 강조했습니다. 2025년 10월 트럼프 대통령이 핵연료 공급에 동의했다며, 연료가 본격 필요한 2030년대 중반까지 건조를 마쳐야 한다고 적었습니다. 동아일보는 학생 시위에 대해서는 별다른 언급이 없었다고 전했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261227/135271977/1",
+              "lang": "ko"
+            },
+            {
+              "name": "조선일보",
+              "url": "https://www.chosun.com/economy/economy_general/2026/12/27/HEZTCOJSMIYGKZJZGQ4DOZJWMQ/",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "핵연료 공급 협의가 남아 있어 한미 협상의 주요 과제가 됩니다.",
+          "easy": "원자력으로 오래 잠수하는 배를 우리 힘으로 갖겠다는 방침을 거듭 밝혔습니다.",
+          "terms": [
+            {
+              "term": "핵추진잠수함",
+              "meaning": "원자로를 동력으로 써 오래 잠항하는 잠수함"
+            }
+          ],
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "kr-6",
+          "topic": "politics",
+          "title": "29일 일몰법안 8건 처리 방침…필리버스터 대치 지속",
+          "summary": "더불어민주당은 29일 본회의에서 올해로 시한이 끝나는 일몰법안 8건을 모두 처리하겠다는 방침입니다. 국민의힘은 대법원장 탄핵을 취소하지 않으면 모든 법안에 필리버스터를 이어가겠다고 맞섰습니다. 민주당은 청년 의무고용제 연장법안까지 통과하지 못할 위기라고 비판했습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261227/135271624/1",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227031700001",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "청년 채용 제도의 연속성이 걸려 있습니다.",
+          "easy": "올해 말에 효력이 끝나는 법을 연장해야 하는데 여야 다툼에 발이 묶였습니다.",
+          "terms": [
+            {
+              "term": "일몰법",
+              "meaning": "정해진 기한이 지나면 효력이 사라지는 법"
+            },
+            {
+              "term": "필리버스터",
+              "meaning": "긴 토론으로 표결을 늦추는 합법적 의사진행 방해"
+            }
+          ],
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "kr-7",
+          "topic": "economy",
+          "title": "삼성전자 협력사 해킹으로 임직원 연락처 1625건 유출",
+          "summary": "삼성전자 반도체(DS) 부문 협력사가 해킹돼 임직원 등의 휴대전화 번호 975개와 회사 번호 642개 등 1625건이 유출된 것으로 파악됐습니다. 휴대전화 번호 중 145개는 이름과 함께 나갔습니다. 해커는 협력사의 소스코드 저장소를 뚫어 삼성 업무 시스템 접속용 인증서를 확보한 것으로 전해졌고, 개인정보보호위원회는 23일 조사에 착수했습니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271749001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "코드 저장소에 둔 인증서와 비밀키 관리가 개발·데이터 직군의 실무 과제임을 보여 줍니다.",
+          "easy": "회사를 직접 뚫지 않고 협력업체의 코드 창고를 통해 들어간 사례입니다.",
+          "background": "유출은 6일부터 8일까지 53시간 이어졌고 삼성전자는 11일 당국에 신고했습니다.",
+          "terms": [
+            {
+              "term": "소스코드 저장소",
+              "meaning": "프로그램 코드를 보관하고 버전을 관리하는 곳"
+            },
+            {
+              "term": "인증서",
+              "meaning": "시스템에 접속할 자격을 증명하는 전자 파일"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-8",
+          "topic": "economy",
+          "title": "SK하이닉스 HBM4E 양산 시작 발표…삼성과 주도권 경쟁",
+          "summary": "SK하이닉스는 27일 7세대 고대역폭메모리 HBM4E 개발을 마치고 8단 32GB 제품 양산을 시작한다고 밝혔습니다. 회사 측은 전력 효율이 HBM4보다 20% 이상 높다고 설명했습니다. 먼저 샘플을 출하한 삼성전자도 고객사에 제품을 제공하며 맞서고 있습니다. 빅테크의 자체 칩 확대로 2027년 AI 메모리 시장 판도 변화가 예고됩니다.",
+          "importance": 3,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261227/135271602/1",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "반도체는 수출과 국내 증시에서 비중이 커 영향이 넓습니다.",
+          "easy": "AI 칩 옆에 붙는 고속 메모리의 다음 세대를 두고 두 회사가 먼저 팔려고 겨루고 있습니다.",
+          "background": "엔비디아는 내년 하반기 '베라 루빈 울트라' 출시를 앞두고 있습니다.",
+          "terms": [
+            {
+              "term": "HBM",
+              "meaning": "D램을 여러 층 쌓아 AI 칩에 데이터를 빠르게 보내는 메모리"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-9",
+          "topic": "economy",
+          "title": "이재용 회장, 내년 1월 2일 삼성 사장단과 신년 만찬",
+          "summary": "이재용 삼성전자 회장이 다음 달 2일 서초사옥에서 계열사 사장단과 신년 만찬을 할 것으로 알려졌습니다. 반도체와 AI, 휴머노이드 로봇 등 과제가 논의될 전망입니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261227/135270916/1",
+              "lang": "ko"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261227125219",
+              "lang": "ko"
+            }
+          ],
+          "easy": "삼성이 새해 사업 방향을 어떻게 말할지 관심이 모입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-10",
+          "topic": "economy",
+          "title": "내년 서울 민간아파트 분양 52% 늘지만 88%가 재개발·재건축",
+          "summary": "부동산114가 상위 100개 건설사를 조사한 결과 내년 전국 민간아파트 분양 예정 물량은 18만6461채로 올해 실적보다 3.5% 적었습니다. 서울은 2만9644채로 51.6% 늘지만 87.8%가 정비사업에 몰려 있습니다. 확정되지 않은 일부 물량은 빠진 수치입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Economy/article/all/20261227/135271412/1",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "청약과 전세 계획을 세울 때 참고할 지표입니다.",
+          "easy": "서울 새 아파트는 늘어 보여도 대부분 헌 집을 다시 짓는 것이라 공급 걱정이 남습니다.",
+          "terms": [
+            {
+              "term": "정비사업",
+              "meaning": "낡은 주거지를 재개발·재건축하는 사업"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-11",
+          "topic": "economy",
+          "title": "서해선 고속철 연결선 2035년 개통 목표…용산~홍성 40분대",
+          "summary": "국토교통부는 28일 서해선과 경부고속선 연결선 철도 기본계획을 확정·고시합니다. 총사업비 6794억원으로 6.3km를 잇고 2027년 설계에 착수합니다. 개통하면 KTX-청룡 기준 용산~홍성이 약 2시간에서 약 40분으로 줄어듭니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271431001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            }
+          ],
+          "easy": "짧은 선로 하나를 이어 충남까지 고속열차가 곧장 다니게 하는 계획입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-12",
+          "topic": "economy",
+          "title": "올겨울 가장 강한 한파·눈…인천 비상근무, 제주 결항 사흘째",
+          "summary": "인천시는 27일 오후 비상근무 1단계에 들어갔고 28일 출근길 결빙에 주의를 당부했습니다. 기상청은 2~7cm, 많은 곳은 10cm 이상의 눈을 전망했습니다. 제주는 성탄절부터 이어진 강풍과 폭설로 사흘째 항공편 결항·지연이 이어졌습니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612271658001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+              "lang": "ko"
+            },
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911337&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "28일 출근 시간과 교통수단을 미리 확인할 필요가 있습니다.",
+          "easy": "월요일 아침은 얼어붙은 길을 조심해야 합니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-13",
+          "topic": "tech",
+          "title": "정부 '모두의 AI' 추론 오류…참여사들 추가 학습",
+          "summary": "15일 출시된 대국민 AI 서비스 '모두의 AI'에서 추론 오류가 지적되자 SK텔레콤·KT·카카오가 추가 학습 등 개선에 나섰습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227046500017",
+              "lang": "ko"
+            }
+          ],
+          "easy": "국가가 내놓은 AI 서비스가 엉뚱한 답을 해 손보는 중입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "kr-14",
+          "topic": "society",
+          "title": "경주시 공무원, 계절근로자 데리러 간 캄보디아에서 구금",
+          "summary": "경주시의 계절근로자 담당 팀장이 근로자 21명의 입국에 차질이 생겼다는 연락을 받고 11일 캄보디아로 출국했다가 현지 당국에 구금됐습니다. 연합뉴스는 인신매매 혐의라고 전했습니다. 혐의의 사실 여부는 확인되지 않았습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911340&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            }
+          ],
+          "easy": "일손을 데리러 간 공무원이 현지에서 붙잡혔고 경위는 더 확인이 필요합니다.",
+          "publishedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "name": "미국",
+      "flag": "🇺🇸",
+      "summary": "쿠바를 둘러싼 긴장과 함께 지지층 내부의 반대, 중동의 시위·무장단체 경고가 이어졌습니다.",
+      "items": [
+        {
+          "id": "us-1",
+          "topic": "economy",
+          "title": "쿠바 인근 미 해군 함정 목격…군사행동 우려 지속",
+          "summary": "성탄 전야 크루즈 승객들이 쿠바 앞바다에서 미 해군 함정을 목격했습니다. 마이애미 헤럴드 보도에 따르면 금·토요일에 미 공군 급유기 10여 대 이상이 플로리다로 이동했습니다. 트럼프 행정부는 며칠 안의 군사행동 가능성을 계속 시사하고 있습니다.",
+          "importance": 3,
+          "confidence": "high",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+              "lang": "en"
+            },
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/policy/defense/6302868-trump-signals-cuba-military-action/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "실제 행동으로 이어지면 금융시장과 국제 정세에 파장이 있을 수 있습니다.",
+          "easy": "미국이 쿠바를 칠지 모른다는 신호가 군 장비 이동으로도 보입니다.",
+          "background": "미국은 올해 초 쿠바의 연료 공급을 차단했습니다.",
+          "terms": [
+            {
+              "term": "공중급유기",
+              "meaning": "비행 중인 군용기에 연료를 넣어 주는 항공기"
+            }
+          ],
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "us-2",
+          "topic": "politics",
+          "title": "배넌 \"MAGA 지지층은 전쟁을 충분히 봤다\"…쿠바 작전에 제동",
+          "summary": "트럼프 1기 백악관 수석전략가였던 스티브 배넌이 쿠바 작전에 앞서 진행 중인 다른 분쟁부터 끝내야 한다고 대통령에게 촉구했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/media/6302774-bannon-warns-trump-cuba-action/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "지지층 내부의 반대는 행정부 결정에 영향을 줄 수 있습니다.",
+          "easy": "대통령 편에 선 인사도 새 전쟁에는 반대한다고 말했습니다.",
+          "terms": [
+            {
+              "term": "MAGA",
+              "meaning": "'미국을 다시 위대하게'라는 구호를 따르는 트럼프 지지층"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "us-3",
+          "topic": "world",
+          "title": "이스라엘 반정부 시위 폭력 사태…새 총리, 선동 자제 경고",
+          "summary": "아이젠코트 총리 정부에 반대하는 최근 시위가 폭력 사태로 번졌고 새 총리는 선동을 경고했습니다. 시위에서는 강한 반아랍 정서가 드러났는데, AP는 네타냐후 전 총리 측이 아랍계 시민을 내부 위협으로 묘사해 왔다고 전했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/israeli-leader-warns-against-immediate-threat-as-latest-anti-government-protest-begins",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "중동 정세를 좌우할 이스라엘 새 정부의 안정성이 시험대에 올랐습니다.",
+          "easy": "정권이 바뀐 이스라엘에서 새 정부 반대 시위가 거칠어졌습니다.",
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "us-4",
+          "topic": "world",
+          "title": "친이란 무장단체, 바그다드 미 대사관 주변 주민에 대피 경고",
+          "summary": "친이란 무장단체 카타이브 헤즈볼라가 이라크 주재 미국 대사관 인근 주민에게 대피하라고 경고했습니다. 민병대 무장해제를 추진해 온 이라크 정부·미국과의 갈등이 고조됐습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/26/world/middleeast/iran-allied-militia-warns-residents-near-us-embassy-in-iraq-to-evacuate.html",
+              "lang": "en"
+            }
+          ],
+          "easy": "대사관 근처를 비우라는 위협이라 충돌 가능성에 촉각이 쏠립니다.",
+          "terms": [
+            {
+              "term": "카타이브 헤즈볼라",
+              "meaning": "이라크의 친이란 무장단체로 레바논 헤즈볼라와는 다른 조직"
+            }
+          ],
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "us-5",
+          "topic": "world",
+          "title": "이스라엘, 레바논 수도 인근 공습…헤즈볼라 지휘관 겨냥",
+          "summary": "이스라엘군은 토요일 헤즈볼라 참모총장 빌랄 아부 이사를 겨냥해 공습했다고 밝혔습니다. 레바논은 헤즈볼라와 정부의 권력 다툼으로 국내 불안이 커진 상황입니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "PBS NewsHour",
+              "url": "https://www.pbs.org/newshour/world/israel-says-it-struck-a-hezbollah-official-in-the-first-attack-near-lebanons-capital-in-months",
+              "lang": "en"
+            },
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html",
+              "lang": "en"
+            }
+          ],
+          "easy": "이스라엘이 헤즈볼라의 군 최고 책임자를 노렸습니다.",
+          "publishedAt": "2026-12-27",
+          "isUpdate": true
+        },
+        {
+          "id": "us-6",
+          "topic": "politics",
+          "title": "이스라엘군 \"10·7 인질 병사, 자국 공습에 숨진 듯\"",
+          "summary": "이스라엘군은 2023년 10월 7일 납치된 타미르 님로디 병장이 이틀 뒤 가자의 건물에 억류돼 있다가 공습으로 숨진 것으로 보인다고 밝혔습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "정치"
+          ],
+          "sources": [
+            {
+              "name": "The Hill",
+              "url": "https://thehill.com/policy/international/6302850-idf-investigation-soldier-killed/",
+              "lang": "en"
+            }
+          ],
+          "easy": "당시 인질이 아군 공습에 희생됐을 가능성이 높다는 발표입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "us-7",
+          "topic": "tech",
+          "title": "AI가 결함을 빨리 찾으면서 휴대전화 업데이트가 잦아진다",
+          "summary": "AI 도구가 소프트웨어 결함 발견 속도를 높이면서 애플·구글 등 모바일 운영체제 업체들이 업데이트 방식을 바꾸고 있다고 Wired가 전했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학"
+          ],
+          "sources": [
+            {
+              "name": "Wired",
+              "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "업데이트를 미루지 않는 습관이 더 중요해졌습니다.",
+          "easy": "허점이 빨리 발견되니 고치는 업데이트도 더 자주 옵니다.",
+          "publishedAt": "2026-12-26"
+        },
+        {
+          "id": "us-8",
+          "topic": "economy",
+          "title": "이란 드론과 미국 정치, 걸프의 AI 야심을 시험",
+          "summary": "전쟁으로 아랍에미리트 등이 새 AI 인프라를 방어해야 하고, 미국 기술 접근을 둘러싼 정치도 달라지고 있다고 NYT가 전했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "NYT",
+              "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html",
+              "lang": "en"
+            }
+          ],
+          "easy": "AI 데이터센터도 전쟁과 외교의 영향을 받습니다.",
+          "publishedAt": "2026-12-26"
+        },
+        {
+          "id": "us-9",
+          "topic": "society",
+          "title": "미 동북부 겨울 폭풍, 귀경길 차질 우려",
+          "summary": "수백만 명이 성탄 연휴 뒤 귀가하는 가운데 노리스터 폭풍이 이동에 지장을 줄 수 있다고 NPR이 전했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "사회"
+          ],
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
+              "lang": "en"
+            }
+          ],
+          "easy": "미국 동부로 오가는 항공편은 확인이 필요합니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "us-10",
+          "topic": "tech",
+          "title": "구글 제미나이 'Gems', '스킬'로 개편돼 무료 제공",
+          "summary": "2024년 8월 제미나이에 추가됐던 맞춤 도우미 기능 Gems가 '스킬' 형태로 바뀌며 누구나 무료로 쓸 수 있게 된다고 Wired가 전했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학"
+          ],
+          "sources": [
+            {
+              "name": "Wired",
+              "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+              "lang": "en"
+            }
+          ],
+          "easy": "자주 하는 일을 정해 두고 AI에게 시키는 기능이 넓어집니다.",
+          "publishedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "일본",
+      "flag": "🇯🇵",
+      "summary": "자동차 주행 보조, 외국 자본 유입, 이민 논의가 눈에 띕니다.",
+      "items": [
+        {
+          "id": "jp-1",
+          "topic": "world",
+          "title": "일본 완성차, 일반도로도 손 떼는 AI 주행 보조 도입 추진",
+          "summary": "운전 책임은 운전자에게 있지만 일반도로에서도 핸들에서 손을 뗄 수 있는 시스템이 나올 예정입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/27/companies/japan-carmakers-ai-driving-systems/",
+              "lang": "en"
+            }
+          ],
+          "easy": "완전 자율주행은 아니고 더 똑똑한 운전 보조입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "jp-2",
+          "topic": "economy",
+          "title": "올해 일본 기업에 해외자본 8.1조엔, 역대 최대",
+          "summary": "해외 투자자의 일본 기업 인수·지분 확대 규모가 34% 늘어난 8.1조엔, 건수는 445건으로 최대였습니다. 니케이는 중국을 피한 자금이 몰렸다고 분석했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "Nikkei Asia",
+              "url": "https://asia.nikkei.com/business/business-deals/foreign-buyers-snap-up-japan-companies-at-record-pace-in-2026",
+              "lang": "en"
+            }
+          ],
+          "easy": "일본 회사를 사려는 외국 돈이 늘었습니다."
+        },
+        {
+          "id": "jp-3",
+          "topic": "world",
+          "title": "일본 뇌사 장기기증 역대 최다",
+          "summary": "뇌사자 장기기증이 사상 최고를 기록했습니다. 내년은 장기이식법 제정 30주년입니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/news/2026/12/27/japan/science-health/japan-organ-donations-record-high/",
+              "lang": "en"
+            }
+          ],
+          "easy": "뇌사 기증이 어느 때보다 많았습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "jp-4",
+          "topic": "world",
+          "title": "일본 어학교, 교육기관인가 이민 감시자인가",
+          "summary": "재팬타임스 기고는 학교에 교육 기준과 이민 규칙 준수를 요구한다면 정부가 업무 부담을 인정하고 지원해야 한다고 주장했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "Japan Times",
+              "url": "https://www.japantimes.co.jp/commentary/2026/12/27/japan/japan-language-educators-immigration/",
+              "lang": "en"
+            }
+          ],
+          "easy": "유학생 관리 책임을 학교에만 맡기기 어렵다는 지적입니다.",
+          "publishedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "중국·대만·홍콩",
+      "flag": "🇨🇳",
+      "summary": "산업 생산능력 조정과 기술 라이선스 갈등이 관심사입니다.",
+      "items": [
+        {
+          "id": "cn-1",
+          "topic": "world",
+          "title": "중국, 내년 태양광·리튬배터리 생산능력 조정 방침",
+          "summary": "중국 공업정보화부는 내년 태양광·리튬배터리의 생산능력을 조정하고 무질서한 경쟁을 바로잡겠다고 밝혔습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227045600089",
+              "lang": "ko"
+            }
+          ],
+          "easy": "너무 많이 만들어 값을 깎는 경쟁을 손보겠다는 뜻입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "cn-2",
+          "topic": "tech",
+          "title": "중국 일부 개발자, Anthropic 사용 금지 라이선스 채택",
+          "summary": "앤트그룹 AI 연구팀 등이 Anthropic의 자사 소프트웨어·모델 이용을 막는 라이선스를 적용했습니다. Claude를 이용한 AI 연구를 제한한 회사 결정에 대한 반발입니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "IT·과학"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models",
+              "lang": "en"
+            }
+          ],
+          "easy": "오픈소스에도 '특정 회사는 못 쓴다'는 조건이 붙기 시작했습니다.",
+          "terms": [
+            {
+              "term": "라이선스",
+              "meaning": "코드를 누가 어떤 조건으로 쓸 수 있는지 정한 약속"
+            }
+          ],
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "cn-3",
+          "topic": "world",
+          "title": "2300년 된 초나라 비단 문서, 미국에서 마지막 권 귀환",
+          "summary": "자탄고 비단 문서의 첫 권이 뉴욕 아서 M. 새클러 측의 기증으로 창사 후난박물관에 돌아와 전권이 다시 모였습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/news/china/politics/article/3379440/china-recovers-final-volume-2300-year-old-classical-text-us",
+              "lang": "en"
+            }
+          ],
+          "easy": "흩어졌던 고대 문서가 80년 만에 한자리에 모였습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "cn-4",
+          "topic": "economy",
+          "title": "팝마트, 라부부 열기 뒤 장기전",
+          "summary": "라부부 인기가 식은 뒤 팝마트가 다른 캐릭터와 현지화 전략으로 아시아 시장을 넓히고 있다고 SCMP가 전했습니다. 강남에도 새 매장을 열었습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "경제"
+          ],
+          "sources": [
+            {
+              "name": "SCMP",
+              "url": "https://www.scmp.com/business/china-business/article/3379406/pop-mart-plays-long-game-after-labubus-big-moment-fades",
+              "lang": "en"
+            }
+          ],
+          "easy": "한 캐릭터에 기대지 않으려는 전략입니다.",
+          "publishedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "영국",
+      "flag": "🇬🇧",
+      "summary": "가뭄과 소비 둔화, 유통 소식입니다.",
+      "items": [
+        {
+          "id": "gb-1",
+          "topic": "world",
+          "title": "영국, 폭우 없으면 여름 급수 제한 확대",
+          "summary": "잉글랜드 대부분이 2년째 가뭄이며 남부 저수지 다수가 절반에 못 미칩니다. 환경청은 큰비가 없으면 제한이 늘 것이라고 경고했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "easy": "겨울에 비가 덜 와 여름 물 사정이 걱정됩니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "gb-2",
+          "topic": "world",
+          "title": "영국 박싱데이 방문객 11% 감소",
+          "summary": "성탄 다음 날 할인 행사의 매장 방문객이 지난해보다 11% 줄었고 번화가의 감소가 가장 컸습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "easy": "전통 할인일에도 매장에 가는 사람이 줄었습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "gb-3",
+          "topic": "world",
+          "title": "영국 해군 호위함 조선소에서 침수",
+          "summary": "글래스고 BAE 시스템즈 조선소에서 건조 중인 HMS 글래스고에 물이 들어와 소방대가 출동했습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "국제"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cm79914yllelo?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "easy": "새 군함에 물이 새 대응이 필요했습니다.",
+          "publishedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "code": "BUZZ",
+      "name": "세상 이야기",
+      "flag": "🎲",
+      "summary": "해리포터 새 시리즈와 주말 스포츠, 연말 시상 소식이 화제입니다.",
+      "items": [
+        {
+          "id": "buzz-1",
+          "topic": "entertainment",
+          "title": "해리포터 새 시리즈 1화, 영국서 270만 명 시청",
+          "summary": "HBO 새 '해리포터' 시리즈 첫 화를 영국에서 270만 명 넘게 봤다고 BBC가 전했습니다. 국왕 성탄 메시지는 여러 채널에서 최소 500만 명이 시청했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "연예"
+          ],
+          "sources": [
+            {
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o?at_medium=RSS&at_campaign=rss",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "원작 팬층이 두꺼워 관심이 큽니다.",
+          "easy": "오래 기다린 새 드라마의 첫 성적표입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "buzz-2",
+          "topic": "entertainment",
+          "title": "롤링, 새 시리즈 칭찬하며 옛 영화 비판",
+          "summary": "J.K. 롤링이 새 시리즈와 배우들을 칭찬하며 원작 영화를 비판했고, 스네이프 역 파파 에시에두를 옹호했습니다. 롤링은 트랜스젠더 관련 견해로 영화 주연 세 배우와 사이가 틀어진 상태입니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "연예"
+          ],
+          "sources": [
+            {
+              "name": "Page Six",
+              "url": "https://pagesix.com/2026/12/26/entertainment/j-k-rowling-slams-original-harry-potter-films-as-new-hbo-series-drops/",
+              "lang": "en"
+            },
+            {
+              "name": "Variety",
+              "url": "https://variety.com/2026/tv/news/j-k-rowling-praises-pappa-essiedu-snape-harry-potter-1236984567/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "작품 밖 논쟁까지 겹쳐 주목받습니다.",
+          "easy": "원작자의 발언이 새 드라마 화제에 불을 더했습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "buzz-3",
+          "topic": "sports",
+          "title": "19세 안드레예바, 사발렌카 꺾고 '더 식스' 우승",
+          "summary": "세계 2위 미라 안드레예바가 27일 인천에서 열린 '더 식스'에서 아리나 사발렌카를 꺾고 우승했습니다. 상금은 50만달러입니다.",
+          "importance": 2,
+          "confidence": "high",
+          "tags": [
+            "스포츠"
+          ],
+          "sources": [
+            {
+              "name": "SBS",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911342&plink=RSSLINK&cooper=RSSREADER",
+              "lang": "ko"
+            },
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227042451007",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "국내에서 열린 대회라 관심이 큽니다.",
+          "easy": "10대 선수가 최정상급을 눌렀습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "buzz-4",
+          "topic": "sports",
+          "title": "김민수, 3경기 연속 골",
+          "summary": "레인저스의 20세 김민수가 킬마녹전까지 3경기 연속 득점했습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "스포츠"
+          ],
+          "sources": [
+            {
+              "name": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261227/135270769/1",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "대표팀 차세대 자원이라 관심이 갑니다.",
+          "easy": "젊은 한국 선수가 상승세입니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "buzz-5",
+          "topic": "entertainment",
+          "title": "김영희, 첫 KBS 연예대상",
+          "summary": "40주년을 맞은 KBS 연예대상에서 '말자 할매'로 활약한 개그우먼 김영희가 대상을 받았습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "연예"
+          ],
+          "sources": [
+            {
+              "name": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261227002000005",
+              "lang": "ko"
+            }
+          ],
+          "whyItMatters": "연말 시상식의 화제입니다.",
+          "easy": "오랜 노력 끝에 최고상을 받았습니다.",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "id": "buzz-6",
+          "topic": "entertainment",
+          "title": "에거스 감독 신작 '베어울프' 개봉에 검색 급증",
+          "summary": "1305년 잉글랜드의 늑대인간을 다룬 로버트 에거스의 고딕 공포영화 'Werwulf'가 성탄절에 개봉해 위키백과 조회가 33만 회를 넘었습니다.",
+          "importance": 1,
+          "confidence": "high",
+          "tags": [
+            "연예"
+          ],
+          "sources": [
+            {
+              "name": "Wikipedia 조회 급증",
+              "url": "https://en.wikipedia.org/wiki/Werwulf",
+              "lang": "en"
+            },
+            {
+              "name": "Smithsonian",
+              "url": "https://www.smithsonianmag.com/history/robert-eggers-werwulf-is-the-filmmakers-darkest-horror-movie-yet-before-you-see-it-catch-up-on-the-cultural-history-of-werewolves-180990077/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "'노스페라투' 감독의 새 작품이라 주목받습니다.",
+          "easy": "중세 늑대인간 공포영화가 화제입니다.",
+          "publishedAt": "2026-12-26"
+        },
+        {
+          "id": "buzz-7",
+          "topic": "trivia",
+          "title": "인기 장난감 '스퀴시', 중독센터 신고 2만 건 넘어",
+          "summary": "성탄 선물로 인기인 말랑한 장난감 스퀴시와 관련해 중독센터에 2만1007건이 접수됐다고 스미스소니언이 전했습니다. 위조품은 규제를 받지 않아 납 같은 유해물질이 과다할 수 있습니다.",
+          "importance": 2,
+          "confidence": "medium",
+          "tags": [
+            "잡학"
+          ],
+          "sources": [
+            {
+              "name": "Smithsonian",
+              "url": "https://www.smithsonianmag.com/smart-news/squishies-are-at-the-top-of-kids-christmas-lists-but-poison-control-logged-21007-potentially-dangerous-exposures-to-the-toys-in-2026-180990111/",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "어린이 안전과 관련돼 관심을 끕니다.",
+          "easy": "아이 장난감을 살 때 출처를 확인해야 합니다.",
+          "publishedAt": "2026-12-24"
+        },
+        {
+          "id": "buzz-8",
+          "topic": "game",
+          "title": "'단간론파 2×2' 유출에 제작사 법적 대응 예고",
+          "summary": "출시 한 달 전 디지털판이 유출된 데 대해 스파이크 춘소프트가 추가 법적 조치를 하겠다고 밝혔습니다.",
+          "importance": 1,
+          "confidence": "medium",
+          "tags": [
+            "게임"
+          ],
+          "sources": [
+            {
+              "name": "Kotaku",
+              "url": "https://kotaku.com/spike-chunsoft-breaks-silence-on-danganronpa-2x2-leaks-we-will-pursue-further-legal-action-2001013676",
+              "lang": "en"
+            }
+          ],
+          "whyItMatters": "출시를 기다리는 팬은 스포일러를 조심해야 합니다.",
+          "easy": "게임 내용이 먼저 새어 나와 제작사가 강경 대응합니다.",
+          "publishedAt": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "title": "탄핵 공방의 확산과 여당의 균열",
+      "summary": "청소년 행진과 야당의 거리 압박, 여당 안의 취소 요구가 같은 날 나타났습니다. 29일 변론준비기일과 본회의가 다음 고비입니다.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3",
+        "kr-4",
+        "kr-6"
+      ]
+    },
+    {
+      "title": "AI 시대의 보안 부담",
+      "summary": "협력사 저장소를 통한 유출과 AI 활용 해킹 보도가 이어졌습니다. 업데이트 주기까지 달라지고 있습니다.",
+      "items": [
+        "kr-7",
+        "pick-1",
+        "pick-2",
+        "us-7"
+      ]
+    },
+    {
+      "title": "쿠바와 중동의 긴장",
+      "summary": "쿠바 주변 군사 움직임과 이스라엘·이라크의 불안이 동시에 이어집니다.",
+      "items": [
+        "us-1",
+        "us-2",
+        "us-3",
+        "us-4",
+        "us-5"
+      ]
+    },
+    {
+      "title": "데이터 플랫폼의 연결과 통제",
+      "summary": "흩어진 데이터를 옮기지 않고 연결하면서 접근 권한과 업무 맥락을 함께 관리하려는 흐름입니다.",
+      "items": [
+        "de-3",
+        "de-4",
+        "pick-6",
+        "de-8"
+      ]
+    }
+  ],
+  "explainer": {
+    "title": "거리로 번진 탄핵 공방, 문 밖에서 뚫린 보안",
+    "lead": "이번 저녁의 중심은 대법원장 탄핵소추를 둘러싼 갈등입니다. 청소년 행진이 열렸고 여당 안에서도 취소 요구가 나왔습니다. 동시에 삼성 협력사를 통한 정보유출과 AI 해킹 보도는 보안이 조직 바깥의 연결 지점에서 흔들릴 수 있음을 보여 줍니다. 반도체 경쟁, 주거, 쿠바 정세도 함께 살피겠습니다.",
+    "sections": [
+      {
+        "id": "justice",
+        "heading": "여당 안에서도 이견, 29일이 분수령입니다",
+        "happened": "27일 국회 앞에서 중고등학생들이 탄핵소추에 반대하는 교복행진을 열었습니다. 주최 측 추산 2000명 이상이 국민의힘 당사를 거쳐 민주당 당사까지 걸었습니다. 같은 날 곽상언 민주당 의원은 지도부에 소추 취소를 요구했습니다. 김민석 대표는 소추를 시대적 책무라며 단일대오를 강조했습니다. 오세훈 시장은 1인 시위를 하며 대통령의 입장 표명을 촉구했습니다. 이재명 대통령은 별다른 언급을 내놓지 않았습니다.",
+        "toKnow": "탄핵소추는 국회의 파면 청구이며, 최종 판단은 헌법재판소가 합니다. 29일에는 첫 변론준비기일과 국회 본회의가 겹칩니다. 변론준비기일은 쟁점과 증거를 정리하는 절차입니다. 행진 주도자 일부의 정치 성향을 두고는 논란이 있으니 참가자 전체의 생각으로 넓혀 해석하지 않는 편이 좋습니다. 여론과 당내 기류는 더 지켜봐야 합니다.",
+        "impact": [
+          {
+            "area": "국정",
+            "text": "대치가 길어지면 다른 법안 논의가 늦어질 수 있습니다."
+          },
+          {
+            "area": "일자리",
+            "text": "청년 의무고용 연장법 처리가 함께 영향을 받을 수 있습니다."
+          }
+        ],
+        "level": "must",
+        "items": [
+          "kr-1",
+          "kr-2",
+          "kr-3",
+          "kr-4"
+        ]
+      },
+      {
+        "id": "sunset",
+        "heading": "연말 시한 법안, 청년 채용 제도가 걸려 있습니다",
+        "happened": "민주당은 29일 본회의에서 올해 시한이 끝나는 법안 8건을 처리하겠다는 방침입니다. 국민의힘은 대법원장 탄핵이 취소되지 않으면 모든 법안에 필리버스터를 하겠다고 맞섰습니다. 민주당은 청년 의무고용제 연장법안이 통과되지 못할 위기라고 비판했습니다. 대통령도 전날 국민의힘에 필요한 법안 연장을 막지 말라는 글을 올렸습니다.",
+        "toKnow": "일몰법은 정해 둔 날이 지나면 효력이 사라지는 법입니다. 필리버스터는 긴 토론으로 표결을 늦추는 합법적 수단입니다. 처리 시점에 따라 제도에 공백이 생길 수 있어 29일 본회의 결과를 확인하는 것이 좋습니다. 여야의 협상 여지는 아직 판단하기 이릅니다.",
+        "impact": [
+          {
+            "area": "일자리",
+            "text": "청년 채용 관련 제도의 연속성이 달라질 수 있습니다."
+          },
+          {
+            "area": "제도",
+            "text": "다른 일몰 법안 7건의 효력도 처리 여부에 달려 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "kr-6"
+        ]
+      },
+      {
+        "id": "security",
+        "heading": "협력사 저장소에서 시작된 유출을 눈여겨봐야 합니다",
+        "happened": "삼성전자 반도체 부문 협력사가 해킹돼 임직원 등의 연락처 1625건이 유출된 것으로 파악됐습니다. 해커는 협력사의 소스코드 저장소를 뚫어 업무 시스템 접속 인증서를 확보한 것으로 전해졌습니다. 유출은 6일부터 53시간 이어졌고 개인정보보호위원회가 조사 중입니다. 중국에서는 결제업체 50여 곳이 AI를 이용한 해킹을 당했다는 보도가 나왔습니다. 한 추적 플랫폼은 일주일간 AI 해킹 에이전트가 가동된 IP를 7650개 포착했습니다.",
+        "toKnow": "공급망 공격은 목표 기업 대신 보안이 약한 협력사를 거쳐 들어가는 방식입니다. 코드 저장소에 비밀키나 인증서를 두면 저장소 유출이 곧 시스템 접근으로 이어질 수 있습니다. 권한을 최소화하고 키를 주기적으로 교체하며 저장소를 점검하는 것이 기본 대책입니다. 삼성 유출과 AI 해킹 보도는 서로 별개의 사건입니다.",
+        "impact": [
+          {
+            "area": "업무 방식",
+            "text": "저장소의 비밀정보 점검과 접속 권한 정리가 필요할 수 있습니다."
+          },
+          {
+            "area": "개인정보",
+            "text": "연락처 유출 뒤에는 사칭 문자에 주의하는 것이 좋습니다."
+          },
+          {
+            "area": "기기",
+            "text": "결함 발견이 빨라지며 휴대전화 업데이트가 잦아질 수 있습니다."
+          }
+        ],
+        "level": "must",
+        "items": [
+          "kr-7",
+          "pick-1",
+          "pick-2",
+          "us-7"
+        ]
+      },
+      {
+        "id": "chips",
+        "heading": "반도체는 다음 세대 메모리 경쟁으로 넘어갑니다",
+        "happened": "SK하이닉스는 27일 HBM4E 개발을 마치고 양산을 시작한다고 밝혔습니다. 8단 32GB 제품으로 전력 효율이 이전 세대보다 20% 이상 높다는 것이 회사 설명입니다. 삼성전자는 먼저 샘플을 출하한 뒤 고객사에 제품을 제공하며 맞서고 있습니다. 이재용 회장은 다음 달 2일 계열사 사장단과 만나 새해 과제를 논의할 전망입니다.",
+        "toKnow": "HBM은 D램을 쌓아 AI 칩에 데이터를 빠르게 공급하는 메모리입니다. 고객사의 품질 검증과 실제 채택 물량이 관건이므로 양산 발표만으로 우열을 말하기는 이릅니다. 빅테크가 자체 칩을 늘리면 고객 구성도 달라질 수 있습니다. 투자 판단은 각자의 몫이며 이 글은 권유가 아닙니다.",
+        "impact": [
+          {
+            "area": "산업",
+            "text": "메모리 업체의 경쟁 구도가 2027년에 달라질 수 있습니다."
+          },
+          {
+            "area": "주식",
+            "text": "반도체 비중이 큰 국내 증시는 관련 소식에 민감할 수 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "kr-8",
+          "kr-9"
+        ]
+      },
+      {
+        "id": "de",
+        "heading": "데이터 엔지니어링: 되돌려 보고, 연결하고, 통제합니다",
+        "happened": "Redshift는 AS OF TIMESTAMP로 Iceberg 테이블의 과거 상태를 조회할 수 있게 됐습니다. EMR 8.2.0은 AWS 자체 벤치마크에서 오픈소스 Spark보다 3.4배 빨랐다고 소개됐습니다. BigQuery는 Iceberg 테이블의 행·열 접근제어를 정식 출시했습니다. Glue 카탈로그의 업무 맥락 기능도 정식 출시돼 Atlan과 동기화할 수 있습니다. OneLake는 여러 카탈로그를 복사 없이 잇는 설계를 공개했습니다.",
+        "toKnow": "스냅샷은 특정 시점의 테이블 상태 기록이며, 보존 정책에 따라 조회 가능한 과거 범위가 달라질 수 있습니다. 벤치마크 수치는 공급사 측정이므로 자사 작업으로 다시 재야 합니다. 접근제어는 조회 엔진뿐 아니라 원본 파일 경로까지 확인하는 것이 중요합니다. 지표 정의를 카탈로그에 기록하면 AI 도구의 오답을 줄이는 데 도움이 될 수 있습니다.",
+        "impact": [
+          {
+            "area": "업무 방식",
+            "text": "적재 사고 확인과 감사 절차를 단순화할 수 있습니다."
+          },
+          {
+            "area": "비용",
+            "text": "실행 환경 교체는 실측 후 비용 절감 여부를 판단할 수 있습니다."
+          },
+          {
+            "area": "이력",
+            "text": "Iceberg와 거버넌스 경험이 쓰임을 넓힐 수 있습니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "de-1",
+          "de-2",
+          "de-4",
+          "pick-6",
+          "de-3"
+        ]
+      },
+      {
+        "id": "world",
+        "heading": "쿠바와 중동, 긴장이 함께 높습니다",
+        "happened": "쿠바 앞바다에서 미 해군 함정이 목격됐고 급유기가 플로리다로 이동했다는 보도가 이어졌습니다. 배넌은 다른 분쟁부터 끝내야 한다고 말했습니다. 이스라엘에서는 새 정부 반대 시위가 폭력 사태로 번졌습니다. 이라크의 친이란 단체는 미 대사관 주변 주민에게 대피를 경고했습니다. 이스라엘은 레바논 수도 인근에서 헤즈볼라 지휘관을 겨냥해 공습했습니다.",
+        "toKnow": "군 장비의 이동은 압박 수단일 수도 있어 곧 행동이 있다고 단정하기 어렵습니다. 카타이브 헤즈볼라와 레바논 헤즈볼라는 서로 다른 조직입니다. 해당 지역 출장이나 항공편이 있다면 공관 공지를 확인하는 것이 좋습니다.",
+        "impact": [
+          {
+            "area": "안보",
+            "text": "충돌이 커지면 국제 정세의 불확실성이 높아질 수 있습니다."
+          },
+          {
+            "area": "지갑",
+            "text": "중동 긴장은 유가를 통해 물가에 영향을 줄 수 있습니다."
+          }
+        ],
+        "level": "fyi",
+        "items": [
+          "us-1",
+          "us-2",
+          "us-3",
+          "us-4",
+          "us-5"
+        ]
+      },
+      {
+        "id": "life",
+        "heading": "월요일 아침과 주거 계획을 점검하시기 바랍니다",
+        "happened": "올겨울 가장 강한 한파 속에 인천 등에 눈이 예고됐고 제주 항공편은 사흘째 차질을 빚었습니다. 내년 서울 민간아파트 분양은 늘지만 대부분 정비사업입니다. 버팀목 전세대출의 보증금 기준을 높여도 서울 신규 전세계약 4건 중 1건만 해당한다는 보도가 있었습니다. 원·달러 환율은 1330원대, 국고채 금리는 8개월 최저입니다.",
+        "toKnow": "28일 출근길은 결빙에 주의해야 합니다. 분양 예정 물량은 계획이어서 실제 일정은 바뀔 수 있습니다. 전세대출은 소득 등 다른 요건도 있으니 공식 안내를 확인하셔야 합니다. 금리와 환율은 수시로 변합니다.",
+        "impact": [
+          {
+            "area": "출근",
+            "text": "평소보다 일찍 나서고 대중교통 상황을 확인하는 것이 좋습니다."
+          },
+          {
+            "area": "집",
+            "text": "청약·전세 계획은 공급 구성과 대출 요건을 함께 봐야 합니다."
+          }
+        ],
+        "level": "good",
+        "items": [
+          "kr-12",
+          "kr-10",
+          "pick-3",
+          "pick-4"
+        ]
+      }
+    ],
+    "closing": "29일의 변론준비기일과 본회의가 정국의 다음 고비입니다. 실무에서는 협력사 유출을 계기로 저장소의 비밀정보와 접속 권한을 한 번 점검해 두시기를 권합니다. 내일 아침은 빙판길에 유의하시기 바랍니다."
+  },
+  "worldFlow": [
+    {
+      "id": "korea-justice",
+      "title": "한국 인사·사법 대치",
+      "stage": "ongoing",
+      "summary": "대법원장 탄핵소추안이 국회를 통과해 헌재 심판이 진행 중입니다. 대학가에서 시작된 반발에 야권이 가세했고 여당 지도부는 소추 방침을 유지하고 있습니다.",
+      "today": "중고생 행진이 당사 앞까지 이어졌고, 여당 곽상언 의원이 소추 취소를 공개 요구했습니다.",
+      "items": [
+        "kr-1",
+        "kr-2",
+        "kr-3",
+        "kr-4"
+      ]
+    },
+    {
+      "id": "public-relocation",
+      "title": "공공기관·한국은행 지방 이전",
+      "stage": "ongoing",
+      "summary": "23일 발표된 2차 공공기관 지방 이전 계획을 두고 대상 기관의 반발과 여야 공방이 이어지고 있습니다.",
+      "today": "금융권의 한은·예보 인재 영입 검토가 보도됐습니다.",
+      "items": [
+        "pick-5"
+      ]
+    },
+    {
+      "id": "us-cuba",
+      "title": "미국의 쿠바 군사행동 검토",
+      "stage": "ongoing",
+      "summary": "트럼프 행정부가 쿠바 압박을 높이며 군사행동 가능성을 거론하고 있습니다. 지지층 일부는 반대합니다.",
+      "today": "해군 함정 목격 보도가 나왔고 배넌이 신중론을 폈습니다.",
+      "items": [
+        "us-1",
+        "us-2"
+      ]
+    },
+    {
+      "id": "mideast-israel",
+      "title": "중동 정세·이스라엘 정권 교체",
+      "stage": "ongoing",
+      "summary": "이스라엘에 아이젠코트 총리의 새 정부가 들어선 뒤에도 레바논·가자·이라크에서 긴장이 이어집니다.",
+      "today": "반정부 시위가 폭력으로 번졌고, 바그다드 미 대사관 주변 대피 경고가 나왔습니다.",
+      "items": [
+        "us-3",
+        "us-4",
+        "us-5"
+      ]
+    },
+    {
+      "id": "ukraine-ceasefire",
+      "title": "우크라이나 전쟁과 성탄 휴전",
+      "stage": "ongoing",
+      "summary": "미국이 지지한 휴전이 연휴에 세 차례 계획됐고, 첫 휴전 직후 공격이 재개됐습니다.",
+      "today": "큰 변화 없음."
+    },
+    {
+      "id": "ai-chips",
+      "title": "AI 반도체 패권과 엔비디아",
+      "stage": "ongoing",
+      "summary": "미 의회를 통과한 대중 AI 칩 통제법에 트럼프 대통령이 서명 방침을 밝혔고 중국은 반발했습니다. 빅테크의 자체 칩 확대도 이어집니다.",
+      "today": "SK하이닉스가 HBM4E 양산 착수를 밝혀 삼성과의 경쟁이 본격화됐습니다.",
+      "items": [
+        "kr-8"
+      ]
+    },
+    {
+      "id": "ai-security",
+      "title": "AI 해킹과 에이전트 통제",
+      "stage": "ongoing",
+      "summary": "AI를 이용한 해킹과 AI 에이전트의 통제 문제가 여러 나라에서 잇따라 제기되고 있습니다.",
+      "today": "중국 결제업체 피해 보도와 AI 해킹 에이전트 집계가 나왔습니다.",
+      "items": [
+        "pick-1",
+        "pick-2",
+        "us-7"
+      ]
+    },
+    {
+      "id": "us-inflation-rates",
+      "title": "미국 물가와 연준 금리",
+      "stage": "cooling",
+      "summary": "연준이 중시하는 물가가 3.8%로 목표 2%를 웃돕니다.",
+      "today": "큰 변화 없음. 30일 FOMC 의사록 공개가 다음 변수입니다."
+    }
+  ],
+  "watchlist": [
+    {
+      "date": "2026-12-28",
+      "title": "서해선~경부고속선 연결선 철도 기본계획 고시",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "대법원장 탄핵심판 첫 변론준비기일",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "국회 본회의, 청년고용법 등 일몰법안 처리 시도",
+      "region": "KR"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "미 연준 12월 FOMC 의사록 공개(현지 시각)",
+      "region": "US"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "50인 이상 사업장 위험성평가 과태료 적용",
+      "region": "KR"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "이재용 회장과 삼성 계열사 사장단 신년 만찬",
+      "region": "KR"
+    },
+    {
+      "date": "2027-01-15",
+      "title": "임페리얼 브랜즈 인수 확정 제안 시한",
+      "region": "GB"
+    }
+  ],
+  "notes": "제목·소개문·본문 발췌만으로 요약했습니다. 일부 항목은 단일 출처이거나 제공사 자체 수치입니다.",
+  "recap": "오후에는 청소년 집회와 청년 의무고용 일몰 위기, 반도체 쏠림 전망을 전했습니다. 저녁에는 여당 내부의 취소 요구, 삼성 협력사 유출, HBM4E 양산 경쟁, 이스라엘 시위가 더해졌습니다."
+}
